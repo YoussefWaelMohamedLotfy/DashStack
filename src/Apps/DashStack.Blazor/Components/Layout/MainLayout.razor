@@ -71,7 +71,7 @@
                     <button type="button"
                             class="ds-icon-btn d-none d-lg-inline-flex"
                             aria-label="Toggle sidebar"
-                            aria-expanded="@(!IsSidebarCollapsed)"
+                            aria-expanded="@(IsSidebarCollapsed ? "false" : "true")"
                             @onclick="ToggleDesktopSidebar">
                         <i class="bi bi-list" aria-hidden="true"></i>
                     </button>
@@ -79,7 +79,7 @@
                     <button type="button"
                             class="ds-icon-btn d-lg-none"
                             aria-label="Toggle navigation menu"
-                            aria-expanded="@IsMobileMenuOpen"
+                            aria-expanded="@(IsMobileMenuOpen ? "true" : "false")"
                             @onclick="ToggleMobileMenu">
                         <i class="bi bi-list" aria-hidden="true"></i>
                     </button>
@@ -90,8 +90,7 @@
                                class="ds-search-input"
                                placeholder="Search"
                                aria-label="Search"
-                               @bind="SearchQuery"
-                               @bind:event="oninput" />
+                               @bind="SearchQuery" />
                     </div>
                 </div>
 
