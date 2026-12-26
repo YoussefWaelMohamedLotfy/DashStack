@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Net;
 using DashStack.Blazor.Features.Dashboard.Models;
 using Microsoft.AspNetCore.Components;
 
@@ -29,6 +28,7 @@ public partial class SalesDetailsChart
     [Parameter]
     public EventCallback<string> OnMonthChanged { get; set; }
 
+    private string AreaGradientId { get; } = $"ds-sales-area-gradient-{Guid.NewGuid():N}";
     private IReadOnlyList<AxisTick> YAxisTicks { get; } = BuildYAxisTicks();
     private List<PlotPoint> PlotPoints { get; set; } = [];
     private string LinePath { get; set; } = string.Empty;
@@ -111,21 +111,15 @@ public partial class SalesDetailsChart
             .Select(v =>
             {
                 var y = PadTop + ((1.0 - (v / 100.0)) * plotHeight);
-                return new AxisTick($"{v}%", Fmt(y), y);
+                return new AxisTick($"{v}%", Fmt(y), Fmt(y + 4));
             })
             .ToList();
     }
 
-    private static MarkupString RenderSvgText(double x, double y, string textAnchor, string cssClass, string content) =>
-        new($"<text x=\"{Fmt(x)}\" y=\"{Fmt(y)}\" text-anchor=\"{textAnchor}\" class=\"{cssClass}\">{WebUtility.HtmlEncode(content)}</text>");
-
-    private static MarkupString RenderTooltipText(string content) =>
-        new($"<text x=\"0\" y=\"-13\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-size=\"11\" font-weight=\"700\">{WebUtility.HtmlEncode(content)}</text>");
-
     private static string Fmt(double value) =>
         value.ToString("0.##", CultureInfo.InvariantCulture);
 
-    private sealed record AxisTick(string Label, string Y, double YValue);
+    private sealed record AxisTick(string Label, string Y, string LabelY);
 
     private sealed record PlotPoint(
         string X,

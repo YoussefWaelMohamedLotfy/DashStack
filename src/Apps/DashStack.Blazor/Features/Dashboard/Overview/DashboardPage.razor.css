@@ -108,7 +108,8 @@
 ::deep .ds-chart-svg {
     width: 100%;
     min-width: 560px;
-    height: 290px;
+    height: auto;
+    max-height: 290px;
     display: block;
 }
 

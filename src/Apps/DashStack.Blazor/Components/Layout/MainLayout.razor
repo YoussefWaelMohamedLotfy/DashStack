@@ -15,8 +15,7 @@
                 <div class="ds-nav-group">
                     @foreach (var item in PrimaryNavItems)
                     {
-                        <div class="ds-nav-row @(item.IsActive ? "active" : string.Empty)">
-                            <span class="ds-nav-indicator" aria-hidden="true"></span>
+                        <div class="ds-nav-row">
                             @if (item.IsAvailable)
                             {
                                 <NavLink href="@item.Href" Match="@item.Match" class="ds-nav-link" @onclick="CloseMobileMenu">
@@ -42,7 +41,6 @@
                     @foreach (var item in PageNavItems)
                     {
                         <div class="ds-nav-row">
-                            <span class="ds-nav-indicator" aria-hidden="true"></span>
                             <span class="ds-nav-link ds-nav-disabled" title="Coming soon" aria-disabled="true">
                                 <i class="bi @item.IconClass ds-nav-icon" aria-hidden="true"></i>
                                 <span class="ds-nav-label">@item.Label</span>
@@ -57,7 +55,6 @@
                     @foreach (var item in FooterNavItems)
                     {
                         <div class="ds-nav-row">
-                            <span class="ds-nav-indicator" aria-hidden="true"></span>
                             <span class="ds-nav-link ds-nav-disabled" title="Coming soon" aria-disabled="true">
                                 <i class="bi @item.IconClass ds-nav-icon" aria-hidden="true"></i>
                                 <span class="ds-nav-label">@item.Label</span>
@@ -72,10 +69,19 @@
             <header class="ds-topbar">
                 <div class="ds-topbar-left">
                     <button type="button"
-                            class="ds-icon-btn"
+                            class="ds-icon-btn d-none d-lg-inline-flex"
+                            aria-label="Toggle sidebar"
+                            aria-expanded="@(!IsSidebarCollapsed)"
+                            @onclick="ToggleDesktopSidebar">
+                        <i class="bi bi-list" aria-hidden="true"></i>
+                    </button>
+
+                    <button type="button"
+                            class="ds-icon-btn d-lg-none"
                             aria-label="Toggle navigation menu"
-                            @onclick="ToggleSidebar">
-                        <i class="bi bi-list"></i>
+                            aria-expanded="@IsMobileMenuOpen"
+                            @onclick="ToggleMobileMenu">
+                        <i class="bi bi-list" aria-hidden="true"></i>
                     </button>
 
                     <div class="ds-search-box">
@@ -95,11 +101,11 @@
                             aria-label="@(IsDarkMode ? "Switch to light mode" : "Switch to dark mode")"
                             title="@(IsDarkMode ? "Switch to light mode" : "Switch to dark mode")"
                             @onclick="ToggleThemeAsync">
-                        <i class="bi @(IsDarkMode ? "bi-sun-fill" : "bi-moon-stars-fill")"></i>
+                        <i class="bi @(IsDarkMode ? "bi-sun-fill" : "bi-moon-stars-fill")" aria-hidden="true"></i>
                     </button>
 
                     <button type="button" class="ds-icon-btn ds-notification-btn" aria-label="Notifications (6 unread)">
-                        <i class="bi bi-bell-fill"></i>
+                        <i class="bi bi-bell-fill" aria-hidden="true"></i>
                         <span class="ds-notification-badge">6</span>
                     </button>
 

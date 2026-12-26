@@ -16,30 +16,30 @@ public partial class MainLayout
 
     private static readonly NavMenuItem[] PrimaryNavItems =
     [
-        new("Dashboard", "/", "bi-speedometer2", NavLinkMatch.All, IsAvailable: true, IsActive: true),
-        new("Products", "#products", "bi-grid", NavLinkMatch.Prefix, IsAvailable: false, IsActive: false),
-        new("Favorites", "#favorites", "bi-heart", NavLinkMatch.Prefix, IsAvailable: false, IsActive: false),
-        new("Inbox", "#inbox", "bi-chat-left-text", NavLinkMatch.Prefix, IsAvailable: false, IsActive: false),
-        new("Order Lists", "#orders", "bi-card-checklist", NavLinkMatch.Prefix, IsAvailable: false, IsActive: false),
-        new("Product Stock", "#stock", "bi-box-seam", NavLinkMatch.Prefix, IsAvailable: false, IsActive: false),
+        new("Dashboard", "/", "bi-speedometer2", NavLinkMatch.All, IsAvailable: true),
+        new("Products", "#products", "bi-grid", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Favorites", "#favorites", "bi-heart", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Inbox", "#inbox", "bi-chat-left-text", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Order Lists", "#orders", "bi-card-checklist", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Product Stock", "#stock", "bi-box-seam", NavLinkMatch.Prefix, IsAvailable: false),
     ];
 
     private static readonly NavMenuItem[] PageNavItems =
     [
-        new("Pricing", "#pricing", "bi-gift", NavLinkMatch.Prefix, IsAvailable: false, IsActive: false),
-        new("Calendar", "#calendar", "bi-calendar3", NavLinkMatch.Prefix, IsAvailable: false, IsActive: false),
-        new("To-Do", "#todo", "bi-clipboard-check", NavLinkMatch.Prefix, IsAvailable: false, IsActive: false),
-        new("Contact", "#contact", "bi-people", NavLinkMatch.Prefix, IsAvailable: false, IsActive: false),
-        new("Invoice", "#invoice", "bi-receipt", NavLinkMatch.Prefix, IsAvailable: false, IsActive: false),
-        new("UI Elements", "#ui-elements", "bi-bar-chart", NavLinkMatch.Prefix, IsAvailable: false, IsActive: false),
-        new("Team", "#team", "bi-person-badge", NavLinkMatch.Prefix, IsAvailable: false, IsActive: false),
-        new("Table", "#table", "bi-table", NavLinkMatch.Prefix, IsAvailable: false, IsActive: false),
+        new("Pricing", "#pricing", "bi-gift", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Calendar", "#calendar", "bi-calendar3", NavLinkMatch.Prefix, IsAvailable: false),
+        new("To-Do", "#todo", "bi-clipboard-check", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Contact", "#contact", "bi-people", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Invoice", "#invoice", "bi-receipt", NavLinkMatch.Prefix, IsAvailable: false),
+        new("UI Elements", "#ui-elements", "bi-bar-chart", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Team", "#team", "bi-person-badge", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Table", "#table", "bi-table", NavLinkMatch.Prefix, IsAvailable: false),
     ];
 
     private static readonly NavMenuItem[] FooterNavItems =
     [
-        new("Settings", "#settings", "bi-gear", NavLinkMatch.Prefix, IsAvailable: false, IsActive: false),
-        new("Logout", "#logout", "bi-box-arrow-right", NavLinkMatch.Prefix, IsAvailable: false, IsActive: false),
+        new("Settings", "#settings", "bi-gear", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Logout", "#logout", "bi-box-arrow-right", NavLinkMatch.Prefix, IsAvailable: false),
     ];
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -65,9 +65,13 @@ public partial class MainLayout
         }
     }
 
-    private void ToggleSidebar()
+    private void ToggleDesktopSidebar()
     {
         IsSidebarCollapsed = !IsSidebarCollapsed;
+    }
+
+    private void ToggleMobileMenu()
+    {
         IsMobileMenuOpen = !IsMobileMenuOpen;
     }
 
@@ -95,6 +99,5 @@ public partial class MainLayout
         string Href,
         string IconClass,
         NavLinkMatch Match,
-        bool IsAvailable,
-        bool IsActive);
+        bool IsAvailable);
 }
