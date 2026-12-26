@@ -1,0 +1,39 @@
+@page "/"
+
+<PageTitle>Dashboard - DashStack</PageTitle>
+
+<h1 class="ds-page-title">Dashboard</h1>
+
+@if (Snapshot is null)
+{
+    <div class="ds-card p-4 text-center text-secondary">
+        <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+        Loading dashboard data...
+    </div>
+}
+else
+{
+    <div class="row g-4 mb-4">
+        @foreach (var stat in Snapshot.Kpis)
+        {
+            <div class="col-12 col-sm-6 col-xl-3">
+                <KpiStatCard Stat="@stat" />
+            </div>
+        }
+    </div>
+
+    <div class="mb-4">
+        <SalesDetailsChart Series="@Snapshot.SalesSeries"
+                           HighlightValue="@Snapshot.HighlightValue"
+                           SelectedMonth="@SelectedMonth"
+                           Months="@AvailableMonths"
+                           OnMonthChanged="LoadMonthAsync" />
+    </div>
+
+    <div>
+        <DealsDetailsTable Deals="@Snapshot.Deals"
+                           SelectedMonth="@SelectedMonth"
+                           Months="@AvailableMonths"
+                           OnMonthChanged="LoadMonthAsync" />
+    </div>
+}

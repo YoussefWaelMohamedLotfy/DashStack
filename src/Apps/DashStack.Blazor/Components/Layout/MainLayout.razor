@@ -1,9 +1,138 @@
 ﻿@inherits LayoutComponentBase
 
-@Body
+<BootstrapBlazorRoot>
+    <div class="ds-shell @(IsSidebarCollapsed ? "ds-sidebar-collapsed" : string.Empty) @(IsMobileMenuOpen ? "ds-mobile-open" : string.Empty)">
+        <div class="ds-mobile-backdrop" @onclick="CloseMobileMenu"></div>
 
-<div id="blazor-error-ui" data-nosnippet>
-    An unhandled error has occurred.
-    <a href="." class="reload">Reload</a>
-    <span class="dismiss">🗙</span>
-</div>
+        <aside class="ds-sidebar" aria-label="Primary navigation">
+            <div class="ds-brand">
+                <a href="/" class="ds-brand-link" @onclick="CloseMobileMenu">
+                    <span class="ds-brand-dash">Dash</span><span class="ds-brand-stack">Stack</span>
+                </a>
+            </div>
+
+            <nav class="ds-nav">
+                <div class="ds-nav-group">
+                    @foreach (var item in PrimaryNavItems)
+                    {
+                        <div class="ds-nav-row">
+                            @if (item.IsAvailable)
+                            {
+                                <NavLink href="@item.Href" Match="@item.Match" class="ds-nav-link" @onclick="CloseMobileMenu">
+                                    <i class="bi @item.IconClass ds-nav-icon" aria-hidden="true"></i>
+                                    <span class="ds-nav-label">@item.Label</span>
+                                </NavLink>
+                            }
+                            else
+                            {
+                                <span class="ds-nav-link ds-nav-disabled" title="Coming soon" aria-disabled="true">
+                                    <i class="bi @item.IconClass ds-nav-icon" aria-hidden="true"></i>
+                                    <span class="ds-nav-label">@item.Label</span>
+                                </span>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <div class="ds-nav-divider"></div>
+                <div class="ds-nav-section-title">PAGES</div>
+
+                <div class="ds-nav-group">
+                    @foreach (var item in PageNavItems)
+                    {
+                        <div class="ds-nav-row">
+                            <span class="ds-nav-link ds-nav-disabled" title="Coming soon" aria-disabled="true">
+                                <i class="bi @item.IconClass ds-nav-icon" aria-hidden="true"></i>
+                                <span class="ds-nav-label">@item.Label</span>
+                            </span>
+                        </div>
+                    }
+                </div>
+
+                <div class="ds-nav-divider"></div>
+
+                <div class="ds-nav-group mt-auto">
+                    @foreach (var item in FooterNavItems)
+                    {
+                        <div class="ds-nav-row">
+                            <span class="ds-nav-link ds-nav-disabled" title="Coming soon" aria-disabled="true">
+                                <i class="bi @item.IconClass ds-nav-icon" aria-hidden="true"></i>
+                                <span class="ds-nav-label">@item.Label</span>
+                            </span>
+                        </div>
+                    }
+                </div>
+            </nav>
+        </aside>
+
+        <div class="ds-main-wrapper">
+            <header class="ds-topbar">
+                <div class="ds-topbar-left">
+                    <button type="button"
+                            class="ds-icon-btn d-none d-lg-inline-flex"
+                            aria-label="Toggle sidebar"
+                            aria-expanded="@(IsSidebarCollapsed ? "false" : "true")"
+                            @onclick="ToggleDesktopSidebar">
+                        <i class="bi bi-list" aria-hidden="true"></i>
+                    </button>
+
+                    <button type="button"
+                            class="ds-icon-btn d-lg-none"
+                            aria-label="Toggle navigation menu"
+                            aria-expanded="@(IsMobileMenuOpen ? "true" : "false")"
+                            @onclick="ToggleMobileMenu">
+                        <i class="bi bi-list" aria-hidden="true"></i>
+                    </button>
+
+                    <div class="ds-search-box">
+                        <i class="bi bi-search ds-search-icon" aria-hidden="true"></i>
+                        <input type="search"
+                               class="ds-search-input"
+                               placeholder="Search"
+                               aria-label="Search"
+                               @bind="SearchQuery" />
+                    </div>
+                </div>
+
+                <div class="ds-topbar-right">
+                    <button type="button"
+                            class="ds-icon-btn ds-theme-toggle"
+                            aria-label="@(IsDarkMode ? "Switch to light mode" : "Switch to dark mode")"
+                            title="@(IsDarkMode ? "Switch to light mode" : "Switch to dark mode")"
+                            @onclick="ToggleThemeAsync">
+                        <i class="bi @(IsDarkMode ? "bi-sun-fill" : "bi-moon-stars-fill")" aria-hidden="true"></i>
+                    </button>
+
+                    <button type="button" class="ds-icon-btn ds-notification-btn" aria-label="Notifications (6 unread)">
+                        <i class="bi bi-bell-fill" aria-hidden="true"></i>
+                        <span class="ds-notification-badge">6</span>
+                    </button>
+
+                    <div class="ds-language-chip" aria-label="Language: English">
+                        <i class="bi bi-globe2" aria-hidden="true"></i>
+                        <span class="d-none d-sm-inline">English</span>
+                    </div>
+
+                    <div class="ds-user-chip">
+                        <div class="ds-avatar" aria-hidden="true">MR</div>
+                        <div class="d-none d-md-flex flex-column lh-sm">
+                            <span class="ds-user-name">Moni Roy</span>
+                            <span class="ds-user-role">Admin</span>
+                        </div>
+                        <i class="bi bi-chevron-down ds-user-caret d-none d-md-inline" aria-hidden="true"></i>
+                    </div>
+                </div>
+            </header>
+
+            <main class="ds-content">
+                @Body
+            </main>
+        </div>
+    </div>
+
+    <div id="blazor-error-ui" data-nosnippet>
+        An unhandled error has occurred.
+        <a href="." class="reload">Reload</a>
+        <span class="dismiss">🗙</span>
+    </div>
+</BootstrapBlazorRoot>

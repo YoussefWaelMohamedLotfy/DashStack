@@ -1,0 +1,174 @@
+::deep .ds-kpi-card {
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.4rem;
+}
+
+::deep .ds-kpi-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ds-text-secondary);
+    margin: 0 0 0.75rem;
+}
+
+::deep .ds-kpi-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--ds-text);
+    line-height: 1.2;
+    margin: 0;
+}
+
+::deep .ds-kpi-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+    flex-shrink: 0;
+}
+
+::deep .ds-kpi-users {
+    background-color: var(--ds-kpi-users-bg);
+    color: var(--ds-kpi-users-fg);
+}
+
+::deep .ds-kpi-orders {
+    background-color: var(--ds-kpi-orders-bg);
+    color: var(--ds-kpi-orders-fg);
+}
+
+::deep .ds-kpi-sales {
+    background-color: var(--ds-kpi-sales-bg);
+    color: var(--ds-kpi-sales-fg);
+}
+
+::deep .ds-kpi-pending {
+    background-color: var(--ds-kpi-pending-bg);
+    color: var(--ds-kpi-pending-fg);
+}
+
+::deep .ds-kpi-trend {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.95rem;
+}
+
+::deep .ds-trend-up {
+    color: var(--ds-success);
+}
+
+::deep .ds-trend-down {
+    color: var(--ds-danger-accent);
+}
+
+::deep .ds-trend-label {
+    color: var(--ds-text-secondary);
+    font-weight: 600;
+}
+
+::deep .ds-section-card {
+    padding: 1.75rem;
+}
+
+::deep .ds-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+::deep .ds-section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ds-text);
+    margin: 0;
+}
+
+::deep .ds-select {
+    background-color: var(--ds-surface-header);
+    border: 1px solid var(--ds-border-strong);
+    color: var(--ds-text-secondary);
+    font-weight: 600;
+    min-width: 118px;
+}
+
+::deep .ds-chart-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+::deep .ds-chart-svg {
+    width: 100%;
+    min-width: 560px;
+    height: auto;
+    max-height: 290px;
+    display: block;
+}
+
+::deep .ds-chart-gridline {
+    stroke: var(--ds-chart-grid);
+    stroke-width: 1;
+}
+
+::deep .ds-chart-axis-text {
+    fill: var(--ds-text-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+::deep .ds-deals-table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--ds-text);
+    --bs-table-border-color: var(--ds-border-subtle);
+}
+
+::deep .ds-deals-table thead th {
+    background-color: var(--ds-surface-subtle);
+    color: var(--ds-text);
+    font-size: 0.875rem;
+    font-weight: 700;
+    border-bottom: none;
+    padding: 0.9rem 1.15rem;
+    white-space: nowrap;
+}
+
+::deep .ds-deals-table thead th:first-child {
+    border-radius: 10px 0 0 10px;
+}
+
+::deep .ds-deals-table thead th:last-child {
+    border-radius: 0 10px 10px 0;
+}
+
+::deep .ds-deals-table tbody td {
+    padding: 1rem 1.15rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ds-text-secondary);
+    border-bottom: 1px solid var(--ds-border-subtle);
+}
+
+::deep .ds-deals-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+::deep .ds-product-thumb {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background-color: var(--ds-surface-subtle);
+    color: var(--ds-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}

@@ -1,0 +1,17 @@
+<article class="ds-card ds-kpi-card h-100">
+    <div class="d-flex align-items-start justify-content-between gap-2">
+        <div>
+            <p class="ds-kpi-title">@Stat.Title</p>
+            <p class="ds-kpi-value">@Stat.Value</p>
+        </div>
+        <div class="ds-kpi-icon @ToneCssClass" aria-hidden="true">
+            <i class="bi @Stat.IconClass"></i>
+        </div>
+    </div>
+
+    <div class="ds-kpi-trend">
+        <i class="bi @(Stat.IsPositive ? "bi-graph-up-arrow ds-trend-up" : "bi-graph-down-arrow ds-trend-down")" aria-hidden="true"></i>
+        <span class="@(Stat.IsPositive ? "ds-trend-up" : "ds-trend-down") fw-bold">@Stat.ChangePercent</span>
+        <span class="ds-trend-label">@Stat.ChangeLabel</span>
+    </div>
+</article>
