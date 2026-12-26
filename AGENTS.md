@@ -15,21 +15,23 @@ DashStack is a .NET 11 Blazor Server admin dashboard built with:
 | Path | Purpose |
 | --- | --- |
 | `DashStack.slnx` | Solution file (includes apps, Aspire, tests, and root config items) |
-| `Directory.Build.props` | Shared MSBuild settings (`net11.0`, nullable, implicit usings, `AnalysisMode=all`, `SonarAnalyzer.CSharp`) |
+| `Directory.Build.props` | Shared MSBuild settings (`net11.0`, nullable, implicit usings, `AnalysisMode=all`, `TreatWarningsAsErrors`, `SonarAnalyzer.CSharp`) |
+| `Directory.Packages.props` | Central Package Management (`ManagePackageVersionsCentrally`, transitive pinning) |
 | `global.json` | Pins .NET SDK `11.0.100` (`rollForward: latestFeature`) and sets MTP as the `dotnet test` runner |
 | `.editorconfig` | Formatting, naming, and C# style conventions |
 | `src/Apps/DashStack.Blazor` | Blazor Server web application (vertical slices under `Features/`) |
 | `src/Aspire/DashStack.AppHost` | Aspire host project (runs health checks at `/health` and `/alive`) |
 | `src/Aspire/DashStack.ServiceDefaults` | Shared Aspire telemetry, resilience, and health endpoints |
 | `tests/DashStack.Blazor.Tests` | TUnit + bUnit unit and component test project (`OutputType=Exe`, MTP) |
-| `.github/workflows/ci.yml` | Restores, builds (`Release`), runs MTP tests, publishes, and uploads `dashstack-blazor.tar.gz` |
-| `.github/dependabot.yml` | Checks `nuget` and `github-actions` updates daily at `09:00` (`Africa/Cairo`) |
+| `.github/workflows/ci.yml` | Restores, verifies `dotnet format`, builds (`Release`), runs MTP tests, publishes, and uploads `dashstack-blazor.tar.gz` |
+| `.github/dependabot.yml` | Checks grouped `nuget` and `github-actions` minor/patch updates daily at `09:00` (`Africa/Cairo`) |
 
 ## Common Commands
 
 ```powershell
-# Restore, build, and test (Microsoft Testing Platform)
+# Restore, verify formatting, build, and test (Microsoft Testing Platform)
 dotnet restore DashStack.slnx
+dotnet format DashStack.slnx --verify-no-changes --no-restore
 dotnet build DashStack.slnx --configuration Release --no-restore --nologo
 dotnet test --configuration Release --no-build --nologo
 
@@ -50,7 +52,8 @@ dotnet publish src/Apps/DashStack.Blazor/DashStack.Blazor.csproj --configuration
 
 ## Code Quality & Analyzers
 
-- Do not weaken `Directory.Build.props`, remove `SonarAnalyzer.CSharp`, or add broad warning suppressions to pass builds.
+- Do not weaken `Directory.Build.props`, remove `SonarAnalyzer.CSharp`, disable `TreatWarningsAsErrors`, or add broad warning suppressions to pass builds.
+- Manage all NuGet package versions centrally in `Directory.Packages.props` (never put `Version="..."` directly in `.csproj` files).
 - Follow `.editorconfig` rules: file-scoped namespaces, `System` directives first, 4-space indentation for C#, 2-space indentation for XML/JSON.
 - Do not delete, skip, or gut failing tests to make CI green.
 

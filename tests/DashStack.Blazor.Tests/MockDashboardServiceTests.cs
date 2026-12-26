@@ -1,5 +1,7 @@
 using DashStack.Blazor.Features.Dashboard.Services;
 
+using TUnit.Assertions.Enums;
+
 namespace DashStack.Blazor.Tests;
 
 public sealed class MockDashboardServiceTests
@@ -11,7 +13,9 @@ public sealed class MockDashboardServiceTests
 
         IReadOnlyList<string> months = service.GetAvailableMonths();
 
-        await Assert.That(months).IsEquivalentTo(["September", "October", "November", "December"]);
+        await Assert.That(months).IsEquivalentTo(
+            ["September", "October", "November", "December"],
+            CollectionOrdering.Matching);
     }
 
     [Test]

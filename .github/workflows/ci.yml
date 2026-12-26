@@ -31,6 +31,9 @@ jobs:
       - name: Restore dependencies
         run: dotnet restore DashStack.slnx
 
+      - name: Verify formatting
+        run: dotnet format DashStack.slnx --verify-no-changes --no-restore
+
       - name: Build solution
         run: dotnet build DashStack.slnx --configuration Release --no-restore --nologo
 
