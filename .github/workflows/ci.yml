@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test-package:
+    name: Build, Test & Package
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore dependencies
+        run: dotnet restore DashStack.slnx
+
+      - name: Build solution
+        run: dotnet build DashStack.slnx --configuration Release --no-restore --nologo
+
+      - name: Run unit tests (Microsoft Testing Platform)
+        run: dotnet test --configuration Release --no-build --nologo
+
+      - name: Publish Blazor app
+        run: dotnet publish src/Apps/DashStack.Blazor/DashStack.Blazor.csproj --configuration Release --no-restore --output ./publish --nologo
+
+      - name: Compress deployment artifact
+        run: tar -czf dashstack-blazor.tar.gz -C ./publish .
+
+      - name: Upload deployment artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashstack-blazor-release
+          path: dashstack-blazor.tar.gz
+          if-no-files-found: error
+          retention-days: 14
