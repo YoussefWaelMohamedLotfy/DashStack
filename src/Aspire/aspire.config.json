@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "DashStack.AppHost/DashStack.AppHost.csproj"
+  }
+}

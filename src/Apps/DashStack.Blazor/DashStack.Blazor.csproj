@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BootstrapBlazor" Version="11.2.4" />
+    <PackageReference Include="BootstrapBlazor.BootstrapIcon" Version="11.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Aspire\DashStack.ServiceDefaults\DashStack.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+</Project>
