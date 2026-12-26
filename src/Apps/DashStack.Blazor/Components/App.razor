@@ -1,13 +1,46 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <BasePath />
     <ResourcePreloader />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" />
+    <link rel="stylesheet" href="_content/BootstrapBlazor.BootstrapIcon/css/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="_content/BootstrapBlazor/css/bootstrap.blazor.bundle.min.css" />
     <link rel="stylesheet" href="@Assets["app.css"]" />
     <link rel="stylesheet" href="@Assets["DashStack.Blazor.styles.css"]" />
+    <script>
+        (function () {
+            try {
+                const stored = localStorage.getItem('dashstack-theme');
+                const theme = stored === 'dark' || stored === 'light'
+                    ? stored
+                    : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-bs-theme', theme);
+            } catch {
+                // ignore storage access issues
+            }
+        })();
+        window.dashStackTheme = {
+            get: function () {
+                return document.documentElement.getAttribute('data-bs-theme') || 'light';
+            },
+            set: function (theme) {
+                const resolved = theme === 'dark' ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-bs-theme', resolved);
+                try {
+                    localStorage.setItem('dashstack-theme', resolved);
+                } catch {
+                    // ignore storage access issues
+                }
+                return resolved;
+            }
+        };
+    </script>
     <ImportMap />
     <HeadOutlet @rendermode="InteractiveServer" />
 </head>
@@ -15,6 +48,7 @@
 <body>
     <Routes @rendermode="InteractiveServer" />
     <ReconnectModal />
+    <script src="_content/BootstrapBlazor/js/bootstrap.blazor.bundle.min.js"></script>
     <script src="@Assets["_framework/blazor.web.js"]"></script>
 </body>
 

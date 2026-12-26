@@ -1,38 +1,196 @@
+/* DashStack Design Tokens — derived from Figma frame 0:11258 ("Dashboard #1") */
+
+:root,
+[data-bs-theme="light"] {
+    /* Brand & semantic colors */
+    --ds-primary: #4880FF;
+    --ds-primary-hover: #356CE8;
+    --ds-primary-soft: rgba(72, 128, 255, 0.12);
+    --ds-success: #00B69B;
+    --ds-success-soft: rgba(0, 182, 155, 0.18);
+    --ds-warning: #FCBE2D;
+    --ds-warning-soft: rgba(252, 190, 45, 0.2);
+    --ds-danger: #FD5454;
+    --ds-danger-accent: #F93C65;
+    --ds-danger-soft: rgba(253, 84, 84, 0.18);
+
+    /* Surfaces */
+    --ds-bg: #F5F6FA;
+    --ds-surface: #FFFFFF;
+    --ds-surface-subtle: #F1F4F9;
+    --ds-surface-header: #FCFDFD;
+    --ds-border: #E0E0E0;
+    --ds-border-subtle: #EBECEF;
+    --ds-border-strong: #D5D5D5;
+
+    /* Text */
+    --ds-text: #202224;
+    --ds-text-secondary: #606060;
+    --ds-text-muted: #7B818C;
+    --ds-text-heading: #12163C;
+
+    /* Elevation & shape */
+    --ds-card-shadow: 6px 6px 54px 0px rgba(0, 0, 0, 0.05);
+    --ds-card-radius: 14px;
+    --ds-sidebar-width: 240px;
+    --ds-topbar-height: 70px;
+
+    /* KPI icon tints */
+    --ds-kpi-users-bg: rgba(130, 128, 255, 0.2);
+    --ds-kpi-users-fg: #8280FF;
+    --ds-kpi-orders-bg: rgba(254, 197, 61, 0.2);
+    --ds-kpi-orders-fg: #FEC53D;
+    --ds-kpi-sales-bg: rgba(74, 217, 145, 0.2);
+    --ds-kpi-sales-fg: #4AD991;
+    --ds-kpi-pending-bg: rgba(255, 144, 102, 0.2);
+    --ds-kpi-pending-fg: #FF9066;
+
+    /* Chart */
+    --ds-chart-grid: rgba(151, 151, 151, 0.18);
+    --ds-chart-area-top: rgba(67, 121, 238, 0.24);
+    --ds-chart-area-bottom: rgba(255, 255, 255, 0);
+
+    /* Bootstrap 5 theme variable alignment */
+    --bs-body-bg: var(--ds-bg);
+    --bs-body-color: var(--ds-text);
+    --bs-body-font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --bs-border-color: var(--ds-border);
+    --bs-primary: var(--ds-primary);
+}
+
+[data-bs-theme="dark"] {
+    /* Surfaces (DashStack dark slate companion palette) */
+    --ds-bg: #1B2431;
+    --ds-surface: #273142;
+    --ds-surface-subtle: #323D4E;
+    --ds-surface-header: #323D4E;
+    --ds-border: #313D4F;
+    --ds-border-subtle: #313D4F;
+    --ds-border-strong: #465367;
+
+    /* Text */
+    --ds-text: #FFFFFF;
+    --ds-text-secondary: #C2C9D6;
+    --ds-text-muted: #9BA5B7;
+    --ds-text-heading: #FFFFFF;
+
+    /* Elevation */
+    --ds-card-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+
+    /* Soft semantic tints tuned for dark backgrounds */
+    --ds-primary-soft: rgba(72, 128, 255, 0.22);
+    --ds-success-soft: rgba(0, 182, 155, 0.22);
+    --ds-warning-soft: rgba(252, 190, 45, 0.22);
+    --ds-danger-soft: rgba(253, 84, 84, 0.22);
+
+    /* Chart */
+    --ds-chart-grid: rgba(255, 255, 255, 0.08);
+    --ds-chart-area-top: rgba(72, 128, 255, 0.34);
+    --ds-chart-area-bottom: rgba(39, 49, 66, 0);
+
+    /* Bootstrap 5 alignment */
+    --bs-body-bg: var(--ds-bg);
+    --bs-body-color: var(--ds-text);
+    --bs-border-color: var(--ds-border);
+    --bs-primary: var(--ds-primary);
+}
+
+html,
+body {
+    font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--ds-bg);
+    color: var(--ds-text);
+    margin: 0;
+    min-height: 100vh;
+}
+
 h1:focus {
     outline: none;
 }
 
+.ds-card {
+    background-color: var(--ds-surface);
+    border: 1px solid var(--ds-border-subtle);
+    border-radius: var(--ds-card-radius);
+    box-shadow: var(--ds-card-shadow);
+    color: var(--ds-text);
+}
+
+.ds-page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.0036em;
+    color: var(--ds-text);
+    margin: 0 0 1.5rem;
+}
+
+.ds-status-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.3rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.ds-status-delivered {
+    background-color: var(--ds-success);
+    color: #FFFFFF;
+}
+
+.ds-status-pending {
+    background-color: var(--ds-warning);
+    color: #202224;
+}
+
+.ds-status-rejected {
+    background-color: var(--ds-danger);
+    color: #FFFFFF;
+}
+
 .valid.modified:not([type=checkbox]) {
-    outline: 1px solid #26b050;
+    outline: 1px solid var(--ds-success);
 }
 
 .invalid {
-    outline: 1px solid #e50000;
+    outline: 1px solid var(--ds-danger);
 }
 
 .validation-message {
-    color: #e50000;
+    color: var(--ds-danger);
+}
+
+#blazor-error-ui {
+    background: var(--ds-surface);
+    color: var(--ds-text);
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    border-top: 1px solid var(--ds-border);
+}
+
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    position: absolute;
+    right: 0.75rem;
+    top: 0.5rem;
 }
 
 .blazor-error-boundary {
-    background: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTYiIGhlaWdodD0iNDkiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIG92ZXJmbG93PSJoaWRkZW4iPjxkZWZzPjxjbGlwUGF0aCBpZD0iY2xpcDAiPjxyZWN0IHg9IjIzNSIgeT0iNTEiIHdpZHRoPSI1NiIgaGVpZ2h0PSI0OSIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMCkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yMzUgLTUxKSI+PHBhdGggZD0iTTI2My41MDYgNTFDMjY0LjcxNyA1MSAyNjUuODEzIDUxLjQ4MzcgMjY2LjYwNiA1Mi4yNjU4TDI2Ny4wNTIgNTIuNzk4NyAyNjcuNTM5IDUzLjYyODMgMjkwLjE4NSA5Mi4xODMxIDI5MC41NDUgOTIuNzk1IDI5MC42NTYgOTIuOTk2QzI5MC44NzcgOTMuNTEzIDI5MSA5NC4wODE1IDI5MSA5NC42NzgyIDI5MSA5Ny4wNjUxIDI4OS4wMzggOTkgMjg2LjYxNyA5OUwyNDAuMzgzIDk5QzIzNy45NjMgOTkgMjM2IDk3LjA2NTEgMjM2IDk0LjY3ODIgMjM2IDk0LjM3OTkgMjM2LjAzMSA5NC4wODg2IDIzNi4wODkgOTMuODA3MkwyMzYuMzM4IDkzLjAxNjIgMjM2Ljg1OCA5Mi4xMzE0IDI1OS40NzMgNTMuNjI5NCAyNTkuOTYxIDUyLjc5ODUgMjYwLjQwNyA1Mi4yNjU4QzI2MS4yIDUxLjQ4MzcgMjYyLjI5NiA1MSAyNjMuNTA2IDUxWk0yNjMuNTg2IDY2LjAxODNDMjYwLjczNyA2Ni4wMTgzIDI1OS4zMTMgNjcuMTI0NSAyNTkuMzEzIDY5LjMzNyAyNTkuMzEzIDY5LjYxMDIgMjU5LjMzMiA2OS44NjA4IDI1OS4zNzEgNzAuMDg4N0wyNjEuNzk1IDg0LjAxNjEgMjY1LjM4IDg0LjAxNjEgMjY3LjgyMSA2OS43NDc1QzI2Ny44NiA2OS43MzA5IDI2Ny44NzkgNjkuNTg3NyAyNjcuODc5IDY5LjMxNzkgMjY3Ljg3OSA2Ny4xMTgyIDI2Ni40NDggNjYuMDE4MyAyNjMuNTg2IDY2LjAxODNaTTI2My41NzYgODYuMDU0N0MyNjEuMDQ5IDg2LjA1NDcgMjU5Ljc4NiA4Ny4zMDA1IDI1OS43ODYgODkuNzkyMSAyNTkuNzg2IDkyLjI4MzcgMjYxLjA0OSA5My41Mjk1IDI2My41NzYgOTMuNTI5NSAyNjYuMTE2IDkzLjUyOTUgMjY3LjM4NyA5Mi4yODM3IDI2Ny4zODcgODkuNzkyMSAyNjcuMzg3IDg3LjMwMDUgMjY2LjExNiA4Ni4wNTQ3IDI2My41NzYgODYuMDU0N1oiIGZpbGw9IiNGRkU1MDAiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvZz48L3N2Zz4=) no-repeat 1rem/1.8rem, #b32121;
-    padding: 1rem 1rem 1rem 3.7rem;
-    color: white;
+    background: var(--ds-danger);
+    padding: 1rem 1.25rem;
+    color: #FFFFFF;
+    border-radius: var(--ds-card-radius);
 }
 
-    .blazor-error-boundary::after {
-        content: "An error has occurred."
-    }
-
-.darker-border-checkbox.form-check-input {
-    border-color: #929292;
-}
-
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-    color: var(--bs-secondary-color);
-    text-align: end;
-}
-
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-    text-align: start;
+.blazor-error-boundary::after {
+    content: "An error has occurred.";
 }

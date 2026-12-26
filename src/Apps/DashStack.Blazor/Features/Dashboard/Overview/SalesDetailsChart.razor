@@ -1,0 +1,70 @@
+<section class="ds-card ds-section-card">
+    <div class="ds-section-header">
+        <h2 class="ds-section-title">Sales Details</h2>
+        <div class="ds-month-select">
+            <select class="form-select form-select-sm ds-select"
+                    aria-label="Select sales month"
+                    value="@SelectedMonth"
+                    @onchange="HandleMonthChangedAsync">
+                @foreach (var month in Months)
+                {
+                    <option value="@month">@month</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="ds-chart-container" role="img" aria-label="Sales details area chart for @SelectedMonth">
+        <svg viewBox="0 0 @ViewWidth @ViewHeight" class="ds-chart-svg" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="dsSalesAreaGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" style="stop-color: var(--ds-chart-area-top)" />
+                    <stop offset="100%" style="stop-color: var(--ds-chart-area-bottom)" />
+                </linearGradient>
+            </defs>
+
+            @foreach (var tick in YAxisTicks)
+            {
+                <line x1="@PadLeft"
+                      y1="@tick.Y"
+                      x2="@(ViewWidth - PadRight)"
+                      y2="@tick.Y"
+                      class="ds-chart-gridline" />
+                @RenderSvgText(PadLeft - 12, tick.YValue + 4, "end", "ds-chart-axis-text", tick.Label)
+            }
+
+            @if (!string.IsNullOrEmpty(AreaPath))
+            {
+                <path d="@AreaPath" fill="url(#dsSalesAreaGradient)" />
+            }
+
+            @if (!string.IsNullOrEmpty(LinePath))
+            {
+                <path d="@LinePath" fill="none" stroke="var(--ds-primary)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+            }
+
+            @for (var i = 0; i < PlotPoints.Count; i++)
+            {
+                var pt = PlotPoints[i];
+                var isPeak = i == PeakIndex;
+                <circle cx="@pt.X"
+                        cy="@pt.Y"
+                        r="@(isPeak ? 5.5 : 4)"
+                        fill="@(isPeak ? "var(--ds-primary)" : "var(--ds-surface)")"
+                        stroke="var(--ds-primary)"
+                        stroke-width="2">
+                    <title>@pt.Label: @pt.Value%</title>
+                </circle>
+                @RenderSvgText(pt.XValue, ViewHeight - 8, "middle", "ds-chart-axis-text", pt.Label)
+            }
+
+            @if (PeakPoint is not null)
+            {
+                <g transform="translate(@TooltipX, @TooltipY)">
+                    <rect x="-46" y="-28" width="92" height="22" rx="4" fill="var(--ds-primary)" />
+                    @RenderTooltipText(HighlightValue)
+                </g>
+            }
+        </svg>
+    </div>
+</section>

@@ -1,0 +1,53 @@
+<section class="ds-card ds-section-card">
+    <div class="ds-section-header">
+        <h2 class="ds-section-title">Deals Details</h2>
+        <div class="ds-month-select">
+            <select class="form-select form-select-sm ds-select"
+                    aria-label="Filter deals month"
+                    value="@SelectedMonth"
+                    @onchange="HandleMonthChangedAsync">
+                @foreach (var month in Months)
+                {
+                    <option value="@month">@month</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table ds-deals-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">Product Name</th>
+                    <th scope="col">Location</th>
+                    <th scope="col">Date - Time</th>
+                    <th scope="col">Piece</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var deal in Deals)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="ds-product-thumb" aria-hidden="true">
+                                    <i class="bi @deal.ProductIconClass"></i>
+                                </span>
+                                <span class="fw-semibold">@deal.ProductName</span>
+                            </div>
+                        </td>
+                        <td>@deal.Location</td>
+                        <td>@deal.DateTimeText</td>
+                        <td>@deal.Pieces</td>
+                        <td>@FormatCurrency(deal.Amount)</td>
+                        <td>
+                            <span class="ds-status-pill @GetStatusCssClass(deal.Status)">@deal.Status</span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
