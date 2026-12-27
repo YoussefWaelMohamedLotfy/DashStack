@@ -1,0 +1,60 @@
+<section class="ds-card ds-ui-section-card" aria-labelledby="ds-pie-chart-heading">
+    <div class="ds-ui-section-header">
+        <h2 id="ds-pie-chart-heading" class="ds-ui-section-title">Pie Chart</h2>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var chart in Charts)
+        {
+            var slices = ComputeSlices(chart);
+            <div class="col-12 col-md-6 col-xl-3">
+                <article class="ds-ui-chart-tile">
+                    <div class="ds-ui-tile-header">
+                        <h3 class="ds-ui-tile-title">@chart.Title</h3>
+                        <span class="ds-ui-tile-subtitle">@chart.Subtitle</span>
+                    </div>
+
+                    <div class="ds-ui-radial-body">
+                        <div class="ds-ui-radial-wrap" role="img" aria-label="@chart.Title pie chart">
+                            <svg viewBox="0 0 @ViewSize @ViewSize" class="ds-ui-radial-svg" preserveAspectRatio="xMidYMid meet">
+                                @if (slices.Count == 1)
+                                {
+                                    <circle cx="@Center"
+                                            cy="@Center"
+                                            r="@Radius"
+                                            fill="@slices[0].ColorToken">
+                                        <title>@slices[0].Label: @slices[0].PercentText</title>
+                                    </circle>
+                                }
+                                else
+                                {
+                                    @foreach (var slice in slices)
+                                    {
+                                        <path d="@slice.Path"
+                                              fill="@slice.ColorToken"
+                                              stroke="var(--ds-surface)"
+                                              stroke-width="2"
+                                              class="ds-ui-pie-slice">
+                                            <title>@slice.Label: @slice.PercentText</title>
+                                        </path>
+                                    }
+                                }
+                            </svg>
+                        </div>
+
+                        <ul class="ds-ui-legend" aria-label="@chart.Title legend">
+                            @foreach (var slice in slices)
+                            {
+                                <li class="ds-ui-legend-item">
+                                    <span class="ds-ui-legend-dot" style="background-color: @slice.ColorToken;" aria-hidden="true"></span>
+                                    <span class="ds-ui-legend-label">@slice.Label</span>
+                                    <span class="ds-ui-legend-value">@slice.PercentText</span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+</section>
