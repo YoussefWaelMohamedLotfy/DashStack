@@ -68,6 +68,7 @@ public partial class OrderListsPage : IDisposable
     {
         var raw = e.Value?.ToString();
         SelectedStatus = Enum.TryParse<OrderStatus>(raw, ignoreCase: false, out var parsed)
+            && Enum.IsDefined(parsed)
             ? parsed
             : null;
         CurrentPage = 1;

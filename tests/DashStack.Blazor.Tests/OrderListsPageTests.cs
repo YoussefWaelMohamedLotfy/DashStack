@@ -92,4 +92,23 @@ public sealed class OrderListsPageTests
         await Assert.That(cut.Find("button[aria-label='Previous page']").HasAttribute("disabled")).IsTrue();
         await Assert.That(cut.Find("button[aria-label='Next page']").HasAttribute("disabled")).IsTrue();
     }
+
+    [Test]
+    [Arguments("999")]
+    [Arguments("-1")]
+    public async Task UndefinedNumericStatusValueFallsBackToAllOrders(string rawStatus)
+    {
+        await using BunitContext context = new();
+        context.Services.AddScoped<IOrdersService, MockOrdersService>();
+
+        var cut = context.Render<OrderListsPage>();
+
+        await cut.Find("select[aria-label='Filter by order status']").ChangeAsync(new() { Value = "Rejected" });
+        await Assert.That(cut.Find(".ds-pagination-summary").TextContent.Trim()).IsEqualTo("Showing 1-3 of 3");
+
+        await cut.Find("select[aria-label='Filter by order status']").ChangeAsync(new() { Value = rawStatus });
+
+        await Assert.That(cut.FindAll("tbody tr").Count).IsEqualTo(9);
+        await Assert.That(cut.Find(".ds-pagination-summary").TextContent.Trim()).IsEqualTo("Showing 1-9 of 27");
+    }
 }
