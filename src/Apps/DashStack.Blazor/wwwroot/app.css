@@ -162,7 +162,7 @@ h1:focus {
 }
 
 .validation-message {
-    color: var(--ds-danger);
+    color: var(--bs-danger-text-emphasis);
 }
 
 #blazor-error-ui {

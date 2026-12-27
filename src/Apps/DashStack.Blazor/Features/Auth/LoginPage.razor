@@ -18,7 +18,7 @@
                        class="ds-auth-input"
                        placeholder="esteban_schiller@gmail.com"
                        @bind-Value="Request.Email" />
-            <ValidationMessage For="@(() => Request.Email)" class="text-danger small mt-1" />
+            <ValidationMessage For="@(() => Request.Email)" class="validation-message small mt-1" />
         </div>
 
         <div class="mb-3">
@@ -32,7 +32,7 @@
                        class="ds-auth-input"
                        placeholder="••••••"
                        @bind-Value="Request.Password" />
-            <ValidationMessage For="@(() => Request.Password)" class="text-danger small mt-1" />
+            <ValidationMessage For="@(() => Request.Password)" class="validation-message small mt-1" />
         </div>
 
         <div class="form-check mb-2">

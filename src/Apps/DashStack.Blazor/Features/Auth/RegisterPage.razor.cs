@@ -48,7 +48,7 @@ public partial class RegisterPage : IDisposable
 
             if (result.Succeeded)
             {
-                NavigationManager.NavigateTo(result.RedirectRoute);
+                NavigationManager.NavigateTo(AuthNavigation.ResolveLocalRedirect(result.RedirectRoute));
             }
             else
             {

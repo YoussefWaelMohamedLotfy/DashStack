@@ -129,6 +129,12 @@ public sealed class AuthTests
         await Assert.That(stub.SignInCalls).IsEqualTo(0);
         await Assert.That(cut.Markup).Contains("Email address is required.");
         await Assert.That(cut.Markup).Contains("Password is required.");
+        var messages = cut.FindAll(".validation-message");
+        await Assert.That(messages.Count).IsEqualTo(2);
+        foreach (var message in messages)
+        {
+            await Assert.That(message.ClassList).DoesNotContain("text-danger");
+        }
     }
 
     [Test]
@@ -137,6 +143,7 @@ public sealed class AuthTests
         await using BunitContext context = new();
         context.Services.AddScoped<IAuthService, MockAuthService>();
         var navigation = context.Services.GetRequiredService<NavigationManager>();
+        navigation.NavigateTo("/login");
 
         var cut = context.Render<LoginPage>();
         await cut.Find("#login-email").ChangeAsync(new ChangeEventArgs { Value = "admin@dashstack.io" });
@@ -145,6 +152,35 @@ public sealed class AuthTests
         await cut.Find("form").SubmitAsync();
 
         await Assert.That(new Uri(navigation.Uri).AbsolutePath).IsEqualTo("/");
+    }
+
+    [Test]
+    [Arguments("", "/")]
+    [Arguments("https://evil.example", "/")]
+    [Arguments("//evil.example", "/")]
+    [Arguments("/\\evil.example", "/")]
+    [Arguments("/dashboard", "/dashboard")]
+    public async Task LoginPageSanitizesRedirectRoute(string redirectRoute, string expectedPath)
+    {
+        await using BunitContext context = new();
+        var stub = new StubAuthService
+        {
+            SignInHandler = (_, _) => Task.FromResult(new AuthResult(
+                Succeeded: true,
+                Message: "Signed in.",
+                RedirectRoute: redirectRoute)),
+        };
+        context.Services.AddScoped<IAuthService>(_ => stub);
+        var navigation = context.Services.GetRequiredService<NavigationManager>();
+        navigation.NavigateTo("/login");
+
+        var cut = context.Render<LoginPage>();
+        await cut.Find("#login-email").ChangeAsync(new ChangeEventArgs { Value = "admin@dashstack.io" });
+        await cut.Find("#login-password").ChangeAsync(new ChangeEventArgs { Value = "Password123!" });
+
+        await cut.Find("form").SubmitAsync();
+
+        await Assert.That(new Uri(navigation.Uri).AbsolutePath).IsEqualTo(expectedPath);
     }
 
     [Test]
@@ -229,6 +265,12 @@ public sealed class AuthTests
         await Assert.That(cut.Markup).Contains("Username is required.");
         await Assert.That(cut.Markup).Contains("Password is required.");
         await Assert.That(cut.Markup).Contains("You must accept the terms and conditions.");
+        var messages = cut.FindAll(".validation-message");
+        await Assert.That(messages.Count).IsEqualTo(4);
+        foreach (var message in messages)
+        {
+            await Assert.That(message.ClassList).DoesNotContain("text-danger");
+        }
     }
 
     [Test]
@@ -237,6 +279,7 @@ public sealed class AuthTests
         await using BunitContext context = new();
         context.Services.AddScoped<IAuthService, MockAuthService>();
         var navigation = context.Services.GetRequiredService<NavigationManager>();
+        navigation.NavigateTo("/register");
 
         var cut = context.Render<RegisterPage>();
         await cut.Find("#register-email").ChangeAsync(new ChangeEventArgs { Value = "admin@dashstack.io" });
@@ -247,6 +290,37 @@ public sealed class AuthTests
         await cut.Find("form").SubmitAsync();
 
         await Assert.That(new Uri(navigation.Uri).AbsolutePath).IsEqualTo("/");
+    }
+
+    [Test]
+    [Arguments("", "/")]
+    [Arguments("https://evil.example", "/")]
+    [Arguments("//evil.example", "/")]
+    [Arguments("/\\evil.example", "/")]
+    [Arguments("/dashboard", "/dashboard")]
+    public async Task RegisterPageSanitizesRedirectRoute(string redirectRoute, string expectedPath)
+    {
+        await using BunitContext context = new();
+        var stub = new StubAuthService
+        {
+            RegisterHandler = (_, _) => Task.FromResult(new AuthResult(
+                Succeeded: true,
+                Message: "Registered.",
+                RedirectRoute: redirectRoute)),
+        };
+        context.Services.AddScoped<IAuthService>(_ => stub);
+        var navigation = context.Services.GetRequiredService<NavigationManager>();
+        navigation.NavigateTo("/register");
+
+        var cut = context.Render<RegisterPage>();
+        await cut.Find("#register-email").ChangeAsync(new ChangeEventArgs { Value = "admin@dashstack.io" });
+        await cut.Find("#register-username").ChangeAsync(new ChangeEventArgs { Value = "admin" });
+        await cut.Find("#register-password").ChangeAsync(new ChangeEventArgs { Value = "Password123!" });
+        await cut.Find("#register-terms").ChangeAsync(new ChangeEventArgs { Value = true });
+
+        await cut.Find("form").SubmitAsync();
+
+        await Assert.That(new Uri(navigation.Uri).AbsolutePath).IsEqualTo(expectedPath);
     }
 
     [Test]
@@ -332,6 +406,8 @@ public sealed class AuthTests
 
         await Assert.That(stub.ResetCalls).IsEqualTo(0);
         await Assert.That(cut.Markup).Contains("Enter a valid email address.");
+        var message = cut.Find(".validation-message");
+        await Assert.That(message.ClassList).DoesNotContain("text-danger");
     }
 
     private sealed class StubAuthService : IAuthService
