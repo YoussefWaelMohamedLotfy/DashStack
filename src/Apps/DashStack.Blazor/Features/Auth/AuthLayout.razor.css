@@ -1,0 +1,208 @@
+.ds-auth-shell {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4.5rem 1rem 2rem;
+    background-color: var(--ds-primary);
+    overflow: hidden;
+}
+
+[data-bs-theme="dark"] .ds-auth-shell {
+    background-color: var(--ds-bg);
+}
+
+.ds-auth-theme-toggle {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--ds-border);
+    background-color: var(--ds-surface);
+    color: var(--ds-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: var(--ds-card-shadow);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ds-auth-theme-toggle:hover {
+    background-color: var(--ds-surface-subtle);
+    color: var(--ds-link);
+}
+
+.ds-auth-theme-toggle:focus-visible {
+    outline: none;
+    border-color: var(--ds-primary);
+    box-shadow: 0 0 0 3px var(--ds-primary-soft);
+}
+
+.ds-auth-shape {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+}
+
+[data-bs-theme="dark"] .ds-auth-shape {
+    background: rgba(72, 128, 255, 0.14);
+}
+
+.ds-auth-shape-tl {
+    width: 520px;
+    height: 520px;
+    top: -180px;
+    left: -160px;
+}
+
+.ds-auth-shape-tr {
+    width: 380px;
+    height: 380px;
+    top: -120px;
+    right: -120px;
+}
+
+.ds-auth-shape-bl {
+    width: 440px;
+    height: 440px;
+    bottom: -180px;
+    left: -120px;
+}
+
+.ds-auth-shape-br {
+    width: 560px;
+    height: 560px;
+    bottom: -220px;
+    right: -180px;
+}
+
+.ds-auth-card-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 630px;
+}
+
+.ds-auth-card-wrapper ::deep .ds-auth-card {
+    background-color: var(--ds-surface);
+    color: var(--ds-text);
+    border: 1px solid var(--ds-border);
+    border-radius: 24px;
+    padding: 3.5rem 3rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+}
+
+.ds-auth-card-wrapper ::deep .ds-auth-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--ds-text);
+    text-align: center;
+    margin-bottom: 0.75rem;
+}
+
+.ds-auth-card-wrapper ::deep .ds-auth-subtitle {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--ds-text-secondary);
+    text-align: center;
+    margin-bottom: 2.25rem;
+}
+
+.ds-auth-card-wrapper ::deep .ds-auth-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ds-text);
+    margin-bottom: 0.625rem;
+}
+
+.ds-auth-card-wrapper ::deep .ds-auth-check-label {
+    color: var(--ds-text-secondary);
+}
+
+.ds-auth-card-wrapper ::deep .ds-auth-input {
+    width: 100%;
+    height: 56px;
+    border-radius: 8px;
+    border: 1px solid var(--ds-border-strong);
+    background-color: var(--ds-surface-subtle);
+    color: var(--ds-text);
+    padding: 0 1rem;
+    font-size: 1rem;
+}
+
+.ds-auth-card-wrapper ::deep .ds-auth-input::placeholder {
+    color: var(--ds-text-muted);
+}
+
+.ds-auth-card-wrapper ::deep .ds-auth-input:focus {
+    outline: none;
+    border-color: var(--ds-primary);
+    box-shadow: 0 0 0 3px var(--ds-primary-soft);
+}
+
+.ds-auth-card-wrapper ::deep .ds-auth-submit {
+    width: 100%;
+    max-width: 418px;
+    height: 56px;
+    margin: 2rem auto 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--ds-primary);
+    color: #ffffff;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    transition: background-color 0.15s ease;
+}
+
+.ds-auth-card-wrapper ::deep .ds-auth-submit:hover:not(:disabled) {
+    background-color: var(--ds-primary-hover);
+}
+
+.ds-auth-card-wrapper ::deep .ds-auth-submit:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--ds-primary-soft);
+}
+
+.ds-auth-card-wrapper ::deep .ds-auth-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.ds-auth-card-wrapper ::deep .ds-auth-footer {
+    text-align: center;
+    font-size: 1rem;
+    color: var(--ds-text-secondary);
+}
+
+.ds-auth-card-wrapper ::deep .ds-auth-link {
+    color: var(--ds-link);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.ds-auth-card-wrapper ::deep .ds-auth-muted-link {
+    color: var(--ds-text-secondary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ds-auth-card-wrapper ::deep .ds-auth-muted-link:hover {
+    color: var(--ds-link);
+}
+
+@media (max-width: 575.98px) {
+    .ds-auth-card-wrapper ::deep .ds-auth-card {
+        padding: 2rem 1.5rem;
+        border-radius: 16px;
+    }
+}
