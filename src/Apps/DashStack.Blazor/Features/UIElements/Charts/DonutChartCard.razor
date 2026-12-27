@@ -1,0 +1,68 @@
+<section class="ds-card ds-ui-section-card" aria-labelledby="ds-donut-chart-heading">
+    <div class="ds-ui-section-header">
+        <h2 id="ds-donut-chart-heading" class="ds-ui-section-title">Donut Chart</h2>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var chart in Charts)
+        {
+            var arcs = ComputeArcs(chart);
+            <div class="col-12 col-md-6 col-xl-3">
+                <article class="ds-ui-chart-tile">
+                    <div class="ds-ui-tile-header">
+                        <h3 class="ds-ui-tile-title">@chart.Title</h3>
+                    </div>
+
+                    <div class="ds-ui-radial-body">
+                        <div class="ds-ui-radial-wrap" role="img" aria-label="@chart.Title donut chart, @chart.CenterValue @chart.CenterLabel">
+                            <svg viewBox="0 0 @ViewSize @ViewSize" class="ds-ui-radial-svg" preserveAspectRatio="xMidYMid meet">
+                                <circle cx="@Center"
+                                        cy="@Center"
+                                        r="@Radius"
+                                        fill="none"
+                                        stroke="var(--ds-surface-subtle)"
+                                        stroke-width="@StrokeWidth" />
+
+                                @foreach (var arc in arcs)
+                                {
+                                    <circle cx="@Center"
+                                            cy="@Center"
+                                            r="@Radius"
+                                            fill="none"
+                                            stroke="@arc.ColorToken"
+                                            stroke-width="@StrokeWidth"
+                                            stroke-dasharray="@arc.DashArray"
+                                            stroke-dashoffset="@arc.DashOffset"
+                                            transform="rotate(-90 @Center @Center)"
+                                            class="ds-ui-donut-arc">
+                                        <title>@arc.Label: @arc.PercentText</title>
+                                    </circle>
+                                }
+
+                                <text x="@Center"
+                                      y="@(Center - 2)"
+                                      text-anchor="middle"
+                                      class="ds-ui-donut-value">@chart.CenterValue</text>
+                                <text x="@Center"
+                                      y="@(Center + 16)"
+                                      text-anchor="middle"
+                                      class="ds-ui-donut-label">@chart.CenterLabel</text>
+                            </svg>
+                        </div>
+
+                        <ul class="ds-ui-legend" aria-label="@chart.Title legend">
+                            @foreach (var arc in arcs)
+                            {
+                                <li class="ds-ui-legend-item">
+                                    <span class="ds-ui-legend-dot" style="background-color: @arc.ColorToken;" aria-hidden="true"></span>
+                                    <span class="ds-ui-legend-label">@arc.Label</span>
+                                    <span class="ds-ui-legend-value">@arc.PercentText</span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+</section>
