@@ -125,7 +125,8 @@ public sealed class SettingsPageTests
 
         var settingsLink = cut.Find("a.ds-nav-link[href='/settings']");
         await Assert.That(settingsLink.TextContent.Trim()).IsEqualTo("Settings");
-        await Assert.That(cut.FindAll("span.ds-nav-disabled").Any(el => el.TextContent.Contains("Logout", StringComparison.Ordinal))).IsTrue();
+        var logoutLink = cut.Find("a.ds-nav-link[href='/login']");
+        await Assert.That(logoutLink.TextContent.Trim()).IsEqualTo("Logout");
     }
 
     [Test]
