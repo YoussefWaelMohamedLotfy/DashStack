@@ -1,0 +1,123 @@
+@page "/favorites"
+
+<PageTitle>Favorites - DashStack</PageTitle>
+
+<div class="ds-fav-header">
+    <div>
+        <h1 class="ds-page-title mb-1">Favorites</h1>
+        @if (IsLoaded)
+        {
+            <p class="ds-fav-subtitle mb-0">
+                @VisibleFavorites.Count @(VisibleFavorites.Count == 1 ? "item" : "items") saved
+            </p>
+        }
+    </div>
+
+    @if (IsLoaded && RemovedCount > 0)
+    {
+        <button type="button"
+                class="btn ds-fav-restore-btn"
+                @onclick="RestoreDefaultsAsync">
+            <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>
+            Restore Favorites (@RemovedCount)
+        </button>
+    }
+</div>
+
+@if (!string.IsNullOrEmpty(StatusMessage))
+{
+    <div class="ds-fav-status" role="status" aria-live="polite">
+        <i class="bi bi-info-circle me-2" aria-hidden="true"></i>
+        <span>@StatusMessage</span>
+    </div>
+}
+
+@if (!IsLoaded)
+{
+    <div class="ds-card p-4 text-center text-secondary">
+        <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+        Loading favorites...
+    </div>
+}
+else if (VisibleFavorites.Count == 0)
+{
+    <section class="ds-card ds-fav-empty" aria-label="No favorite products">
+        <div class="ds-fav-empty-icon" aria-hidden="true">
+            <i class="bi bi-heart"></i>
+        </div>
+        <h2 class="ds-fav-empty-title">No favorites yet</h2>
+        <p class="ds-fav-empty-text">
+            You have removed all products from your favorites list. Restore the default collection to start again.
+        </p>
+        <button type="button"
+                class="btn btn-primary ds-fav-empty-btn"
+                @onclick="RestoreDefaultsAsync">
+            <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>
+            Restore Favorites
+        </button>
+    </section>
+}
+else
+{
+    <section class="row g-4" aria-label="Favorite products">
+        @foreach (var product in VisibleFavorites)
+        {
+            <div class="col-12 col-md-6 col-xl-4" @key="product.Id">
+                <FavoriteProductCard Product="@product"
+                                     OnToggleFavorite="ToggleFavoriteAsync"
+                                     OnEditProduct="OpenEditDialog" />
+            </div>
+        }
+    </section>
+}
+
+@if (EditingProduct is not null)
+{
+    <div class="ds-fav-modal-backdrop" @onclick="CloseEditDialog">
+        <div class="ds-card ds-fav-modal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="edit-favorite-title"
+             @onclick:stopPropagation="true">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                <h2 id="edit-favorite-title" class="ds-fav-modal-title mb-0">Edit Product</h2>
+                <button type="button"
+                        class="btn-close ds-fav-close-btn"
+                        aria-label="Close edit product dialog"
+                        @onclick="CloseEditDialog"></button>
+            </div>
+
+            <form @onsubmit="SaveEditAsync" @onsubmit:preventDefault="true">
+                <div class="mb-3">
+                    <label for="edit-product-name" class="form-label ds-fav-label">Product Name</label>
+                    <input id="edit-product-name"
+                           type="text"
+                           class="form-control ds-fav-input"
+                           @bind="EditName"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label for="edit-product-price" class="form-label ds-fav-label">Price (USD)</label>
+                    <input id="edit-product-price"
+                           type="number"
+                           step="0.01"
+                           min="0"
+                           class="form-control ds-fav-input"
+                           @bind="EditPrice"
+                           required />
+                </div>
+
+                @if (!string.IsNullOrEmpty(EditError))
+                {
+                    <p class="ds-fav-error mb-3" role="alert">@EditError</p>
+                }
+
+                <div class="d-flex justify-content-end gap-2">
+                    <button type="button" class="btn ds-fav-cancel-btn" @onclick="CloseEditDialog">Cancel</button>
+                    <button type="submit" class="btn btn-primary ds-fav-save-btn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}
