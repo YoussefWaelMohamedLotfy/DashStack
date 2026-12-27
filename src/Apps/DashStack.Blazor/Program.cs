@@ -1,6 +1,7 @@
 using DashStack.Blazor.Components;
 using DashStack.Blazor.Features.Dashboard.Services;
 using DashStack.Blazor.Features.Favorites.Services;
+using DashStack.Blazor.Features.Products.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,9 +13,10 @@ builder.Services.AddRazorComponents()
 
 builder.Services.AddBootstrapBlazor();
 
-// Feature services (replace mock implementations with HTTP clients when backend is ready).
+// Feature services (replace mock services with HTTP client implementations when backend is ready).
 builder.Services.AddScoped<IDashboardService, MockDashboardService>();
 builder.Services.AddScoped<IFavoritesService, MockFavoritesService>();
+builder.Services.AddScoped<IProductsService, MockProductsService>();
 
 var app = builder.Build();
 
