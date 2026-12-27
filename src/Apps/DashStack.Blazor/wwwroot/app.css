@@ -9,8 +9,11 @@
     --ds-success: #00B69B;
     --ds-success-soft: rgba(0, 182, 155, 0.18);
     --ds-warning: #FCBE2D;
+    --ds-warning-fg: #D97706;
     --ds-warning-soft: rgba(252, 190, 45, 0.2);
+    --ds-warning-text: #8A5A00;
     --ds-danger: #FD5454;
+    --ds-danger-hover: #E04343;
     --ds-danger-accent: #F93C65;
     --ds-danger-soft: rgba(253, 84, 84, 0.18);
 
@@ -18,7 +21,9 @@
     --ds-bg: #F5F6FA;
     --ds-surface: #FFFFFF;
     --ds-surface-subtle: #F1F4F9;
+    --ds-surface-hover: #E6EBF2;
     --ds-surface-header: #FCFDFD;
+    --ds-backdrop: rgba(18, 22, 60, 0.45);
     --ds-border: #E0E0E0;
     --ds-border-subtle: #EBECEF;
     --ds-border-strong: #D5D5D5;
@@ -80,7 +85,9 @@
     --ds-bg: #1B2431;
     --ds-surface: #273142;
     --ds-surface-subtle: #323D4E;
+    --ds-surface-hover: #3D4A5E;
     --ds-surface-header: #323D4E;
+    --ds-backdrop: rgba(0, 0, 0, 0.6);
     --ds-border: #313D4F;
     --ds-border-subtle: #313D4F;
     --ds-border-strong: #465367;
@@ -97,7 +104,9 @@
     /* Soft semantic tints tuned for dark backgrounds */
     --ds-primary-soft: rgba(72, 128, 255, 0.22);
     --ds-success-soft: rgba(0, 182, 155, 0.22);
+    --ds-warning-fg: var(--ds-warning);
     --ds-warning-soft: rgba(252, 190, 45, 0.22);
+    --ds-warning-text: var(--ds-warning);
     --ds-danger-soft: rgba(253, 84, 84, 0.22);
 
     /* Chart */

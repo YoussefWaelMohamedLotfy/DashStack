@@ -1,0 +1,53 @@
+@using DashStack.Blazor.Features.Inbox.Models
+
+<aside class="ds-card ds-inbox-sidebar" aria-label="Mailbox navigation">
+    <button type="button"
+            class="btn ds-inbox-compose-btn w-100"
+            @onclick="OnComposeClicked">
+        <i class="bi bi-plus-lg me-2" aria-hidden="true"></i>
+        <span>Compose</span>
+    </button>
+
+    <section class="ds-inbox-sidebar-section" aria-labelledby="inbox-folders-heading">
+        <h2 id="inbox-folders-heading" class="ds-inbox-section-heading">My Email</h2>
+        <nav aria-label="Email folders">
+            <ul class="ds-inbox-folder-list">
+                @foreach (var folder in Folders)
+                {
+                    var isActive = folder.Folder == SelectedFolder;
+                    <li>
+                        <button type="button"
+                                class="ds-inbox-folder-btn @(isActive ? "is-active" : string.Empty)"
+                                aria-current="@(isActive ? "page" : null)"
+                                @onclick="() => OnFolderSelected.InvokeAsync(folder.Folder)">
+                            <span class="ds-inbox-folder-name">
+                                <i class="bi @folder.IconClass" aria-hidden="true"></i>
+                                <span>@folder.Name</span>
+                            </span>
+                            <span class="ds-inbox-folder-count">@folder.Count</span>
+                        </button>
+                    </li>
+                }
+            </ul>
+        </nav>
+    </section>
+
+    <section class="ds-inbox-sidebar-section" aria-labelledby="inbox-labels-heading">
+        <h2 id="inbox-labels-heading" class="ds-inbox-section-heading">Label</h2>
+        <ul class="ds-inbox-label-list">
+            @foreach (var label in Labels)
+            {
+                var isSelected = SelectedLabel == label.Label;
+                <li>
+                    <button type="button"
+                            class="ds-inbox-label-btn @(isSelected ? "is-active" : string.Empty)"
+                            aria-pressed="@(isSelected ? "true" : "false")"
+                            @onclick="() => ToggleLabelAsync(label.Label)">
+                        <span class="ds-inbox-label-square @label.CssClass" aria-hidden="true"></span>
+                        <span>@label.Name</span>
+                    </button>
+                </li>
+            }
+        </ul>
+    </section>
+</aside>
