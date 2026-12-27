@@ -1,4 +1,4 @@
-﻿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
 
 <BootstrapBlazorRoot>
     <div class="ds-shell @(IsSidebarCollapsed ? "ds-sidebar-collapsed" : string.Empty) @(IsMobileMenuOpen ? "ds-mobile-open" : string.Empty)">
@@ -15,22 +15,7 @@
                 <div class="ds-nav-group">
                     @foreach (var item in PrimaryNavItems)
                     {
-                        <div class="ds-nav-row">
-                            @if (item.IsAvailable)
-                            {
-                                <NavLink href="@item.Href" Match="@item.Match" class="ds-nav-link" @onclick="CloseMobileMenu">
-                                    <i class="bi @item.IconClass ds-nav-icon" aria-hidden="true"></i>
-                                    <span class="ds-nav-label">@item.Label</span>
-                                </NavLink>
-                            }
-                            else
-                            {
-                                <span class="ds-nav-link ds-nav-disabled" title="Coming soon" aria-disabled="true">
-                                    <i class="bi @item.IconClass ds-nav-icon" aria-hidden="true"></i>
-                                    <span class="ds-nav-label">@item.Label</span>
-                                </span>
-                            }
-                        </div>
+                        @RenderNavItem(item)
                     }
                 </div>
 
@@ -40,12 +25,7 @@
                 <div class="ds-nav-group">
                     @foreach (var item in PageNavItems)
                     {
-                        <div class="ds-nav-row">
-                            <span class="ds-nav-link ds-nav-disabled" title="Coming soon" aria-disabled="true">
-                                <i class="bi @item.IconClass ds-nav-icon" aria-hidden="true"></i>
-                                <span class="ds-nav-label">@item.Label</span>
-                            </span>
-                        </div>
+                        @RenderNavItem(item)
                     }
                 </div>
 
@@ -54,12 +34,7 @@
                 <div class="ds-nav-group mt-auto">
                     @foreach (var item in FooterNavItems)
                     {
-                        <div class="ds-nav-row">
-                            <span class="ds-nav-link ds-nav-disabled" title="Coming soon" aria-disabled="true">
-                                <i class="bi @item.IconClass ds-nav-icon" aria-hidden="true"></i>
-                                <span class="ds-nav-label">@item.Label</span>
-                            </span>
-                        </div>
+                        @RenderNavItem(item)
                     }
                 </div>
             </nav>
@@ -133,6 +108,32 @@
     <div id="blazor-error-ui" data-nosnippet>
         An unhandled error has occurred.
         <a href="." class="reload">Reload</a>
-        <span class="dismiss">🗙</span>
+        <span class="dismiss">??</span>
     </div>
 </BootstrapBlazorRoot>
+
+@code {
+    private RenderFragment<NavMenuItem> RenderNavItem => item => @<div class="ds-nav-row">
+        @if (item.IsAvailable)
+        {
+            <NavLink href="@item.Href"
+                     Match="@item.Match"
+                     class="ds-nav-link"
+                     title="@item.Label"
+                     aria-label="@item.Label"
+                     @onclick="CloseMobileMenu">
+                <i class="bi @item.IconClass ds-nav-icon" aria-hidden="true"></i>
+                <span class="ds-nav-label">@item.Label</span>
+            </NavLink>
+        }
+        else
+        {
+            <span class="ds-nav-link ds-nav-disabled"
+                  title="@($"{item.Label} (Coming soon)")"
+                  aria-disabled="true">
+                <i class="bi @item.IconClass ds-nav-icon" aria-hidden="true"></i>
+                <span class="ds-nav-label">@item.Label</span>
+            </span>
+        }
+    </div>;
+}

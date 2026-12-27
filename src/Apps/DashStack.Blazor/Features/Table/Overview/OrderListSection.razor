@@ -1,0 +1,71 @@
+<section class="ds-card ds-table-card" aria-labelledby="order-list-heading">
+    <div class="ds-table-header">
+        <h2 id="order-list-heading" class="ds-table-title">Order List</h2>
+        <div class="ds-table-controls">
+            <div class="ds-search-box">
+                <i class="bi bi-search ds-search-icon" aria-hidden="true"></i>
+                <input type="search"
+                       class="form-control form-control-sm ds-search-input"
+                       placeholder="Search orders..."
+                       aria-label="Search orders"
+                       value="@SearchQuery"
+                       @oninput="HandleSearchInput" />
+            </div>
+            <select class="form-select form-select-sm ds-status-filter"
+                    aria-label="Filter orders by status"
+                    value="@SelectedStatusFilter"
+                    @onchange="HandleStatusFilterChanged">
+                <option value="All">All Statuses</option>
+                <option value="Completed">Completed</option>
+                <option value="Processing">Processing</option>
+                <option value="Rejected">Rejected</option>
+                <option value="OnHold">On Hold</option>
+                <option value="InTransit">In Transit</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table ds-data-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">NAME</th>
+                    <th scope="col">ADDRESS</th>
+                    <th scope="col">DATE</th>
+                    <th scope="col">TYPE</th>
+                    <th scope="col">STATUS</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var filteredOrders = GetFilteredOrders();
+                }
+                @if (filteredOrders.Count == 0)
+                {
+                    <tr>
+                        <td colspan="6" class="ds-empty-row">No orders match your current search or filter.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var order in filteredOrders)
+                    {
+                        <tr @key="order.Id">
+                            <td class="ds-order-id">@order.Id</td>
+                            <td class="ds-stock-name">@order.CustomerName</td>
+                            <td>@order.Address</td>
+                            <td>@order.DateText</td>
+                            <td>@order.Type</td>
+                            <td>
+                                <span class="ds-order-pill @GetStatusCssClass(order.Status)">
+                                    @GetStatusLabel(order.Status)
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

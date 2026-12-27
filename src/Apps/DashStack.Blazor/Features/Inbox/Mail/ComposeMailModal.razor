@@ -1,0 +1,92 @@
+@using DashStack.Blazor.Features.Inbox.Models
+
+@if (IsOpen)
+{
+    <div class="ds-inbox-modal-backdrop" @onclick="CloseAsync">
+        <div @ref="_dialogRef"
+             class="ds-card ds-inbox-modal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="compose-modal-title"
+             tabindex="-1"
+             @onkeydown="HandleKeyDownAsync"
+             @onclick:stopPropagation="true">
+            <div class="ds-inbox-modal-header">
+                <h2 id="compose-modal-title" class="ds-inbox-modal-title">New Message</h2>
+                <button type="button"
+                        class="btn ds-inbox-icon-btn"
+                        aria-label="Close compose dialog"
+                        @onclick="CloseAsync">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <form class="ds-inbox-modal-body" @onsubmit="SubmitAsync">
+                @if (!string.IsNullOrEmpty(_validationError))
+                {
+                    <div class="alert alert-danger py-2 px-3 mb-3" role="alert">
+                        @_validationError
+                    </div>
+                }
+
+                <div class="mb-3">
+                    <label for="compose-to" class="form-label ds-inbox-form-label">To</label>
+                    <input @ref="_toInputRef"
+                           id="compose-to"
+                           type="email"
+                           class="form-control ds-inbox-input"
+                           placeholder="recipient@dashstack.io"
+                           required
+                           @bind="_to"
+                           @bind:event="oninput" />
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-sm-8">
+                        <label for="compose-subject" class="form-label ds-inbox-form-label">Subject</label>
+                        <input id="compose-subject"
+                               type="text"
+                               class="form-control ds-inbox-input"
+                               placeholder="Enter message subject"
+                               @bind="_subject"
+                               @bind:event="oninput" />
+                    </div>
+                    <div class="col-12 col-sm-4">
+                        <label for="compose-label" class="form-label ds-inbox-form-label">Label</label>
+                        <select id="compose-label"
+                                class="form-select ds-inbox-input"
+                                @bind="_label">
+                            @foreach (var label in Enum.GetValues<MailLabel>())
+                            {
+                                <option value="@label">@label</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="compose-body" class="form-label ds-inbox-form-label">Message</label>
+                    <textarea id="compose-body"
+                              class="form-control ds-inbox-textarea"
+                              rows="6"
+                              placeholder="Write your message..."
+                              required
+                              @bind="_body"
+                              @bind:event="oninput"></textarea>
+                </div>
+
+                <div class="ds-inbox-modal-footer">
+                    <button type="button"
+                            class="btn ds-inbox-cancel-btn"
+                            @onclick="CloseAsync">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn ds-inbox-send-btn">
+                        <span>Send</span>
+                        <i class="bi bi-send ms-2" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+}

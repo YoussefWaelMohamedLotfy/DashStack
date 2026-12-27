@@ -1,0 +1,125 @@
+.ds-contact-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100%;
+    min-height: 360px;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ds-contact-card:hover {
+    transform: translateY(-2px);
+}
+
+.ds-contact-banner {
+    height: 220px;
+    margin: 0.75rem 0.75rem 0;
+    border-radius: calc(var(--ds-card-radius) - 2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.ds-contact-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--ds-contact-avatar-fg);
+    background: var(--ds-contact-avatar-bg);
+    border: 2px solid var(--ds-contact-avatar-border);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+    backdrop-filter: blur(4px);
+}
+
+.ds-contact-accent-blue {
+    background: linear-gradient(135deg, var(--ds-contact-accent-blue-start) 0%, var(--ds-contact-accent-blue-end) 100%);
+}
+
+.ds-contact-accent-purple {
+    background: linear-gradient(135deg, var(--ds-contact-accent-purple-start) 0%, var(--ds-contact-accent-purple-end) 100%);
+}
+
+.ds-contact-accent-teal {
+    background: linear-gradient(135deg, var(--ds-contact-accent-teal-start) 0%, var(--ds-contact-accent-teal-end) 100%);
+}
+
+.ds-contact-accent-amber {
+    background: linear-gradient(135deg, var(--ds-contact-accent-amber-start) 0%, var(--ds-contact-accent-amber-end) 100%);
+}
+
+.ds-contact-accent-rose {
+    background: linear-gradient(135deg, var(--ds-contact-accent-rose-start) 0%, var(--ds-contact-accent-rose-end) 100%);
+}
+
+.ds-contact-accent-indigo {
+    background: linear-gradient(135deg, var(--ds-contact-accent-indigo-start) 0%, var(--ds-contact-accent-indigo-end) 100%);
+}
+
+.ds-contact-body {
+    padding: 1.5rem 1.25rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+}
+
+.ds-contact-name {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--ds-text);
+    margin: 0 0 0.3rem;
+}
+
+.ds-contact-email {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ds-text-muted);
+    margin: 0 0 1.25rem;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ds-contact-message-btn {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--ds-border-strong);
+    background-color: transparent;
+    color: var(--ds-text-secondary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ds-contact-message-btn:hover:not(:disabled),
+.ds-contact-message-btn:focus-visible:not(:disabled) {
+    background-color: var(--ds-primary-soft);
+    border-color: var(--ds-primary);
+    color: var(--ds-primary);
+    outline: none;
+}
+
+.ds-contact-message-btn:focus-visible:not(:disabled) {
+    box-shadow: 0 0 0 3px var(--ds-primary-soft);
+}
+
+.ds-contact-message-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

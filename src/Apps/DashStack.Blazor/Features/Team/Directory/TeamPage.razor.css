@@ -1,0 +1,261 @@
+.ds-team-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+::deep .ds-primary-btn {
+    background-color: var(--ds-primary);
+    border: 1px solid var(--ds-primary);
+    border-radius: 6px;
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: 700;
+    padding: 0.7rem 1.35rem;
+    line-height: 1.25;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+::deep .ds-primary-btn:hover,
+::deep .ds-primary-btn:focus-visible {
+    background-color: var(--ds-primary-hover);
+    border-color: var(--ds-primary-hover);
+    color: #FFFFFF;
+}
+
+::deep .ds-team-card {
+    padding: 2rem 1.25rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-radius: var(--ds-card-radius);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+::deep .ds-team-card:hover {
+    transform: translateY(-2px);
+}
+
+::deep .ds-team-avatar-ring {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    margin-bottom: 1.25rem;
+    flex-shrink: 0;
+}
+
+::deep .ds-team-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background-color: var(--ds-surface);
+    border: 1px solid var(--ds-border-subtle);
+}
+
+::deep .ds-avatar-primary {
+    background-color: var(--ds-primary-soft);
+    color: var(--ds-primary);
+}
+
+::deep .ds-avatar-users {
+    background-color: var(--ds-kpi-users-bg);
+    color: var(--ds-kpi-users-fg);
+}
+
+::deep .ds-avatar-sales {
+    background-color: var(--ds-kpi-sales-bg);
+    color: var(--ds-kpi-sales-fg);
+}
+
+::deep .ds-avatar-orders {
+    background-color: var(--ds-kpi-orders-bg);
+    color: var(--ds-kpi-orders-fg);
+}
+
+::deep .ds-avatar-pending {
+    background-color: var(--ds-kpi-pending-bg);
+    color: var(--ds-kpi-pending-fg);
+}
+
+::deep .ds-team-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ds-text);
+    margin: 0 0 0.35rem;
+    line-height: 1.35;
+}
+
+::deep .ds-team-role {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ds-text-secondary);
+    margin: 0 0 0.55rem;
+    line-height: 1.3;
+}
+
+::deep .ds-team-email {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--ds-text-muted);
+    text-decoration: none;
+    word-break: break-word;
+    line-height: 1.35;
+}
+
+::deep .ds-team-email:hover,
+::deep .ds-team-email:focus-visible {
+    color: var(--ds-primary);
+    text-decoration: underline;
+}
+
+::deep .ds-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(18, 22, 60, 0.52);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    z-index: 1050;
+    overflow-y: auto;
+}
+
+::deep .ds-modal-dialog {
+    width: 100%;
+    max-width: 780px;
+    padding: 2rem;
+    border-radius: var(--ds-card-radius);
+    max-height: calc(100vh - 2.5rem);
+    overflow-y: auto;
+}
+
+::deep .ds-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+::deep .ds-modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ds-text);
+    margin: 0;
+}
+
+::deep .ds-modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--ds-border);
+    background-color: var(--ds-surface-subtle);
+    color: var(--ds-text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+::deep .ds-modal-close:hover,
+::deep .ds-modal-close:focus-visible {
+    background-color: var(--ds-border-subtle);
+    color: var(--ds-text);
+}
+
+::deep .ds-photo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1.75rem;
+}
+
+::deep .ds-photo-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: var(--ds-surface-subtle);
+    border: 1px solid var(--ds-border);
+    color: var(--ds-text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+::deep .ds-photo-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ds-primary);
+}
+
+::deep .ds-form-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ds-text-secondary);
+    margin-bottom: 0.45rem;
+}
+
+::deep .ds-form-control {
+    background-color: var(--ds-surface-header);
+    border: 1px solid var(--ds-border-strong);
+    color: var(--ds-text);
+    border-radius: 6px;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.875rem;
+}
+
+::deep .ds-form-control::placeholder {
+    color: var(--ds-text-muted);
+}
+
+::deep .ds-form-control:focus {
+    background-color: var(--ds-surface);
+    border-color: var(--ds-primary);
+    color: var(--ds-text);
+    box-shadow: 0 0 0 0.2rem var(--ds-primary-soft);
+}
+
+::deep .ds-modal-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+::deep .ds-submit-btn {
+    min-width: 240px;
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    border-radius: 10px;
+}
+
+@media (max-width: 575.98px) {
+    ::deep .ds-modal-dialog {
+        padding: 1.25rem;
+    }
+
+    ::deep .ds-submit-btn {
+        width: 100%;
+    }
+}
