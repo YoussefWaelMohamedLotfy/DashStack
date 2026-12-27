@@ -1,0 +1,130 @@
+@page "/invoice"
+
+<PageTitle>Invoice - DashStack</PageTitle>
+
+<div class="ds-invoice-header">
+    <h1 class="ds-page-title mb-0">Invoice</h1>
+
+    @if (AvailableInvoices.Count > 1)
+    {
+        <div class="ds-invoice-switcher ds-no-print">
+            <label for="invoice-selector" class="visually-hidden">Select invoice</label>
+            <select id="invoice-selector"
+                    class="form-select form-select-sm ds-invoice-select"
+                    aria-label="Select invoice"
+                    value="@SelectedInvoiceNumber"
+                    @onchange="HandleInvoiceChangedAsync">
+                @foreach (var option in AvailableInvoices)
+                {
+                    <option value="@option.InvoiceNumber">@option.DisplayLabel</option>
+                }
+            </select>
+        </div>
+    }
+</div>
+
+@if (!string.IsNullOrEmpty(StatusMessage))
+{
+    <div class="ds-invoice-banner ds-no-print @(IsErrorStatus ? "ds-invoice-banner-error" : "ds-invoice-banner-success")"
+         role="status"
+         aria-live="polite">
+        <div class="d-flex align-items-center gap-2">
+            <i class="bi @(IsErrorStatus ? "bi-exclamation-circle-fill" : "bi-check-circle-fill")" aria-hidden="true"></i>
+            <span>@StatusMessage</span>
+        </div>
+        <button type="button"
+                class="ds-banner-dismiss"
+                aria-label="Dismiss notification"
+                @onclick="DismissStatus">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+}
+
+@if (CurrentInvoice is null)
+{
+    <div class="ds-card p-4 text-center text-secondary">
+        <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+        Loading invoice...
+    </div>
+}
+else
+{
+    <article class="ds-card ds-invoice-card" aria-label="Invoice @CurrentInvoice.InvoiceNumber">
+        <header class="ds-invoice-meta">
+            <div class="ds-invoice-meta-col">
+                <p class="ds-meta-label">Invoice From :</p>
+                <p class="ds-meta-name">@CurrentInvoice.From.Name</p>
+                <p class="ds-meta-detail">@CurrentInvoice.From.Address</p>
+            </div>
+
+            <div class="ds-invoice-meta-col">
+                <p class="ds-meta-label">Invoice To :</p>
+                <p class="ds-meta-name">@CurrentInvoice.To.Name</p>
+                <p class="ds-meta-detail">@CurrentInvoice.To.Address</p>
+            </div>
+
+            <div class="ds-invoice-meta-col ds-invoice-dates">
+                <p class="ds-meta-date-row">
+                    <span class="ds-meta-date-label">Invoice Date :</span>
+                    <span class="ds-meta-date-value">@FormatDate(CurrentInvoice.InvoiceDate)</span>
+                </p>
+                <p class="ds-meta-date-row mb-0">
+                    <span class="ds-meta-date-label">Due Date :</span>
+                    <span class="ds-meta-date-value">@FormatDate(CurrentInvoice.DueDate)</span>
+                </p>
+            </div>
+        </header>
+
+        <div class="table-responsive ds-invoice-table-wrap">
+            <table class="table ds-invoice-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">Serial No.</th>
+                        <th scope="col">Description</th>
+                        <th scope="col" class="text-center">Quantity</th>
+                        <th scope="col" class="text-end">Base Cost</th>
+                        <th scope="col" class="text-end">Total Cost</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in CurrentInvoice.Items)
+                    {
+                        <tr>
+                            <td>@item.SerialNo</td>
+                            <td class="ds-item-description">@item.Description</td>
+                            <td class="text-center">@item.Quantity</td>
+                            <td class="text-end">@FormatCurrency(item.BaseCost)</td>
+                            <td class="text-end ds-item-total">@FormatCurrency(item.TotalCost)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="ds-invoice-total-row">
+            <span class="ds-invoice-total-label">Total =</span>
+            <span class="ds-invoice-total-value">@FormatCurrency(CurrentInvoice.TotalAmount)</span>
+        </div>
+
+        <footer class="ds-invoice-actions ds-no-print">
+            <button type="button"
+                    class="ds-btn-print"
+                    aria-label="Print invoice"
+                    title="Print invoice"
+                    @onclick="PrintInvoiceAsync">
+                <i class="bi bi-printer-fill" aria-hidden="true"></i>
+            </button>
+
+            <button type="button"
+                    class="ds-btn-send"
+                    disabled="@IsSending"
+                    @onclick="SendInvoiceAsync">
+                <span>@(IsSending ? "Sending..." : "Send")</span>
+                <span class="ds-send-icon-badge" aria-hidden="true">
+                    <i class="bi bi-send-fill"></i>
+                </span>
+            </button>
+        </footer>
+    </article>
+}
