@@ -1,0 +1,64 @@
+@page "/register"
+@layout AuthLayout
+
+<PageTitle>Create Account — DashStack</PageTitle>
+
+<section class="ds-auth-card" aria-labelledby="register-heading">
+    <h1 id="register-heading" class="ds-auth-title">Create an Account</h1>
+    <p class="ds-auth-subtitle">Create an account to continue</p>
+
+    <EditForm Model="@Request" OnValidSubmit="HandleSubmitAsync" FormName="register-form" novalidate>
+        <DataAnnotationsValidator />
+
+        <div class="mb-3">
+            <label for="register-email" class="ds-auth-label d-block">Email address:</label>
+            <InputText id="register-email"
+                       type="email"
+                       autocomplete="email"
+                       class="ds-auth-input"
+                       placeholder="esteban_schiller@gmail.com"
+                       @bind-Value="Request.Email" />
+            <ValidationMessage For="@(() => Request.Email)" class="validation-message small mt-1" />
+        </div>
+
+        <div class="mb-3">
+            <label for="register-username" class="ds-auth-label d-block">Username</label>
+            <InputText id="register-username"
+                       autocomplete="username"
+                       class="ds-auth-input"
+                       placeholder="Username"
+                       @bind-Value="Request.Username" />
+            <ValidationMessage For="@(() => Request.Username)" class="validation-message small mt-1" />
+        </div>
+
+        <div class="mb-3">
+            <label for="register-password" class="ds-auth-label d-block">Password</label>
+            <InputText id="register-password"
+                       type="password"
+                       autocomplete="new-password"
+                       class="ds-auth-input"
+                       placeholder="••••••"
+                       @bind-Value="Request.Password" />
+            <ValidationMessage For="@(() => Request.Password)" class="validation-message small mt-1" />
+        </div>
+
+        <div class="form-check mb-2">
+            <InputCheckbox id="register-terms" class="form-check-input" @bind-Value="Request.AcceptTerms" />
+            <label class="form-check-label ds-auth-check-label" for="register-terms">I accept terms and conditions</label>
+            <ValidationMessage For="@(() => Request.AcceptTerms)" class="validation-message small mt-1 d-block" />
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+        {
+            <div class="alert alert-danger py-2 mt-3" role="alert">@ErrorMessage</div>
+        }
+
+        <button type="submit" class="ds-auth-submit" disabled="@IsSubmitting">
+            @(IsSubmitting ? "Creating Account..." : "Sign Up")
+        </button>
+    </EditForm>
+
+    <p class="ds-auth-footer mb-0">
+        Already have an account? <a href="/login" class="ds-auth-link">Login</a>
+    </p>
+</section>
