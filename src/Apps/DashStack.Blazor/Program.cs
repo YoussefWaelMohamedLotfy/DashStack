@@ -1,4 +1,5 @@
 using DashStack.Blazor.Components;
+using DashStack.Blazor.Features.Contact.Services;
 using DashStack.Blazor.Features.Dashboard.Services;
 using DashStack.Blazor.Features.Favorites.Services;
 using DashStack.Blazor.Features.Inbox.Services;
@@ -18,6 +19,7 @@ builder.Services.AddRazorComponents()
 builder.Services.AddBootstrapBlazor();
 
 // Feature services (replace mock services with HTTP client implementations when backend is ready).
+builder.Services.AddScoped<IContactService, MockContactService>();
 builder.Services.AddScoped<IDashboardService, MockDashboardService>();
 builder.Services.AddScoped<IFavoritesService, MockFavoritesService>();
 builder.Services.AddScoped<IInboxService, MockInboxService>();
