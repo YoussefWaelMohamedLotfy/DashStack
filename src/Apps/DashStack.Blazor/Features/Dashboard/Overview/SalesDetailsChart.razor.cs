@@ -1,5 +1,7 @@
 using System.Globalization;
+
 using DashStack.Blazor.Features.Dashboard.Models;
+
 using Microsoft.AspNetCore.Components;
 
 namespace DashStack.Blazor.Features.Dashboard.Overview;
