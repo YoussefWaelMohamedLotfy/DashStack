@@ -1,0 +1,46 @@
+@page "/team"
+
+<PageTitle>Team - DashStack</PageTitle>
+
+<div class="ds-team-header">
+    <h1 class="ds-page-title mb-0">Team</h1>
+
+    <button type="button"
+            class="btn ds-primary-btn"
+            @onclick="OpenAddMemberModal">
+        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
+        Add New Member
+    </button>
+</div>
+
+@if (Members is null)
+{
+    <div class="ds-card p-4 text-center text-secondary">
+        <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+        Loading team members...
+    </div>
+}
+else if (Members.Count == 0)
+{
+    <div class="ds-card p-5 text-center text-secondary">
+        No team members yet. Click <strong>+ Add New Member</strong> to get started.
+    </div>
+}
+else
+{
+    <div class="row g-4" role="list" aria-label="Team members">
+        @for (int index = 0; index < Members.Count; index++)
+        {
+            var member = Members[index];
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3" role="listitem" @key="member.Id">
+                <TeamMemberCard Member="@member" ToneIndex="@index" />
+            </div>
+        }
+    </div>
+}
+
+<AddTeamMemberModal IsOpen="@IsAddModalOpen"
+                    Positions="@AvailablePositions"
+                    GenderOptions="@GenderOptions"
+                    OnSubmit="HandleAddMemberAsync"
+                    OnClose="CloseAddMemberModal" />

@@ -9,6 +9,7 @@ using DashStack.Blazor.Features.OrderLists.Services;
 using DashStack.Blazor.Features.Pricing.Services;
 using DashStack.Blazor.Features.Products.Services;
 using DashStack.Blazor.Features.ProductStock.Services;
+using DashStack.Blazor.Features.Team.Services;
 using DashStack.Blazor.Features.ToDo.Services;
 using DashStack.Blazor.Features.UIElements.Services;
 
@@ -33,6 +34,7 @@ builder.Services.AddScoped<IOrdersService, MockOrdersService>();
 builder.Services.AddScoped<IPricingService, MockPricingService>();
 builder.Services.AddScoped<IProductsService, MockProductsService>();
 builder.Services.AddScoped<IStockService, MockStockService>();
+builder.Services.AddScoped<ITeamService, MockTeamService>();
 builder.Services.AddScoped<ITodoService, MockTodoService>();
 builder.Services.AddScoped<IUiElementsService, MockUiElementsService>();
 
