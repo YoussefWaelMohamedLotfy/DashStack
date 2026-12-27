@@ -1,0 +1,298 @@
+.ds-invoice-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.ds-invoice-select {
+    background-color: var(--ds-surface-header);
+    border: 1px solid var(--ds-border-strong);
+    color: var(--ds-text);
+    font-weight: 600;
+    min-width: 240px;
+    border-radius: 8px;
+}
+
+.ds-invoice-select:focus {
+    border-color: var(--ds-primary);
+    box-shadow: 0 0 0 3px var(--ds-primary-soft);
+}
+
+.ds-invoice-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    margin-bottom: 1.25rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.ds-invoice-banner-success {
+    background-color: var(--ds-success-soft);
+    color: var(--ds-text);
+    border: 1px solid var(--ds-success);
+}
+
+.ds-invoice-banner-error {
+    background-color: var(--ds-danger-soft);
+    color: var(--ds-text);
+    border: 1px solid var(--ds-danger);
+}
+
+.ds-banner-dismiss {
+    border: none;
+    background: transparent;
+    color: var(--ds-text-secondary);
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ds-banner-dismiss:hover {
+    color: var(--ds-text);
+    background-color: var(--ds-surface-subtle);
+}
+
+.ds-invoice-card {
+    padding: 2.5rem 2rem 3rem;
+}
+
+.ds-invoice-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    align-items: start;
+    max-width: 860px;
+    margin: 0 auto 3.25rem;
+}
+
+.ds-meta-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ds-text-secondary);
+    margin: 0 0 0.5rem;
+}
+
+.ds-meta-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ds-text);
+    margin: 0 0 0.25rem;
+}
+
+.ds-meta-detail {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ds-text-muted);
+    margin: 0;
+    line-height: 1.45;
+}
+
+.ds-invoice-dates {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.55rem;
+    padding-top: 0.25rem;
+}
+
+.ds-meta-date-row {
+    font-size: 0.95rem;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.ds-meta-date-label {
+    font-weight: 600;
+    color: var(--ds-text);
+}
+
+.ds-meta-date-value {
+    font-weight: 600;
+    color: var(--ds-text-secondary);
+}
+
+.ds-invoice-table-wrap {
+    margin-bottom: 1.5rem;
+}
+
+.ds-invoice-table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--ds-text);
+    --bs-table-border-color: var(--ds-border-subtle);
+}
+
+.ds-invoice-table thead th {
+    background-color: var(--ds-surface-subtle);
+    color: var(--ds-text);
+    font-size: 0.9rem;
+    font-weight: 700;
+    border-bottom: none;
+    padding: 0.95rem 1.5rem;
+    white-space: nowrap;
+}
+
+.ds-invoice-table thead th:first-child {
+    border-radius: 10px 0 0 10px;
+}
+
+.ds-invoice-table thead th:last-child {
+    border-radius: 0 10px 10px 0;
+}
+
+.ds-invoice-table tbody td {
+    padding: 1.25rem 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ds-text-secondary);
+    border-bottom: 1px solid var(--ds-border-subtle);
+}
+
+.ds-item-description,
+.ds-item-total {
+    color: var(--ds-text);
+}
+
+.ds-invoice-total-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem 2.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ds-text);
+}
+
+.ds-invoice-total-label {
+    color: var(--ds-text-secondary);
+}
+
+.ds-invoice-total-value {
+    font-size: 1.15rem;
+    color: var(--ds-text);
+}
+
+.ds-invoice-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1rem;
+}
+
+.ds-btn-print {
+    width: 50px;
+    height: 54px;
+    border-radius: 10px;
+    border: 1px solid var(--ds-border-strong);
+    background-color: var(--ds-surface-header);
+    color: var(--ds-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ds-btn-print:hover {
+    background-color: var(--ds-surface-subtle);
+    border-color: var(--ds-primary);
+}
+
+.ds-btn-print:focus-visible,
+.ds-btn-send:focus-visible,
+.ds-banner-dismiss:focus-visible {
+    outline: 2px solid var(--ds-primary);
+    outline-offset: 2px;
+}
+
+.ds-btn-send {
+    min-width: 173px;
+    height: 54px;
+    padding: 0 0.75rem 0 1.5rem;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--ds-primary);
+    color: #FFFFFF;
+    font-size: 0.95rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.ds-btn-send:hover:not(:disabled) {
+    background-color: var(--ds-primary-hover);
+}
+
+.ds-btn-send:disabled {
+    opacity: 0.72;
+    cursor: wait;
+}
+
+.ds-send-icon-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+@media (max-width: 991.98px) {
+    .ds-invoice-card {
+        padding: 1.75rem 1.25rem 2rem;
+    }
+
+    .ds-invoice-meta {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        margin-bottom: 2rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .ds-invoice-select {
+        min-width: 100%;
+    }
+
+    .ds-invoice-actions {
+        width: 100%;
+    }
+
+    .ds-btn-send {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+@media print {
+    .ds-no-print {
+        display: none !important;
+    }
+
+    .ds-invoice-card {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+    }
+}

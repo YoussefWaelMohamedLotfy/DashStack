@@ -1,0 +1,58 @@
+@page "/ui-elements"
+
+<PageTitle>UI Elements - DashStack</PageTitle>
+
+<div class="ds-ui-header">
+    <h1 class="ds-page-title mb-0">UI Elements</h1>
+
+    <div class="ds-card ds-ui-filter-bar" role="region" aria-label="Chart filter controls">
+        <span class="ds-ui-filter-icon" aria-hidden="true">
+            <i class="bi bi-funnel"></i>
+        </span>
+        <label class="ds-ui-filter-label" for="ds-ui-chart-filter">Filter By</label>
+        <select id="ds-ui-chart-filter"
+                class="form-select form-select-sm ds-ui-filter-select"
+                aria-label="Filter chart type"
+                value="@SelectedFilter"
+                @onchange="HandleFilterChangedAsync">
+            @foreach (var filter in AvailableFilters)
+            {
+                <option value="@filter">@filter</option>
+            }
+        </select>
+        <button type="button"
+                class="btn btn-link ds-ui-filter-reset"
+                aria-label="Reset filter"
+                disabled="@IsDefaultFilter"
+                @onclick="ResetFilterAsync">
+            <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+        </button>
+    </div>
+</div>
+
+@if (Snapshot is null)
+{
+    <div class="ds-card p-4 text-center text-secondary">
+        <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+        Loading UI elements...
+    </div>
+}
+else
+{
+    <div class="ds-ui-stack">
+        @if (Snapshot.BarCharts.Count > 0)
+        {
+            <BarChartCard Charts="@Snapshot.BarCharts" />
+        }
+
+        @if (Snapshot.PieCharts.Count > 0)
+        {
+            <PieChartCard Charts="@Snapshot.PieCharts" />
+        }
+
+        @if (Snapshot.DonutCharts.Count > 0)
+        {
+            <DonutChartCard Charts="@Snapshot.DonutCharts" />
+        }
+    </div>
+}

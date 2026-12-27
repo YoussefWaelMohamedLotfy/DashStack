@@ -1,0 +1,109 @@
+@using DashStack.Blazor.Features.Products.Models
+@using Microsoft.AspNetCore.Components.Forms
+
+@if (Model is not null)
+{
+    <div class="ds-modal-backdrop"
+         @onmousedown="HandleBackdropPointerDown"
+         @onclick="HandleBackdropClickAsync">
+        <div @ref="_dialogRef"
+             class="ds-card ds-modal-dialog"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="ds-edit-product-title"
+             tabindex="-1"
+             @onkeydown="HandleKeyDownAsync"
+             @onmousedown:stopPropagation="true"
+             @onclick:stopPropagation="true">
+            <div class="ds-modal-header">
+                <h2 id="ds-edit-product-title" class="ds-modal-title">Edit Product</h2>
+                <button type="button"
+                        class="ds-modal-close-btn"
+                        aria-label="Close edit product dialog"
+                        disabled="@IsSaving"
+                        @onclick="HandleCancelAsync">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <EditForm Model="@Model" OnValidSubmit="HandleSubmitAsync">
+                <DataAnnotationsValidator />
+
+                <div class="ds-modal-body">
+                    @if (!string.IsNullOrEmpty(ErrorMessage))
+                    {
+                        <div class="ds-modal-error mb-3" role="alert">
+                            <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
+                            <span>@ErrorMessage</span>
+                        </div>
+                    }
+
+                    <fieldset disabled="@IsSaving" class="border-0 p-0 m-0">
+                        <div class="mb-3">
+                            <label for="edit-product-name" class="form-label ds-form-label">Product Name</label>
+                            <InputText id="edit-product-name"
+                                       class="form-control ds-form-control"
+                                       @bind-Value="Model.Name" />
+                            <ValidationMessage For="@(() => Model.Name)" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="edit-product-category" class="form-label ds-form-label">Category</label>
+                            <InputText id="edit-product-category"
+                                       class="form-control ds-form-control"
+                                       @bind-Value="Model.Category" />
+                            <ValidationMessage For="@(() => Model.Category)" />
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6">
+                                <label for="edit-product-price" class="form-label ds-form-label">Price (USD)</label>
+                                <InputNumber id="edit-product-price"
+                                             class="form-control ds-form-control"
+                                             step="0.01"
+                                             @bind-Value="Model.Price" />
+                                <ValidationMessage For="@(() => Model.Price)" />
+                            </div>
+
+                            <div class="col-6 col-sm-3">
+                                <label for="edit-product-rating" class="form-label ds-form-label">Rating</label>
+                                <InputSelect id="edit-product-rating"
+                                             class="form-select ds-form-control"
+                                             @bind-Value="Model.Rating">
+                                    <option value="1">1 Star</option>
+                                    <option value="2">2 Stars</option>
+                                    <option value="3">3 Stars</option>
+                                    <option value="4">4 Stars</option>
+                                    <option value="5">5 Stars</option>
+                                </InputSelect>
+                                <ValidationMessage For="@(() => Model.Rating)" />
+                            </div>
+
+                            <div class="col-6 col-sm-3">
+                                <label for="edit-product-reviews" class="form-label ds-form-label">Reviews</label>
+                                <InputNumber id="edit-product-reviews"
+                                             class="form-control ds-form-control"
+                                             @bind-Value="Model.ReviewCount" />
+                                <ValidationMessage For="@(() => Model.ReviewCount)" />
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <div class="ds-modal-footer">
+                    <button type="button"
+                            class="ds-btn-secondary"
+                            disabled="@IsSaving"
+                            @onclick="HandleCancelAsync">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                            class="ds-btn-primary"
+                            disabled="@IsSaving">
+                        @(IsSaving ? "Saving..." : "Save Changes")
+                    </button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+}

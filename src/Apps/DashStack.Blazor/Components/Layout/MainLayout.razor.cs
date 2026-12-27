@@ -6,9 +6,15 @@ namespace DashStack.Blazor.Components.Layout;
 
 public partial class MainLayout
 {
+    public MainLayout()
+    {
+        ThemeChangedCallback = EventCallback.Factory.Create<bool>(this, HandleThemeChanged);
+    }
+
     [Inject]
     private IJSRuntime JsRuntime { get; set; } = default!;
 
+    private EventCallback<bool> ThemeChangedCallback { get; }
     private bool IsSidebarCollapsed { get; set; }
     private bool IsMobileMenuOpen { get; set; }
     private bool IsDarkMode { get; set; }
@@ -18,10 +24,10 @@ public partial class MainLayout
     [
         new("Dashboard", "/", "bi-speedometer2", NavLinkMatch.All, IsAvailable: true),
         new("Products", "#products", "bi-grid", NavLinkMatch.Prefix, IsAvailable: false),
-        new("Favorites", "#favorites", "bi-heart", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Favorites", "/favorites", "bi-heart", NavLinkMatch.Prefix, IsAvailable: true),
         new("Inbox", "#inbox", "bi-chat-left-text", NavLinkMatch.Prefix, IsAvailable: false),
         new("Order Lists", "#orders", "bi-card-checklist", NavLinkMatch.Prefix, IsAvailable: false),
-        new("Product Stock", "#stock", "bi-box-seam", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Product Stock", "/stock", "bi-box-seam", NavLinkMatch.Prefix, IsAvailable: true),
     ];
 
     private static readonly NavMenuItem[] PageNavItems =
@@ -29,7 +35,7 @@ public partial class MainLayout
         new("Pricing", "#pricing", "bi-gift", NavLinkMatch.Prefix, IsAvailable: false),
         new("Calendar", "#calendar", "bi-calendar3", NavLinkMatch.Prefix, IsAvailable: false),
         new("To-Do", "#todo", "bi-clipboard-check", NavLinkMatch.Prefix, IsAvailable: false),
-        new("Contact", "#contact", "bi-people", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Contact", "/contact", "bi-people", NavLinkMatch.Prefix, IsAvailable: true),
         new("Invoice", "#invoice", "bi-receipt", NavLinkMatch.Prefix, IsAvailable: false),
         new("UI Elements", "#ui-elements", "bi-bar-chart", NavLinkMatch.Prefix, IsAvailable: false),
         new("Team", "#team", "bi-person-badge", NavLinkMatch.Prefix, IsAvailable: false),
@@ -38,7 +44,7 @@ public partial class MainLayout
 
     private static readonly NavMenuItem[] FooterNavItems =
     [
-        new("Settings", "#settings", "bi-gear", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Settings", "/settings", "bi-gear", NavLinkMatch.Prefix, IsAvailable: true),
         new("Logout", "#logout", "bi-box-arrow-right", NavLinkMatch.Prefix, IsAvailable: false),
     ];
 
@@ -78,6 +84,11 @@ public partial class MainLayout
     private void CloseMobileMenu()
     {
         IsMobileMenuOpen = false;
+    }
+
+    private void HandleThemeChanged(bool isDarkMode)
+    {
+        IsDarkMode = isDarkMode;
     }
 
     private async Task ToggleThemeAsync()
