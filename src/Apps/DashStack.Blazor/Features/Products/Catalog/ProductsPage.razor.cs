@@ -82,7 +82,11 @@ public partial class ProductsPage : IDisposable
             if (!token.IsCancellationRequested && Snapshot is not null)
             {
                 ReplaceProduct(updated);
-                EditingProduct = null;
+                if (string.Equals(EditingProduct?.Id, updated.Id, StringComparison.Ordinal))
+                {
+                    EditingProduct = null;
+                }
+
                 StatusMessage = $"Updated \"{updated.Name}\".";
             }
         }

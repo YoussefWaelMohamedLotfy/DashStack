@@ -48,14 +48,14 @@
             </button>
         </div>
 
-        <div class="ds-product-rating" aria-label="@($"{Product.Rating} out of 5 stars from {Product.ReviewCount} reviews")">
+        <div class="ds-product-rating" role="img" aria-label="@($"{Product.Rating} out of 5 stars from {Product.ReviewCount} reviews")">
             <span class="ds-stars" aria-hidden="true">
                 @for (var star = 1; star <= 5; star++)
                 {
                     <i class="bi bi-star-fill @(star <= Product.Rating ? "ds-star-filled" : "ds-star-empty")"></i>
                 }
             </span>
-            <span class="ds-review-count">(@Product.ReviewCount)</span>
+            <span class="ds-review-count" aria-hidden="true">(@Product.ReviewCount)</span>
         </div>
 
         <div class="ds-product-actions">

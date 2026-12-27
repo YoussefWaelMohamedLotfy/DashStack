@@ -19,10 +19,20 @@ public partial class ProductCard
     [Parameter]
     public EventCallback<ProductItem> OnEditRequested { get; set; }
 
+    private int ActiveImageIndex =>
+        Product.Images.Count == 0
+            ? 0
+            : Math.Clamp(_activeImageIndex, 0, Product.Images.Count - 1);
+
     private ProductImageSlide? CurrentImage =>
         Product.Images.Count == 0
             ? null
-            : Product.Images[Math.Clamp(_activeImageIndex, 0, Product.Images.Count - 1)];
+            : Product.Images[ActiveImageIndex];
+
+    protected override void OnParametersSet()
+    {
+        _activeImageIndex = ActiveImageIndex;
+    }
 
     private string CurrentToneCssClass => CurrentImage?.AccentTone switch
     {
@@ -41,7 +51,7 @@ public partial class ProductCard
             return;
         }
 
-        _activeImageIndex = (_activeImageIndex - 1 + Product.Images.Count) % Product.Images.Count;
+        _activeImageIndex = (ActiveImageIndex - 1 + Product.Images.Count) % Product.Images.Count;
     }
 
     private void ShowNextImage()
@@ -51,7 +61,7 @@ public partial class ProductCard
             return;
         }
 
-        _activeImageIndex = (_activeImageIndex + 1) % Product.Images.Count;
+        _activeImageIndex = (ActiveImageIndex + 1) % Product.Images.Count;
     }
 
     private Task HandleFavoriteToggleAsync() => OnToggleFavorite.InvokeAsync(Product.Id);

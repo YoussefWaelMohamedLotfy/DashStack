@@ -82,19 +82,19 @@
     padding: 2.75rem 5.5rem;
     box-shadow: var(--ds-card-shadow);
     color: #FFFFFF;
-    background-color: var(--ds-primary);
+    background-color: #2563EB;
 }
 
 ::deep .ds-promo-primary {
-    background: linear-gradient(125deg, var(--ds-primary) 0%, #5B8FFF 60%, #3A72EE 100%);
+    background: linear-gradient(125deg, #2563EB 0%, #1D4ED8 60%, #1E40AF 100%);
 }
 
 ::deep .ds-promo-indigo {
-    background: linear-gradient(125deg, #4355E8 0%, #6374FF 60%, #3948CC 100%);
+    background: linear-gradient(125deg, #3346D1 0%, #3F4EE0 60%, #2D39A8 100%);
 }
 
 ::deep .ds-promo-teal {
-    background: linear-gradient(125deg, #009E8B 0%, var(--ds-success) 60%, #008271 100%);
+    background: linear-gradient(125deg, #00796B 0%, #00695C 60%, #005B4F 100%);
 }
 
 ::deep .ds-promo-pattern {
@@ -135,7 +135,7 @@
     font-weight: 600;
     line-height: 1.6;
     margin: 0 0 1.75rem;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(255, 255, 255, 0.92);
 }
 
 ::deep .ds-promo-cta {
@@ -216,28 +216,51 @@
 
 ::deep .ds-promo-dots {
     position: absolute;
-    bottom: 1.15rem;
+    bottom: 0.85rem;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    gap: 0.5rem;
+    align-items: center;
+    gap: 0.25rem;
     z-index: 2;
 }
 
 ::deep .ds-promo-dot {
-    width: 10px;
-    height: 10px;
+    position: relative;
+    width: 24px;
+    height: 24px;
     border-radius: 999px;
     border: none;
     padding: 0;
-    background-color: rgba(255, 255, 255, 0.45);
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
+    transition: width 0.15s ease;
+}
+
+::deep .ds-promo-dot::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.45);
     transition: width 0.15s ease, background-color 0.15s ease;
 }
 
 ::deep .ds-promo-dot.active {
+    width: 32px;
+}
+
+::deep .ds-promo-dot.active::before {
     width: 24px;
     background-color: #FFFFFF;
+}
+
+::deep .ds-promo-dot:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 2px;
 }
 
 /* Product card */
@@ -453,6 +476,7 @@
     align-items: center;
     justify-content: center;
     padding: 1rem;
+    overflow-y: auto;
     z-index: 1050;
 }
 
