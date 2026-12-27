@@ -34,6 +34,6 @@ public sealed class MockAuthService : IAuthService
         return Task.FromResult(new AuthResult(
             Succeeded: true,
             Message: "Password reset link sent.",
-            RedirectRoute: "/"));
+            RedirectRoute: "/forgot-password"));
     }
 }

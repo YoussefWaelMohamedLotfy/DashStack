@@ -7,8 +7,22 @@
         <div class="ds-auth-shape ds-auth-shape-bl" aria-hidden="true"></div>
         <div class="ds-auth-shape ds-auth-shape-br" aria-hidden="true"></div>
 
+        <button type="button"
+                class="ds-auth-theme-toggle"
+                aria-label="@(IsDarkMode ? "Switch to light mode" : "Switch to dark mode")"
+                title="@(IsDarkMode ? "Switch to light mode" : "Switch to dark mode")"
+                @onclick="ToggleThemeAsync">
+            <i class="bi @(IsDarkMode ? "bi-sun-fill" : "bi-moon-stars-fill")" aria-hidden="true"></i>
+        </button>
+
         <main class="ds-auth-card-wrapper">
             @Body
         </main>
+    </div>
+
+    <div id="blazor-error-ui" data-nosnippet>
+        An unhandled error has occurred.
+        <a href="." class="reload">Reload</a>
+        <span class="dismiss">🗙</span>
     </div>
 </BootstrapBlazorRoot>

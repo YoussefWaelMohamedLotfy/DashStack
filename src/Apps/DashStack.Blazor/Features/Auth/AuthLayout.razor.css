@@ -5,12 +5,43 @@
     align-items: center;
     justify-content: center;
     padding: 2rem 1rem;
-    background-color: #4880ff;
+    background-color: var(--ds-primary);
     overflow: hidden;
 }
 
 [data-bs-theme="dark"] .ds-auth-shell {
-    background-color: #1b2431;
+    background-color: var(--ds-bg);
+}
+
+.ds-auth-theme-toggle {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--ds-border);
+    background-color: var(--ds-surface);
+    color: var(--ds-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: var(--ds-card-shadow);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ds-auth-theme-toggle:hover {
+    background-color: var(--ds-surface-subtle);
+    color: var(--ds-link);
+}
+
+.ds-auth-theme-toggle:focus-visible {
+    outline: none;
+    border-color: var(--ds-primary);
+    box-shadow: 0 0 0 3px var(--ds-primary-soft);
 }
 
 .ds-auth-shape {
@@ -61,7 +92,7 @@
 
 .ds-auth-card-wrapper ::deep .ds-auth-card {
     background-color: var(--ds-surface);
-    color: var(--ds-text-primary);
+    color: var(--ds-text);
     border: 1px solid var(--ds-border);
     border-radius: 24px;
     padding: 3.5rem 3rem;
@@ -71,7 +102,7 @@
 .ds-auth-card-wrapper ::deep .ds-auth-title {
     font-size: 2rem;
     font-weight: 700;
-    color: var(--ds-text-primary);
+    color: var(--ds-text);
     text-align: center;
     margin-bottom: 0.75rem;
 }
@@ -87,8 +118,12 @@
 .ds-auth-card-wrapper ::deep .ds-auth-label {
     font-size: 1rem;
     font-weight: 600;
-    color: var(--ds-text-primary);
+    color: var(--ds-text);
     margin-bottom: 0.625rem;
+}
+
+.ds-auth-card-wrapper ::deep .ds-auth-check-label {
+    color: var(--ds-text-secondary);
 }
 
 .ds-auth-card-wrapper ::deep .ds-auth-input {
@@ -96,16 +131,16 @@
     height: 56px;
     border-radius: 8px;
     border: 1px solid var(--ds-border);
-    background-color: var(--ds-input-bg, var(--ds-surface-muted));
-    color: var(--ds-text-primary);
+    background-color: var(--ds-surface-subtle);
+    color: var(--ds-text);
     padding: 0 1rem;
     font-size: 1rem;
 }
 
 .ds-auth-card-wrapper ::deep .ds-auth-input:focus {
     outline: none;
-    border-color: #4880ff;
-    box-shadow: 0 0 0 3px rgba(72, 128, 255, 0.2);
+    border-color: var(--ds-primary);
+    box-shadow: 0 0 0 3px var(--ds-primary-soft);
 }
 
 .ds-auth-card-wrapper ::deep .ds-auth-submit {
@@ -118,7 +153,7 @@
     justify-content: center;
     border: none;
     border-radius: 8px;
-    background-color: #4880ff;
+    background-color: var(--ds-primary);
     color: #ffffff;
     font-size: 1.125rem;
     font-weight: 700;
@@ -126,7 +161,7 @@
 }
 
 .ds-auth-card-wrapper ::deep .ds-auth-submit:hover {
-    background-color: #366de8;
+    background-color: var(--ds-primary-hover);
 }
 
 .ds-auth-card-wrapper ::deep .ds-auth-footer {
@@ -136,7 +171,7 @@
 }
 
 .ds-auth-card-wrapper ::deep .ds-auth-link {
-    color: #4880ff;
+    color: var(--ds-link);
     font-weight: 600;
     text-decoration: underline;
 }
@@ -148,7 +183,7 @@
 }
 
 .ds-auth-card-wrapper ::deep .ds-auth-muted-link:hover {
-    color: #4880ff;
+    color: var(--ds-link);
 }
 
 @media (max-width: 575.98px) {
