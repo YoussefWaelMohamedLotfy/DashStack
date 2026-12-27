@@ -1,5 +1,3 @@
-using System.Globalization;
-
 using DashStack.Blazor.Features.Pricing.Models;
 using DashStack.Blazor.Features.Pricing.Services;
 
@@ -69,14 +67,13 @@ public partial class PricingPage : IDisposable
     private void HandleSelectPlan(PricingPlan plan)
     {
         SelectedPlanId = plan.Id;
-        var formattedPrice = plan.Price.ToString("$0.00", CultureInfo.InvariantCulture);
-        FeedbackMessage = $"You selected the {plan.Name} plan ({formattedPrice} - {plan.BillingLabel}).";
+        FeedbackMessage = $"You selected the {plan.Name} plan ({plan.FormattedPrice} - {plan.BillingLabel}).";
     }
 
     private void HandleStartTrial(PricingPlan plan)
     {
         SelectedPlanId = plan.Id;
-        FeedbackMessage = $"Your 30-day free trial for the {plan.Name} plan is ready to begin.";
+        FeedbackMessage = $"Your trial for the {plan.Name} plan ({plan.TrialText}) is ready to begin.";
     }
 
     private void DismissFeedback() => FeedbackMessage = null;

@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace DashStack.Blazor.Features.Pricing.Models;
 
 public enum BillingCycle
@@ -18,4 +20,7 @@ public sealed record PricingPlan(
     bool IsFeatured,
     string CtaText,
     string TrialText,
-    IReadOnlyList<PricingFeature> Features);
+    IReadOnlyList<PricingFeature> Features)
+{
+    public string FormattedPrice => Price.ToString("$#,##0.00", CultureInfo.InvariantCulture);
+}

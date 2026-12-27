@@ -1,5 +1,3 @@
-using System.Globalization;
-
 using DashStack.Blazor.Features.Pricing.Models;
 
 using Microsoft.AspNetCore.Components;
@@ -22,7 +20,7 @@ public partial class PricingPlanCard
 
     private string HeadingId => $"pricing-tier-{Plan.Id}";
 
-    private string FormattedPrice => Plan.Price.ToString("$0.00", CultureInfo.InvariantCulture);
+    private string FormattedPrice => Plan.FormattedPrice;
 
     private string PriceAriaLabel => $"{FormattedPrice} {Plan.BillingLabel}";
 

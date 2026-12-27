@@ -68,6 +68,7 @@ public sealed class PricingPageTests
 
         await cut.Find("button[aria-label='Start Your 30 Day Free Trial for Premium plan']").ClickAsync();
 
-        await Assert.That(cut.Find(".ds-pricing-banner").TextContent).Contains("30-day free trial for the Premium plan");
+        await Assert.That(cut.Find(".ds-pricing-banner").TextContent)
+            .Contains("Your trial for the Premium plan (Start Your 30 Day Free Trial) is ready to begin.");
     }
 }

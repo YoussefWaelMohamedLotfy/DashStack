@@ -63,4 +63,24 @@ public sealed class PricingPlanCardTests
         await Assert.That(trialPlan).IsEqualTo(plan);
         await Assert.That(cut.Find(".ds-pricing-btn").ClassList).Contains("ds-pricing-btn-outline");
     }
+
+    [Test]
+    public async Task FormatsPricesOverOneThousandWithThousandsSeparator()
+    {
+        await using BunitContext context = new();
+        PricingPlan plan = new(
+            "enterprise",
+            "Enterprise",
+            1299.5m,
+            "Annual Charge (per month)",
+            false,
+            "Get Started",
+            "Start Your 14 Day Free Trial",
+            [new("Custom SLA", true)]);
+
+        var cut = context.Render<PricingPlanCard>(parameters => parameters
+            .Add(p => p.Plan, plan));
+
+        await Assert.That(cut.Find(".ds-pricing-price").TextContent).IsEqualTo("$1,299.50");
+    }
 }
