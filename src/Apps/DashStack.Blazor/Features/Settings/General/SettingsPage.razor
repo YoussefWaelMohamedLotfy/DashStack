@@ -1,0 +1,176 @@
+@page "/settings"
+
+<PageTitle>General Settings - DashStack</PageTitle>
+
+<div class="ds-settings-page">
+    <h1 class="ds-page-title">General Settings</h1>
+
+    @if (!string.IsNullOrWhiteSpace(StatusMessage))
+    {
+        <div class="ds-settings-banner @(IsErrorStatus ? "ds-settings-banner-error" : "ds-settings-banner-success")"
+             role="@(IsErrorStatus ? "alert" : "status")"
+             aria-live="@(IsErrorStatus ? "assertive" : "polite")">
+            <div class="ds-settings-banner-content">
+                <i class="bi @(IsErrorStatus ? "bi-exclamation-circle-fill" : "bi-check-circle-fill")" aria-hidden="true"></i>
+                <span>@StatusMessage</span>
+            </div>
+            <button type="button"
+                    class="ds-settings-banner-close"
+                    aria-label="Dismiss notification"
+                    @onclick="DismissStatus">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+            </button>
+        </div>
+    }
+
+    @if (FormModel is null)
+    {
+        <div class="ds-card ds-settings-card ds-settings-loading p-4 text-center" role="status">
+            <div class="spinner-border spinner-border-sm me-2" aria-hidden="true"></div>
+            Loading settings...
+        </div>
+    }
+    else
+    {
+        <section class="ds-card ds-settings-card" aria-label="General settings form">
+            <EditForm Model="FormModel"
+                      OnValidSubmit="HandleSaveAsync"
+                      FormName="GeneralSettingsForm"
+                      novalidate>
+                <DataAnnotationsValidator />
+
+                <div class="ds-settings-logo-section">
+                    @{
+                        var hasLogoPreview = !string.IsNullOrWhiteSpace(FormModel.LogoPreviewSource);
+                    }
+                    <div class="ds-settings-logo-circle"
+                         role="@(hasLogoPreview ? null : "img")"
+                         aria-label="@(hasLogoPreview ? null : "Site logo placeholder")">
+                        @if (hasLogoPreview)
+                        {
+                            <img src="@FormModel.LogoPreviewSource"
+                                 alt="@($"{FormModel.SiteName} logo preview")"
+                                 class="ds-settings-logo-image" />
+                        }
+                        else
+                        {
+                            <i class="bi bi-camera-fill ds-settings-logo-icon" aria-hidden="true"></i>
+                        }
+                    </div>
+
+                    <div class="ds-settings-logo-actions">
+                        <label class="ds-settings-upload-link" for="site-logo-input">
+                            <span>Upload Logo</span>
+                            <InputFile id="site-logo-input"
+                                       class="ds-settings-file-input"
+                                       accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                                       aria-label="Upload site logo"
+                                       OnChange="HandleLogoSelectedAsync" />
+                        </label>
+
+                        @if (!string.IsNullOrWhiteSpace(FormModel.LogoFileName))
+                        {
+                            <div class="ds-settings-logo-meta">
+                                <span class="ds-settings-logo-filename">@FormModel.LogoFileName</span>
+                                <button type="button"
+                                        class="ds-settings-remove-logo"
+                                        aria-label="Remove uploaded logo"
+                                        @onclick="RemoveLogo">
+                                    Remove
+                                </button>
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrWhiteSpace(LogoErrorMessage))
+                        {
+                            <p class="ds-settings-logo-error" role="alert">@LogoErrorMessage</p>
+                        }
+                    </div>
+                </div>
+
+                <div class="row g-4 ds-settings-grid">
+                    <div class="col-12 col-md-6 d-flex flex-column gap-4">
+                        <div class="ds-settings-field">
+                            <label for="site-name" class="form-label ds-settings-label">Site Name</label>
+                            <InputText id="site-name"
+                                       class="form-control ds-settings-input"
+                                       placeholder="Enter site name"
+                                       @bind-Value="FormModel.SiteName" />
+                            <ValidationMessage For="@(() => FormModel.SiteName)" />
+                        </div>
+
+                        <div class="ds-settings-field">
+                            <label for="seo-title" class="form-label ds-settings-label">SEO Title</label>
+                            <InputText id="seo-title"
+                                       class="form-control ds-settings-input"
+                                       placeholder="Enter SEO title"
+                                       @bind-Value="FormModel.SeoTitle" />
+                            <ValidationMessage For="@(() => FormModel.SeoTitle)" />
+                        </div>
+
+                        <div class="ds-settings-field">
+                            <label for="seo-keywords" class="form-label ds-settings-label">SEO Keywords</label>
+                            <InputText id="seo-keywords"
+                                       class="form-control ds-settings-input"
+                                       placeholder="e.g. dashboard, analytics, admin"
+                                       @bind-Value="FormModel.SeoKeywords" />
+                            <ValidationMessage For="@(() => FormModel.SeoKeywords)" />
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 d-flex flex-column gap-4">
+                        <div class="ds-settings-field">
+                            <label for="copyright" class="form-label ds-settings-label">Copy Right</label>
+                            <InputText id="copyright"
+                                       class="form-control ds-settings-input"
+                                       placeholder="Enter copyright notice"
+                                       @bind-Value="FormModel.Copyright" />
+                            <ValidationMessage For="@(() => FormModel.Copyright)" />
+                        </div>
+
+                        <div class="ds-settings-field ds-settings-field-grow">
+                            <label for="seo-description" class="form-label ds-settings-label">SEO Description</label>
+                            <InputTextArea id="seo-description"
+                                           class="form-control ds-settings-input ds-settings-textarea"
+                                           rows="5"
+                                           placeholder="Enter SEO description"
+                                           @bind-Value="FormModel.SeoDescription" />
+                            <ValidationMessage For="@(() => FormModel.SeoDescription)" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ds-settings-theme-note">
+                    <div class="form-check form-switch ds-settings-theme-switch">
+                        <InputCheckbox id="prefer-dark-mode"
+                                       class="form-check-input"
+                                       @bind-Value="FormModel.PreferDarkMode" />
+                        <label class="form-check-label ds-settings-theme-label" for="prefer-dark-mode">
+                            Prefer dark mode
+                        </label>
+                    </div>
+                    <p class="ds-settings-theme-help mb-0">
+                        <i class="bi bi-moon-stars me-1" aria-hidden="true"></i>
+                        Dark mode can also be toggled anytime using the theme button in the top bar.
+                    </p>
+                </div>
+
+                <div class="ds-settings-actions">
+                    <button type="submit"
+                            class="btn ds-settings-save-btn"
+                            disabled="@(IsSaving || IsUploadingLogo)">
+                        @if (IsSaving)
+                        {
+                            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                            <span>Saving...</span>
+                        }
+                        else
+                        {
+                            <span>Save</span>
+                        }
+                    </button>
+                </div>
+            </EditForm>
+        </section>
+    }
+</div>
