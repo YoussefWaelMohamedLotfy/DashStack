@@ -7,6 +7,10 @@
     margin-bottom: 0;
 }
 
+.ds-table-loading {
+    color: var(--ds-text-secondary);
+}
+
 .ds-table-divider {
     border: 0;
     height: 2px;
