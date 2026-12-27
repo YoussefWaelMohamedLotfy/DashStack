@@ -22,7 +22,7 @@
 
 @if (Snapshot is null)
 {
-    <div class="ds-card p-4 text-center text-secondary">
+    <div class="ds-card p-4 text-center ds-products-loading">
         <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
         Loading products...
     </div>
@@ -35,6 +35,7 @@ else
     </div>
 
     <section aria-label="Product catalog">
+        <h2 class="visually-hidden">Product catalog</h2>
         <div class="row g-4">
             @foreach (var product in Snapshot.Products)
             {
@@ -50,6 +51,7 @@ else
 
     <div>
         <EditProductModal Model="@EditingProduct"
+                          IsSaving="@_isSaving"
                           OnSave="HandleSaveProductAsync"
                           OnCancel="CloseEditModal" />
     </div>

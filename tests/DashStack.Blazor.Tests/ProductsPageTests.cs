@@ -36,11 +36,11 @@ public sealed class ProductsPageTests
         context.Services.AddScoped<IProductsService, MockProductsService>();
 
         var cut = context.Render<ProductsPage>();
-        var favoriteButton = cut.Find("button[aria-label='Add Apple Watch Series 4 to favorites']");
+        var favoriteButton = cut.Find("button[aria-label='Favorite Apple Watch Series 4']");
 
         await favoriteButton.ClickAsync(new());
 
-        var updatedButton = cut.Find("button[aria-label='Remove Apple Watch Series 4 from favorites']");
+        var updatedButton = cut.Find("button[aria-label='Favorite Apple Watch Series 4']");
         await Assert.That(updatedButton.GetAttribute("aria-pressed")).IsEqualTo("true");
     }
 
@@ -98,17 +98,19 @@ public sealed class ProductsPageTests
         context.Services.AddSingleton<IProductsService>(service);
 
         var cut = context.Render<ProductsPage>();
-        var firstTask = cut.Find("button[aria-label='Add Product One to favorites']").ClickAsync(new());
-        var secondTask = cut.Find("button[aria-label='Add Product Two to favorites']").ClickAsync(new());
+        var firstTask = cut.Find("button[aria-label='Favorite Product One']").ClickAsync(new());
+        var duplicateFirstTask = cut.Find("button[aria-label='Favorite Product One']").ClickAsync(new());
+        var secondTask = cut.Find("button[aria-label='Favorite Product Two']").ClickAsync(new());
 
         await Assert.That(service.FirstCancelled).IsFalse();
         await Assert.That(service.SecondCancelled).IsFalse();
+        await Assert.That(service.ProductOneCallCount).IsEqualTo(1);
 
         service.CompleteAll();
-        await Task.WhenAll(firstTask, secondTask);
+        await Task.WhenAll(firstTask, duplicateFirstTask, secondTask);
 
-        await Assert.That(cut.Find("button[aria-label='Remove Product One from favorites']").GetAttribute("aria-pressed")).IsEqualTo("true");
-        await Assert.That(cut.Find("button[aria-label='Remove Product Two from favorites']").GetAttribute("aria-pressed")).IsEqualTo("true");
+        await Assert.That(cut.Find("button[aria-label='Favorite Product One']").GetAttribute("aria-pressed")).IsEqualTo("true");
+        await Assert.That(cut.Find("button[aria-label='Favorite Product Two']").GetAttribute("aria-pressed")).IsEqualTo("true");
     }
 
     [Test]
@@ -149,6 +151,9 @@ public sealed class ProductsPageTests
         private CancellationToken _firstToken;
         private CancellationToken _secondToken;
 
+        private int _productOneCallCount;
+
+        public int ProductOneCallCount => _productOneCallCount;
         public bool FirstCancelled => _firstToken.IsCancellationRequested;
         public bool SecondCancelled => _secondToken.IsCancellationRequested;
 
@@ -161,6 +166,7 @@ public sealed class ProductsPageTests
         {
             if (string.Equals(productId, _productOne.Id, StringComparison.Ordinal))
             {
+                Interlocked.Increment(ref _productOneCallCount);
                 _firstToken = cancellationToken;
                 await _gate.Task.WaitAsync(cancellationToken);
                 return _productOne with { IsFavorite = true };

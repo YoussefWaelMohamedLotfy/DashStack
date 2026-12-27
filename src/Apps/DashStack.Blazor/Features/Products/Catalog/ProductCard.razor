@@ -41,7 +41,7 @@
 
             <button type="button"
                     class="ds-favorite-btn @(Product.IsFavorite ? "is-favorite" : string.Empty)"
-                    aria-label="@(Product.IsFavorite ? $"Remove {Product.Name} from favorites" : $"Add {Product.Name} to favorites")"
+                    aria-label="Favorite @Product.Name"
                     aria-pressed="@(Product.IsFavorite ? "true" : "false")"
                     @onclick="HandleFavoriteToggleAsync">
                 <i class="bi @(Product.IsFavorite ? "bi-heart-fill" : "bi-heart")" aria-hidden="true"></i>

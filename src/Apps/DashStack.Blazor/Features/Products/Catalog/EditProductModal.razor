@@ -17,6 +17,7 @@
                 <button type="button"
                         class="ds-modal-close-btn"
                         aria-label="Close edit product dialog"
+                        disabled="@IsSaving"
                         @onclick="HandleCancelAsync">
                     <i class="bi bi-x-lg" aria-hidden="true"></i>
                 </button>
@@ -79,12 +80,14 @@
                 <div class="ds-modal-footer">
                     <button type="button"
                             class="ds-btn-secondary"
+                            disabled="@IsSaving"
                             @onclick="HandleCancelAsync">
                         Cancel
                     </button>
                     <button type="submit"
-                            class="ds-btn-primary">
-                        Save Changes
+                            class="ds-btn-primary"
+                            disabled="@IsSaving">
+                        @(IsSaving ? "Saving..." : "Save Changes")
                     </button>
                 </div>
             </EditForm>

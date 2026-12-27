@@ -8,8 +8,10 @@ namespace DashStack.Blazor.Features.Products.Catalog;
 public partial class ProductsPage : IDisposable
 {
     private readonly Lock _ctsLock = new();
+    private readonly HashSet<string> _pendingFavoriteIds = new(StringComparer.Ordinal);
     private CancellationTokenSource? _disposeCts = new();
     private CancellationTokenSource? _loadCts;
+    private bool _isSaving;
     private bool _disposed;
 
     [Inject]
@@ -48,9 +50,15 @@ public partial class ProductsPage : IDisposable
 
     private async Task HandleToggleFavoriteAsync(string productId)
     {
+        if (!_pendingFavoriteIds.Add(productId))
+        {
+            return;
+        }
+
         var token = GetMutationToken();
         if (token.IsCancellationRequested)
         {
+            _pendingFavoriteIds.Remove(productId);
             return;
         }
 
@@ -66,16 +74,26 @@ public partial class ProductsPage : IDisposable
         {
             // Cancelled due to component disposal.
         }
+        finally
+        {
+            _pendingFavoriteIds.Remove(productId);
+        }
     }
 
     private async Task HandleSaveProductAsync(ProductEditModel model)
     {
+        if (_isSaving)
+        {
+            return;
+        }
+
         var token = GetMutationToken();
         if (token.IsCancellationRequested)
         {
             return;
         }
 
+        _isSaving = true;
         try
         {
             var updated = await ProductsService.UpdateProductAsync(model, token);
@@ -94,6 +112,10 @@ public partial class ProductsPage : IDisposable
         {
             // Cancelled due to component disposal.
         }
+        finally
+        {
+            _isSaving = false;
+        }
     }
 
     private void OpenEditModal(ProductItem product)
@@ -108,7 +130,7 @@ public partial class ProductsPage : IDisposable
 
     private void HandlePromoAction(PromoBannerSlide slide)
     {
-        StatusMessage = $"Promotion selected: {slide.Heading.Replace("\n", " ", StringComparison.Ordinal)}.";
+        StatusMessage = $"Promotion selected: {slide.Heading.ReplaceLineEndings(" ")}.";
     }
 
     private void DismissStatusMessage()
@@ -150,8 +172,14 @@ public partial class ProductsPage : IDisposable
 
         if (previousCts is not null)
         {
-            await previousCts.CancelAsync();
-            previousCts.Dispose();
+            try
+            {
+                await previousCts.CancelAsync();
+            }
+            finally
+            {
+                previousCts.Dispose();
+            }
         }
 
         return token;
@@ -199,14 +227,26 @@ public partial class ProductsPage : IDisposable
 
         if (loadCts is not null)
         {
-            loadCts.Cancel();
-            loadCts.Dispose();
+            try
+            {
+                loadCts.Cancel();
+            }
+            finally
+            {
+                loadCts.Dispose();
+            }
         }
 
         if (disposeCts is not null)
         {
-            disposeCts.Cancel();
-            disposeCts.Dispose();
+            try
+            {
+                disposeCts.Cancel();
+            }
+            finally
+            {
+                disposeCts.Dispose();
+            }
         }
     }
 }

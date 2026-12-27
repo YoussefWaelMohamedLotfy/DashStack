@@ -2,6 +2,10 @@
     margin-bottom: 1.5rem;
 }
 
+.ds-products-loading {
+    color: var(--ds-text-secondary);
+}
+
 .ds-products-notice {
     display: flex;
     align-items: center;
@@ -35,6 +39,10 @@
     background-color: var(--ds-surface-subtle);
     color: var(--ds-text);
     outline: none;
+}
+
+.ds-notice-dismiss:focus-visible {
+    box-shadow: 0 0 0 3px var(--ds-primary-soft);
 }
 
 /* Shared carousel arrow control */
@@ -381,7 +389,7 @@
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.25;
-    color: var(--ds-primary);
+    color: var(--ds-text);
     margin: 0;
 }
 
@@ -538,6 +546,10 @@
     outline: none;
 }
 
+::deep .ds-modal-close-btn:focus-visible {
+    box-shadow: 0 0 0 3px var(--ds-primary-soft);
+}
+
 ::deep .ds-modal-body {
     flex: 1 1 auto;
     min-height: 0;
@@ -592,6 +604,10 @@
     outline: none;
 }
 
+::deep .ds-btn-secondary:focus-visible {
+    box-shadow: 0 0 0 3px var(--ds-primary-soft);
+}
+
 ::deep .ds-btn-primary {
     height: 40px;
     padding: 0 1.35rem;
@@ -608,6 +624,17 @@
 ::deep .ds-btn-primary:focus-visible {
     background-color: var(--ds-primary-hover);
     outline: none;
+}
+
+::deep .ds-btn-primary:focus-visible {
+    box-shadow: 0 0 0 3px var(--ds-primary-soft);
+}
+
+::deep .ds-btn-primary:disabled,
+::deep .ds-btn-secondary:disabled,
+::deep .ds-modal-close-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
 }
 
 @media (max-width: 991.98px) {

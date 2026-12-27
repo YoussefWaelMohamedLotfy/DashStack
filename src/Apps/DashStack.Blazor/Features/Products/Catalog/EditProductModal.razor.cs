@@ -10,7 +10,8 @@ public partial class EditProductModal : IAsyncDisposable
 {
     private readonly string _trapId = $"edit-product-modal-{Guid.NewGuid():N}";
     private ElementReference _dialogRef;
-    private IJSObjectReference? _focusModule;
+    private Task<IJSObjectReference>? _focusModuleTask;
+    private int _modalGeneration;
     private bool _wasOpen;
     private bool _pendingFocus;
     private bool _pendingRestore;
@@ -23,6 +24,9 @@ public partial class EditProductModal : IAsyncDisposable
     public ProductEditModel? Model { get; set; }
 
     [Parameter]
+    public bool IsSaving { get; set; }
+
+    [Parameter]
     public EventCallback<ProductEditModel> OnSave { get; set; }
 
     [Parameter]
@@ -33,11 +37,13 @@ public partial class EditProductModal : IAsyncDisposable
         var isOpen = Model is not null;
         if (isOpen && !_wasOpen)
         {
+            _modalGeneration++;
             _pendingFocus = true;
             _pendingRestore = false;
         }
         else if (!isOpen && _wasOpen)
         {
+            _modalGeneration++;
             _pendingRestore = true;
             _pendingFocus = false;
         }
@@ -55,7 +61,7 @@ public partial class EditProductModal : IAsyncDisposable
         if (_pendingFocus && Model is not null)
         {
             _pendingFocus = false;
-            await ActivateFocusTrapAsync();
+            await ActivateFocusTrapAsync(_modalGeneration);
         }
         else if (_pendingRestore && Model is null)
         {
@@ -64,45 +70,45 @@ public partial class EditProductModal : IAsyncDisposable
         }
     }
 
-    private async Task ActivateFocusTrapAsync()
+    private async Task ActivateFocusTrapAsync(int generation)
     {
         try
         {
-            if (_focusModule is null)
-            {
-                var module = await JsRuntime.InvokeAsync<IJSObjectReference>(
+            _focusModuleTask ??= JsRuntime
+                .InvokeAsync<IJSObjectReference>(
                     "import",
-                    "./Features/Products/Catalog/EditProductModal.razor.js");
-                if (_disposed)
-                {
-                    await module.DisposeAsync();
-                    return;
-                }
+                    "./Features/Products/Catalog/EditProductModal.razor.js")
+                .AsTask();
 
-                _focusModule = module;
-            }
-
-            if (!_disposed)
+            var module = await _focusModuleTask;
+            if (_disposed || !_wasOpen || Model is null || generation != _modalGeneration)
             {
-                await _focusModule.InvokeVoidAsync("activateFocusTrap", _trapId, _dialogRef);
+                return;
             }
+
+            await module.InvokeVoidAsync("activateFocusTrap", _trapId, _dialogRef);
         }
         catch (Exception ex) when (ex is JSException or JSDisconnectedException or ObjectDisposedException or TaskCanceledException)
         {
-            // Ignore interop failures during circuit teardown or restricted browser environments.
+            // Reset failed import task so a later open can retry, unless disposed.
+            if (!_disposed && _focusModuleTask is { IsFaulted: true } or { IsCanceled: true })
+            {
+                _focusModuleTask = null;
+            }
         }
     }
 
     private async Task DeactivateFocusTrapAsync(bool restoreFocus)
     {
-        if (_focusModule is null)
+        if (_focusModuleTask is null)
         {
             return;
         }
 
         try
         {
-            await _focusModule.InvokeVoidAsync("deactivateFocusTrap", _trapId, restoreFocus);
+            var module = await _focusModuleTask;
+            await module.InvokeVoidAsync("deactivateFocusTrap", _trapId, restoreFocus);
         }
         catch (Exception ex) when (ex is JSException or JSDisconnectedException or ObjectDisposedException or TaskCanceledException)
         {
@@ -112,19 +118,19 @@ public partial class EditProductModal : IAsyncDisposable
 
     private async Task HandleSubmitAsync()
     {
-        if (Model is not null)
+        if (Model is not null && !IsSaving)
         {
             await OnSave.InvokeAsync(Model);
         }
     }
 
-    private Task HandleCancelAsync() => OnCancel.InvokeAsync();
+    private Task HandleCancelAsync() => IsSaving ? Task.CompletedTask : OnCancel.InvokeAsync();
 
-    private Task HandleBackdropClickAsync() => OnCancel.InvokeAsync();
+    private Task HandleBackdropClickAsync() => IsSaving ? Task.CompletedTask : OnCancel.InvokeAsync();
 
     private async Task HandleKeyDownAsync(KeyboardEventArgs e)
     {
-        if (string.Equals(e.Key, "Escape", StringComparison.Ordinal))
+        if (!IsSaving && string.Equals(e.Key, "Escape", StringComparison.Ordinal))
         {
             await OnCancel.InvokeAsync();
         }
@@ -138,19 +144,29 @@ public partial class EditProductModal : IAsyncDisposable
         }
 
         _disposed = true;
-        if (_focusModule is not null)
+        var moduleTask = _focusModuleTask;
+        _focusModuleTask = null;
+
+        if (moduleTask is not null)
         {
-            await DeactivateFocusTrapAsync(restoreFocus: false);
             try
             {
-                await _focusModule.DisposeAsync();
+                var module = await moduleTask;
+                try
+                {
+                    await module.InvokeVoidAsync("deactivateFocusTrap", _trapId, false);
+                }
+                catch (Exception ex) when (ex is JSException or JSDisconnectedException or ObjectDisposedException or TaskCanceledException)
+                {
+                    // Ignore interop failures during circuit teardown.
+                }
+
+                await module.DisposeAsync();
             }
             catch (Exception ex) when (ex is JSException or JSDisconnectedException or ObjectDisposedException or TaskCanceledException)
             {
                 // Ignore interop failures during circuit teardown.
             }
-
-            _focusModule = null;
         }
 
         GC.SuppressFinalize(this);
