@@ -1,0 +1,814 @@
+NAME: "DashStack - Free Admin Dashboard UI Kit - Admin & Dashboard Ui Kit - Admin Dashboard (Community)"
+
+GLOBAL_VARS:
+fill_658ab2fa:
+  - '#FFFFFF'
+layout_35ffc226:
+  mode: none
+  sizing: {}
+  locationRelativeToParent:
+    x: 0
+    y: 0
+  dimensions:
+    width: 1440
+    height: 1070
+fill_97d170e1: []
+style_56c2a632:
+  fontFamily: Nunito Sans
+  fontStyle: Bold
+  fontWeight: 700
+  fontSize: 32
+  letterSpacing: '-0.0036em'
+  textAlignHorizontal: LEFT
+  textAlignVertical: TOP
+fill_9a4fa349:
+  - '#202224'
+fill_265ea727:
+  - '#212121'
+layout_f1e9d3b2:
+  mode: none
+  sizing: {}
+  locationRelativeToParent:
+    x: 239
+    y: 0
+  dimensions:
+    width: 1201
+    height: 1070
+style_569bc8e5:
+  fontFamily: Nunito Sans
+  fontStyle: SemiBold
+  fontWeight: 600
+  fontSize: 14
+  textAlignHorizontal: LEFT
+  textAlignVertical: TOP
+
+ELEMENTS:
+EL-447b60f4:
+  type: FRAME
+  layout:
+    mode: none
+    sizing: {}
+    dimensions:
+      width: 1440
+      height: 1070
+  fills: fill_658ab2fa
+EL-03756314:
+  type: INSTANCE
+  layout: layout_35ffc226
+  componentId: 0:40454
+EL-5e22f5bc:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 1263
+      y: 100
+    dimensions:
+      width: 147
+      height: 48
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-084caf73:
+  type: INSTANCE
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 240
+      y: 0
+    dimensions:
+      width: 1201
+      height: 70
+  componentId: 0:40369
+EL-4346d5b3:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 0
+      y: 0
+    dimensions:
+      width: 240
+      height: 1070
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-f39973d4:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 270
+      y: 189
+    dimensions:
+      width: 1140
+      height: 744
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-49d38be0:
+  type: INSTANCE
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 239
+      y: 0
+    dimensions:
+      width: 1202
+      height: 1070
+  componentId: 0:40454
+EL-871270c9:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 240
+      y: 0
+    dimensions:
+      width: 1201
+      height: 1070
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-b49a7e94:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 270
+      y: 834
+    dimensions:
+      width: 1138
+      height: 420
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-e0d9ec40:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 270
+      y: 362
+    dimensions:
+      width: 1138
+      height: 444
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-b9453820:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 1146
+      y: 171
+    dimensions:
+      width: 262
+      height: 161
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-de8ed083:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 854
+      y: 171
+    dimensions:
+      width: 262
+      height: 161
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-262f76eb:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 562
+      y: 171
+    dimensions:
+      width: 262
+      height: 161
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-9cebb317:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 270
+      y: 171
+    dimensions:
+      width: 262
+      height: 161
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-bed182d5:
+  type: TEXT
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 270
+      y: 100
+    dimensions:
+      width: 161
+      height: 44
+  text: Dashboard
+  textStyle: style_56c2a632
+  fills: fill_9a4fa349
+EL-827d8b6a:
+  type: TEXT
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 270
+      y: 108
+    dimensions:
+      width: 262
+      height: 44
+  text: Add New Contact
+  textStyle: style_56c2a632
+  fills: fill_9a4fa349
+EL-1991d30d:
+  type: RECTANGLE
+  layout: layout_35ffc226
+  fills:
+    - '#4880FF'
+EL-fb8a0205:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: -201
+      y: -722
+    dimensions:
+      width: 2308
+      height: 2321
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-4eb65d36:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 576
+      y: 159
+    dimensions:
+      width: 834
+      height: 900
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-18fc4735:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 270
+      y: 159
+    dimensions:
+      width: 286
+      height: 900
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-d9d709df:
+  type: TEXT
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 270
+      y: 100
+    dimensions:
+      width: 131
+      height: 44
+  text: Calender
+  textStyle: style_56c2a632
+  fills: fill_9a4fa349
+EL-18aa67d1:
+  type: INSTANCE
+  layout: layout_f1e9d3b2
+  componentId: 0:40454
+EL-a9ea81d8:
+  type: TEXT
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 269
+      y: 1020
+    dimensions:
+      width: 129
+      height: 19
+  text: Showing 1-09 of 78
+  textStyle: style_569bc8e5
+  fills: fill_9a4fa349
+  opacity: 0.6000000238418579
+EL-fa2860c3:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 1324
+      y: 1014
+    dimensions:
+      width: 86
+      height: 30
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-a8b81cf4:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 269
+      y: 261
+    dimensions:
+      width: 1141
+      height: 733
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-f739104d:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 270
+      y: 167
+    dimensions:
+      width: 852
+      height: 70
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-90c82316:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 590
+      y: 226
+    dimensions:
+      width: 521
+      height: 308
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-f9d08a0b:
+  type: TEXT
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 270
+      y: 100
+    dimensions:
+      width: 162
+      height: 44
+  text: Order Lists
+  textStyle: style_56c2a632
+  fills: fill_9a4fa349
+EL-fda60bab:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 470
+      y: 226
+    dimensions:
+      width: 521
+      height: 358
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-27737517:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 270
+      y: 167
+    dimensions:
+      width: 818
+      height: 70
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-8c478470:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 576
+      y: 167
+    dimensions:
+      width: 834
+      height: 840
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-a26b218d:
+  type: TEXT
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 270
+      y: 100
+    dimensions:
+      width: 82
+      height: 44
+  text: Inbox
+  textStyle: style_56c2a632
+  fills: fill_9a4fa349
+EL-94624e36:
+  type: TEXT
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 575
+      y: 1029
+    dimensions:
+      width: 149
+      height: 19
+  text: Showing 1-12 of 1,253
+  textStyle: style_569bc8e5
+  fills: fill_9a4fa349
+  opacity: 0.6000000238418579
+EL-bd12d70b:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 1323
+      y: 1023
+    dimensions:
+      width: 86
+      height: 30
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-7df65e9c:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 269
+      y: 167
+    dimensions:
+      width: 286
+      height: 840
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+
+COMPONENTS:
+0:40454:
+  id: 0:40454
+  key: 7b76b9867d9eb236f57b389c65043ac4e1a08147
+  name: Main Bg Color Light
+0:40369:
+  id: 0:40369
+  key: ee04035970f1185e719af15530356c0d39c9d38c
+  name: Navigation / Top Bar / Light
+
+NODES:
+[CANVAS] "🤩 Stack Admin Light Style 1" #0:1
+  [FRAME] "Dashboard  # 38" #0:2 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:3 template=EL-03756314
+    [GROUP] "Button" #0:4 template=EL-5e22f5bc
+    [GROUP] "Meeting with CEO" #0:7 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":298},"dimensions":{"width":1140,"height":93}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Pick up kids from school " #0:21 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":415},"dimensions":{"width":1140,"height":93}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Shopping with Brother" #0:35 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":532},"dimensions":{"width":1140,"height":93}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Going to Dia’s School" #0:49 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":649},"dimensions":{"width":1140,"height":93}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Check design files" #0:63 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":766},"dimensions":{"width":1140,"height":93}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Update File" #0:77 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":883},"dimensions":{"width":1140,"height":93}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Add New" #0:91 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":181},"dimensions":{"width":1140,"height":93}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [TEXT] #0:95 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":108},"dimensions":{"width":239,"height":44}} fills=fill_9a4fa349 textStyle=style_56c2a632 text="Add New To-Do"
+    [INSTANCE] "Navigation / Top Bar #1" #0:96 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:97 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 37" #0:190 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:191 template=EL-03756314
+    [GROUP] "Form" #0:192 template=EL-f39973d4
+    [TEXT] #0:230 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":108},"dimensions":{"width":244,"height":44}} fills=fill_9a4fa349 textStyle=style_56c2a632 text="General Settings"
+    [INSTANCE] "Navigation / Top Bar #1" #0:231 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:232 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 36" #0:325 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:326 template=EL-03756314
+    [GROUP] "Form" #0:327 template=EL-f39973d4
+    [TEXT] #0:370 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":108},"dimensions":{"width":278,"height":44}} fills=fill_9a4fa349 textStyle=style_56c2a632 text="Add Team Member"
+    [INSTANCE] "Navigation / Top Bar #1" #0:371 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:372 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 35" #0:465 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:466 template=EL-03756314
+    [GROUP] "Form" #0:467 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":189},"dimensions":{"width":1140,"height":759}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [TEXT] #0:505 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":108},"dimensions":{"width":230,"height":44}} fills=fill_9a4fa349 textStyle=style_56c2a632 text="Add New Event"
+    [INSTANCE] "Navigation / Top Bar #1" #0:506 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:507 template=EL-4346d5b3
+  [FRAME] "Dashboard  #34" #0:600 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:601 template=EL-49d38be0
+    [GROUP] "Separator" #0:602 template=EL-871270c9
+    [GROUP] "Deals Details" #0:605 template=EL-b49a7e94
+    [GROUP] "Sales Details" #0:665 template=EL-e0d9ec40
+    [GROUP] "Order Pending" #0:728 template=EL-b9453820
+    [GROUP] "Total Sales" #0:747 template=EL-de8ed083
+    [GROUP] "Total Order" #0:763 template=EL-262f76eb
+    [GROUP] "Total Users" #0:781 template=EL-9cebb317
+    [TEXT] #0:803 template=EL-bed182d5
+    [INSTANCE] "Navigation / Top Bar #1" #0:804 template=EL-084caf73
+    [GROUP] "Notification Card" #0:805 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":912,"y":57},"dimensions":{"width":254,"height":333}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:840 template=EL-4346d5b3
+  [FRAME] "Dashboard  #33" #0:933 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:934 template=EL-49d38be0
+    [GROUP] "Separator" #0:935 template=EL-871270c9
+    [GROUP] "Deals Details" #0:938 template=EL-b49a7e94
+    [GROUP] "Sales Details" #0:998 template=EL-e0d9ec40
+    [GROUP] "Order Pending" #0:1061 template=EL-b9453820
+    [GROUP] "Total Sales" #0:1080 template=EL-de8ed083
+    [GROUP] "Total Order" #0:1096 template=EL-262f76eb
+    [GROUP] "Total Users" #0:1114 template=EL-9cebb317
+    [TEXT] #0:1136 template=EL-bed182d5
+    [INSTANCE] "Navigation / Top Bar #1" #0:1137 template=EL-084caf73
+    [GROUP] "Select Language " #0:1138 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":1019,"y":63},"dimensions":{"width":254,"height":228}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:1166 template=EL-4346d5b3
+  [FRAME] "Dashboard  #32" #0:1259 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:1260 template=EL-49d38be0
+    [GROUP] "Separator" #0:1261 template=EL-871270c9
+    [GROUP] "Deals Details" #0:1264 template=EL-b49a7e94
+    [GROUP] "Sales Details" #0:1324 template=EL-e0d9ec40
+    [GROUP] "Order Pending" #0:1387 template=EL-b9453820
+    [GROUP] "Total Sales" #0:1406 template=EL-de8ed083
+    [GROUP] "Total Order" #0:1422 template=EL-262f76eb
+    [GROUP] "Total Users" #0:1440 template=EL-9cebb317
+    [TEXT] #0:1462 template=EL-bed182d5
+    [INSTANCE] "Navigation / Top Bar #1" #0:1463 template=EL-084caf73
+    [GROUP] "Admin Card" #0:1464 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":1216,"y":63},"dimensions":{"width":205,"height":175}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:1481 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 31" #0:1574 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:1575 template=EL-03756314
+    [GROUP] "Form" #0:1576 template=EL-f39973d4
+    [TEXT] #0:1611 template=EL-827d8b6a
+    [INSTANCE] "Navigation / Top Bar #1" #0:1612 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:1613 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 30" #0:1706 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:1707 template=EL-03756314
+    [GROUP] "Form" #0:1708 template=EL-f39973d4
+    [TEXT] #0:1751 template=EL-827d8b6a
+    [INSTANCE] "Navigation / Top Bar #1" #0:1752 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:1753 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 29" #0:1846 template=EL-447b60f4
+    [RECTANGLE] "Main Bg" #0:1847 template=EL-1991d30d
+    [GROUP] "Shape" #0:1848 template=EL-fb8a0205
+    [GROUP] "Details" #0:1853 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":405,"y":167},"dimensions":{"width":630,"height":735.36}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+  [FRAME] "Dashboard  # 27" #0:1901 template=EL-447b60f4
+    [RECTANGLE] "Main Bg" #0:1902 template=EL-1991d30d
+    [GROUP] "Shape" #0:1903 template=EL-fb8a0205
+    [GROUP] "Input" #0:1908 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":405,"y":123},"dimensions":{"width":630,"height":825}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+  [FRAME] "Dashboard  # 26" #0:1945 template=EL-447b60f4
+    [RECTANGLE] "Main Bg" #0:1946 template=EL-1991d30d
+    [GROUP] "Shape" #0:1947 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":-201,"y":-722.44},"dimensions":{"width":2308,"height":2321}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Input" #0:1952 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":430,"y":197},"dimensions":{"width":630,"height":735.36}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+  [FRAME] "Dashboard  # 25" #0:1985 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:1986 template=EL-03756314
+    [GROUP] "All" #0:1987 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":269,"y":756},"dimensions":{"width":1141,"height":811}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Order List" #0:2192 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":269,"y":201},"dimensions":{"width":1141,"height":505}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [RECTANGLE] "Line" #0:2249 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":175},"dimensions":{"width":1140,"height":2}} fills=fill_265ea727 opacity=0.066848024725914
+    [RECTANGLE] "Line" #0:2250 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":730},"dimensions":{"width":1140,"height":2}} fills=fill_265ea727 opacity=0.066848024725914
+    [TEXT] #0:2251 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":108},"dimensions":{"width":79,"height":44}} fills=fill_9a4fa349 textStyle=style_56c2a632 text="Table"
+    [INSTANCE] "Navigation / Top Bar #1" #0:2252 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:2253 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 24" #0:2346 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:2347 template=EL-03756314
+    [GROUP] "All" #0:2348 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":171},"dimensions":{"width":1138,"height":927}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Button" #0:4426 template=EL-5e22f5bc
+    [TEXT] #0:4429 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":108},"dimensions":{"width":80,"height":44}} fills=fill_9a4fa349 textStyle=style_56c2a632 text="Team"
+    [INSTANCE] "Navigation / Top Bar #1" #0:4430 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:4431 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 23" #0:4524 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:4525 template=EL-03756314
+    [GROUP] "Bar Chart" #0:4526 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":196},"dimensions":{"width":1140,"height":318}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Pie Chart" #0:4631 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":530},"dimensions":{"width":1140,"height":318}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Donut Chart" #0:4650 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":864},"dimensions":{"width":1140,"height":318}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Filter" #0:4745 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":1074,"y":94},"dimensions":{"width":336,"height":70}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [TEXT] #0:4760 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":108},"dimensions":{"width":175,"height":44}} fills=fill_9a4fa349 textStyle=style_56c2a632 text="UI Elements"
+    [INSTANCE] "Navigation / Top Bar #1" #0:4761 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:4762 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 22" #0:4855 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:4856 template=EL-03756314
+    [RECTANGLE] "Bg " #0:4857 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":171},"dimensions":{"width":1140,"height":869}} fills=fill_658ab2fa strokes=["#B9B9B9"] strokeWeight=0.30000001192092896px borderRadius=14px
+    [GROUP] "Print" #0:4858 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":1139,"y":774},"dimensions":{"width":50,"height":54}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Send Buuton" #0:4866 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":1205,"y":774},"dimensions":{"width":173,"height":54}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Total" #0:4877 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":1175,"y":692},"dimensions":{"width":131,"height":22}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "4" #0:4880 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":302.23,"y":624},"dimensions":{"width":1076,"height":44}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "3" #0:4887 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":302.23,"y":556},"dimensions":{"width":1076,"height":44}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "2" #0:4894 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":302.23,"y":488},"dimensions":{"width":1076,"height":44}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "1" #0:4901 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":302.23,"y":420},"dimensions":{"width":1076,"height":44}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Tab" #0:4908 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":302,"y":348},"dimensions":{"width":1076,"height":48}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Details" #0:4915 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":425,"y":211},"dimensions":{"width":829,"height":79}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [TEXT] #0:4927 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":108},"dimensions":{"width":103,"height":44}} fills=fill_9a4fa349 textStyle=style_56c2a632 text="Invoice"
+    [INSTANCE] "Navigation / Top Bar #1" #0:4928 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:4929 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 21" #0:5022 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:5023 template=EL-03756314
+    [GROUP] "Jason Price" #0:5024 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":181},"dimensions":{"width":360,"height":414}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Duane Dean" #0:5037 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":660,"y":181},"dimensions":{"width":360,"height":414}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Jonathan Barker" #0:5050 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":1050,"y":181},"dimensions":{"width":360,"height":414}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Rosie Glover" #0:5063 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":625},"dimensions":{"width":360,"height":414}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Patrick Greer" #0:5076 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":660,"y":625},"dimensions":{"width":360,"height":414}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Darrell Ortega" #0:5091 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":1050,"y":625},"dimensions":{"width":360,"height":414}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Button" #0:5104 template=EL-5e22f5bc
+    [TEXT] #0:5107 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":108},"dimensions":{"width":115,"height":44}} fills=fill_9a4fa349 textStyle=style_56c2a632 text="Contact"
+    [INSTANCE] "Navigation / Top Bar #1" #0:5108 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:5109 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 20" #0:5202 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:5203 template=EL-03756314
+    [GROUP] "All" #0:5204 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":201},"dimensions":{"width":1140,"height":795}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Add Todo List Button" #0:5306 template=EL-5e22f5bc
+    [TEXT] #0:5309 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":108},"dimensions":{"width":154,"height":44}} fills=fill_9a4fa349 textStyle=style_56c2a632 text="To-Do List"
+    [INSTANCE] "Navigation / Top Bar #1" #0:5310 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:5311 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 19" #0:5404 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:5405 template=EL-03756314
+    [GROUP] "Right" #0:5406 template=EL-4eb65d36
+    [GROUP] "Event Details Card" #0:5756 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":823.5,"y":393},"dimensions":{"width":290.5,"height":350}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Left Side" #0:5784 template=EL-18fc4735
+    [TEXT] #0:5896 template=EL-d9d709df
+    [INSTANCE] "Navigation / Top Bar #1" #0:5897 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:5898 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 18" #0:5991 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:5992 template=EL-03756314
+    [GROUP] "Right" #0:5993 template=EL-4eb65d36
+    [GROUP] "Left Side" #0:6361 template=EL-18fc4735
+    [TEXT] #0:6473 template=EL-d9d709df
+    [INSTANCE] "Navigation / Top Bar #1" #0:6474 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:6475 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 17" #0:6568 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:6569 template=EL-03756314
+    [GROUP] "Premium" #0:6570 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":1049,"y":175},"dimensions":{"width":350,"height":848}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Standard" #0:6753 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":659,"y":175},"dimensions":{"width":350,"height":848}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Basic" #0:6936 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":269,"y":175},"dimensions":{"width":350,"height":848}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [TEXT] #0:7119 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":269,"y":100},"dimensions":{"width":103,"height":44}} fills=fill_9a4fa349 textStyle=style_56c2a632 text="Pricing"
+    [INSTANCE] "Navigation / Top Bar #1" #0:7120 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:7121 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 16" #0:7214 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:7215 template=EL-18aa67d1
+    [TEXT] #0:7216 template=EL-a9ea81d8
+    [GROUP] "Indicator" #0:7217 template=EL-fa2860c3
+    [GROUP] "All" #0:7226 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":269,"y":171},"dimensions":{"width":1141,"height":811}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Search" #0:7431 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":1157,"y":103},"dimensions":{"width":253,"height":38}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [TEXT] #0:7437 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":269,"y":100},"dimensions":{"width":207,"height":44}} fills=fill_9a4fa349 textStyle=style_56c2a632 text="Product Stock"
+    [INSTANCE] "Navigation / Top Bar #1" #0:7438 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:7439 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 15" #0:7532 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:7533 template=EL-18aa67d1
+    [TEXT] #0:7534 template=EL-a9ea81d8
+    [GROUP] "Indicator" #0:7535 template=EL-fa2860c3
+    [GROUP] "Order List" #0:7544 template=EL-a8b81cf4
+    [GROUP] "Filter" #0:7625 template=EL-f739104d
+    [GROUP] "POP-UP" #0:7658 template=EL-90c82316
+    [TEXT] #0:7680 template=EL-f9d08a0b
+    [INSTANCE] "Navigation / Top Bar #1" #0:7681 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:7682 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 14" #0:7775 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:7776 template=EL-18aa67d1
+    [TEXT] #0:7777 template=EL-a9ea81d8
+    [GROUP] "Indicator" #0:7778 template=EL-fa2860c3
+    [GROUP] "Order List" #0:7787 template=EL-a8b81cf4
+    [GROUP] "Filter" #0:7868 template=EL-f739104d
+    [GROUP] "POP-UP" #0:7901 template=EL-90c82316
+    [TEXT] #0:7923 template=EL-f9d08a0b
+    [INSTANCE] "Navigation / Top Bar #1" #0:7924 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:7925 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 13" #0:8018 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:8019 template=EL-18aa67d1
+    [TEXT] #0:8020 template=EL-a9ea81d8
+    [GROUP] "Indicator" #0:8021 template=EL-fa2860c3
+    [GROUP] "Order List" #0:8030 template=EL-a8b81cf4
+    [GROUP] "Filter" #0:8111 template=EL-f739104d
+    [GROUP] "POP-UP" #0:8144 template=EL-fda60bab
+    [TEXT] #0:8175 template=EL-f9d08a0b
+    [INSTANCE] "Navigation / Top Bar #1" #0:8176 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:8177 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 12" #0:8270 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:8271 template=EL-18aa67d1
+    [TEXT] #0:8272 template=EL-a9ea81d8
+    [GROUP] "Indicator" #0:8273 template=EL-fa2860c3
+    [GROUP] "Order List" #0:8282 template=EL-a8b81cf4
+    [GROUP] "Filter" #0:8363 template=EL-f739104d
+    [GROUP] "POP-UP" #0:8396 template=EL-fda60bab
+    [TEXT] #0:8427 template=EL-f9d08a0b
+    [INSTANCE] "Navigation / Top Bar #1" #0:8428 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:8429 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 11" #0:8522 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:8523 template=EL-18aa67d1
+    [GROUP] "Next Date" #0:8524 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":1282,"y":790},"dimensions":{"width":124,"height":32}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Next Date" #0:8530 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":790},"dimensions":{"width":124,"height":32}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Order List" #0:8536 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":269,"y":261},"dimensions":{"width":1141,"height":505}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Filter" #0:8593 template=EL-f739104d
+    [TEXT] #0:8626 template=EL-f9d08a0b
+    [INSTANCE] "Navigation / Top Bar #1" #0:8627 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:8628 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 10" #0:8721 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:8722 template=EL-18aa67d1
+    [TEXT] #0:8723 template=EL-a9ea81d8
+    [GROUP] "Indicator" #0:8724 template=EL-fa2860c3
+    [GROUP] "Order List" #0:8733 template=EL-a8b81cf4
+    [GROUP] "Filter" #0:8814 template=EL-27737517
+    [GROUP] "Calender UI" #0:8847 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":304,"y":226},"dimensions":{"width":387,"height":463}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [TEXT] #0:8906 template=EL-f9d08a0b
+    [INSTANCE] "Navigation / Top Bar #1" #0:8907 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:8908 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 9" #0:9001 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:9002 template=EL-18aa67d1
+    [TEXT] #0:9003 template=EL-a9ea81d8
+    [GROUP] "Indicator" #0:9004 template=EL-fa2860c3
+    [GROUP] "Order List" #0:9013 template=EL-a8b81cf4
+    [GROUP] "Filter" #0:9094 template=EL-27737517
+    [TEXT] #0:9127 template=EL-f9d08a0b
+    [INSTANCE] "Navigation / Top Bar #1" #0:9128 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:9129 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 8" #0:9222 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:9223 template=EL-18aa67d1
+    [GROUP] "Left Side" #0:9224 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":167},"dimensions":{"width":286,"height":840}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Right Side" #0:9310 template=EL-8c478470
+    [TEXT] #0:9378 template=EL-a26b218d
+    [INSTANCE] "Navigation / Top Bar #1" #0:9379 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:9380 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 7" #0:9473 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:9474 template=EL-18aa67d1
+    [TEXT] #0:9475 template=EL-94624e36
+    [GROUP] "Indicator" #0:9476 template=EL-bd12d70b
+    [GROUP] "Right Side" #0:9485 template=EL-8c478470
+    [GROUP] "Left Side" #0:9627 template=EL-7df65e9c
+    [TEXT] #0:9713 template=EL-a26b218d
+    [INSTANCE] "Navigation / Top Bar #1" #0:9714 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:9715 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 6" #0:9808 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:9809 template=EL-18aa67d1
+    [TEXT] #0:9810 template=EL-94624e36
+    [GROUP] "Indicator" #0:9811 template=EL-bd12d70b
+    [GROUP] "Right Side" #0:9820 template=EL-8c478470
+    [GROUP] "Left Side" #0:9938 template=EL-7df65e9c
+    [TEXT] #0:10024 template=EL-a26b218d
+    [INSTANCE] "Navigation / Top Bar #1" #0:10025 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:10026 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 5" #0:10119 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:10120 template=EL-18aa67d1
+    [TEXT] #0:10121 template=EL-94624e36
+    [GROUP] "Indicator" #0:10122 template=EL-bd12d70b
+    [GROUP] "Right Side" #0:10131 template=EL-8c478470
+    [GROUP] "Left Side" #0:10258 template=EL-7df65e9c
+    [TEXT] #0:10344 template=EL-a26b218d
+    [INSTANCE] "Navigation / Top Bar #1" #0:10345 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:10346 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 4" #0:10439 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:10440 template=EL-49d38be0
+    [GROUP] "Card" #0:10441 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":167},"dimensions":{"width":1141,"height":1024}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [TEXT] #0:10598 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":100},"dimensions":{"width":134,"height":44}} fills=fill_9a4fa349 textStyle=style_56c2a632 text="Favorites"
+    [INSTANCE] "Navigation / Top Bar #1" #0:10599 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:10600 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 3" #0:10693 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:10694 template=EL-49d38be0
+    [GROUP] "Product" #0:10695 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":543},"dimensions":{"width":361,"height":497}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Product" #7:11805 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":659,"y":543},"dimensions":{"width":361,"height":497}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Product" #7:11838 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":1049,"y":543},"dimensions":{"width":361,"height":497}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Featured Image" #0:10760 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":269,"y":167},"dimensions":{"width":1141,"height":346}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [TEXT] #0:10945 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":100},"dimensions":{"width":132,"height":44}} fills=fill_9a4fa349 textStyle=style_56c2a632 text="Products"
+    [INSTANCE] "Navigation / Top Bar #1" #0:10946 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:10947 template=EL-4346d5b3
+  [FRAME] "Dashboard  # 2" #0:11040 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:11041 template=EL-49d38be0
+    [GROUP] "Separator" #0:11042 layout=layout_f1e9d3b2 fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Featured Product" #0:11045 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":1050,"y":675},"dimensions":{"width":360,"height":365}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Featured Product" #0:11089 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":660,"y":675},"dimensions":{"width":360,"height":365}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Customers" #0:11103 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":675},"dimensions":{"width":360,"height":365}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Revenue" #0:11120 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":167},"dimensions":{"width":1138,"height":478}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [TEXT] #0:11163 template=EL-bed182d5
+    [INSTANCE] "Navigation / Top Bar #1" #0:11164 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:11165 template=EL-4346d5b3
+  [FRAME] "Dashboard  #1" #0:11258 template=EL-447b60f4
+    [INSTANCE] "Main Bg Color" #0:11259 template=EL-49d38be0
+    [GROUP] "Separator" #0:11260 template=EL-871270c9
+    [GROUP] "Deals Details" #0:11263 template=EL-b49a7e94
+    [GROUP] "Sales Details" #0:11323 template=EL-e0d9ec40
+    [GROUP] "Order Pending" #0:11386 template=EL-b9453820
+    [GROUP] "Total Sales" #0:11405 template=EL-de8ed083
+    [GROUP] "Total Order" #0:11421 template=EL-262f76eb
+    [GROUP] "Total Users" #0:11439 template=EL-9cebb317
+    [TEXT] #0:11461 template=EL-bed182d5
+    [INSTANCE] "Navigation / Top Bar #1" #0:11462 template=EL-084caf73
+    [GROUP] "Navigation / Sidebar Menu / Light" #0:11463 template=EL-4346d5b3

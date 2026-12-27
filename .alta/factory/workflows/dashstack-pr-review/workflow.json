@@ -1,0 +1,99 @@
+{
+  "version": 4,
+  "displayName": "DashStack PR Review & Fix",
+  "context": "Single-session PR review and fix loop for DashStack. Read the entire diff with `gh pr diff <number>`. Evaluate correctness, Blazor Server / BootstrapBlazor 11, light & dark mode ([data-bs-theme]), and .NET 11 / TreatWarningsAsErrors / SonarAnalyzer compliance in one pass. When approved, keep branches up to date without altering functionality, squash-merge, and delete the branch; report conflicts cleanly instead of forcing or changing behavior.",
+  "worktree": true,
+  "runsChecks": true,
+  "sources": ["pr"],
+  "maxReturns": 3,
+  "blocks": [
+    {
+      "id": "files",
+      "type": "github",
+      "args": "pr diff {number} --name-only"
+    },
+    {
+      "id": "review",
+      "type": "agent",
+      "ports": ["pass", "rework"],
+      "prompt": "Review the full PR diff in a single pass. List concrete file/line findings for high/medium issues. Always finish your response with a fenced ```json block containing {\"port\":\"pass\"|\"rework\",\"summary\":\"...\"} (choosing `pass` if ready to approve, or `rework` with exact file paths, lines, and fixes needed)."
+    },
+    {
+      "id": "fix",
+      "type": "agent",
+      "prompt": "Apply every finding from `review` (or `gates.fail` / `merge.checks-failed`) in this worktree without weakening analyzers or dark mode support, and without altering unrelated functionality."
+    },
+    {
+      "id": "gates",
+      "type": "flow",
+      "flow": "dashstack-quality-gates",
+      "ports": ["pass", "fail"]
+    },
+    {
+      "id": "sync-check",
+      "type": "script",
+      "file": "sync-check.js",
+      "ports": ["pass", "conflict"]
+    },
+    {
+      "id": "approval",
+      "type": "wait",
+      "ports": ["approve", "revise", "discard"],
+      "summarize": true,
+      "source": "summary",
+      "reads": ["review", "gates", "sync-check"],
+      "prompt": "Review the final verdict from `review` and branch sync status from `sync-check`. **approve** posts the review, squash-merges the PR, and deletes the branch; **revise** sends it back to `review`; **discard** posts nothing."
+    },
+    {
+      "id": "post-review",
+      "type": "comment",
+      "body": "{review.summary}",
+      "marker": "review"
+    },
+    {
+      "id": "merge",
+      "type": "merge",
+      "pullRequest": "{number}",
+      "head": "{sync-check.head}",
+      "method": "squash",
+      "deleteBranch": true
+    },
+    {
+      "id": "report-sync-conflict",
+      "type": "comment",
+      "body": "## Branch Sync / Merge Conflict\n\n{sync-check.reason}\n\nNo code was changed and the PR was not merged. Please resolve conflicts manually.",
+      "marker": "merge-conflict"
+    },
+    {
+      "id": "report-merge-refused",
+      "type": "comment",
+      "body": "## Merge Refused / Conflict\n\n{merge.reason}\n\nNo code was changed and the PR was not merged. Please inspect and resolve manually.",
+      "marker": "merge-conflict"
+    },
+    {
+      "id": "stopped",
+      "type": "end",
+      "outcome": "stopped"
+    }
+  ],
+  "connections": [
+    { "from": "start", "port": "next", "to": "files" },
+    { "from": "files", "port": "pass", "to": "review" },
+    { "from": "review", "port": "pass", "to": "sync-check" },
+    { "from": "review", "port": "rework", "to": "fix" },
+    { "from": "fix", "port": "next", "to": "gates" },
+    { "from": "gates", "port": "pass", "to": "review" },
+    { "from": "gates", "port": "fail", "to": "fix" },
+    { "from": "sync-check", "port": "pass", "to": "approval" },
+    { "from": "sync-check", "port": "conflict", "to": "report-sync-conflict" },
+    { "from": "report-sync-conflict", "port": "next", "to": "stopped" },
+    { "from": "approval", "port": "approve", "to": "post-review" },
+    { "from": "approval", "port": "revise", "to": "review" },
+    { "from": "approval", "port": "discard", "to": "end" },
+    { "from": "post-review", "port": "next", "to": "merge" },
+    { "from": "merge", "port": "merged", "to": "end" },
+    { "from": "merge", "port": "checks-failed", "to": "fix", "maxReturns": 0 },
+    { "from": "merge", "port": "refused", "to": "report-merge-refused" },
+    { "from": "report-merge-refused", "port": "next", "to": "stopped" }
+  ]
+}

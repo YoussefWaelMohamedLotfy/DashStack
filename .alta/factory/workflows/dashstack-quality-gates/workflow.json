@@ -1,0 +1,23 @@
+{
+  "version": 4,
+  "displayName": "DashStack Quality Gates",
+  "context": "Deterministic verification gates for DashStack (.NET 11 + Blazor Server + Aspire + SonarAnalyzer).",
+  "blocks": [
+    {
+      "id": "checks",
+      "type": "checks",
+      "checks": [
+        { "name": "format", "command": "dotnet format DashStack.slnx --verify-no-changes --no-restore" },
+        { "name": "build", "command": "dotnet build DashStack.slnx --nologo" },
+        { "name": "tests", "command": "dotnet test --no-build --nologo" }
+      ]
+    },
+    { "id": "pass", "type": "exit", "returns": { "summary": "{checks.summary}" } },
+    { "id": "fail", "type": "exit", "returns": { "summary": "{checks.summary}", "detail": "{checks.failureDetail}" } }
+  ],
+  "connections": [
+    { "from": "start", "port": "next", "to": "checks" },
+    { "from": "checks", "port": "pass", "to": "pass" },
+    { "from": "checks", "port": "fail", "to": "fail" }
+  ]
+}

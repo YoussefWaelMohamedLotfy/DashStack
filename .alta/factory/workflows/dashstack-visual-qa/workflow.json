@@ -1,0 +1,27 @@
+{
+  "version": 4,
+  "displayName": "DashStack Visual QA (Aspire + Browser)",
+  "context": "Run DashStack via Aspire AppHost inside the run's worktree, verify health endpoints (/health, /alive) and Aspire logs, open the app in CodeAlta's browser in both light and dark mode, compare against cached Figma design data under .alta/figma-cache/, and post findings as PR comments for discussion. Always stop background processes and close the browser when done.",
+  "worktree": true,
+  "sources": ["pr"],
+  "blocks": [
+    {
+      "id": "qa",
+      "type": "agent",
+      "ports": ["pass", "attention"],
+      "prompt": "1. Build DashStack.slnx and start the app via Aspire (`src/Aspire/DashStack.AppHost`, capturing logs for troubleshooting). Verify `/health` and `/alive` return 200 Healthy.\n2. Activate CodeAlta browser (`alta browser activate`), navigate to the changed route(s), check console & network errors, and inspect both light mode and dark mode (`data-bs-theme=\"dark\"`).\n3. Compare layout, colors, typography, spacing, and components against the cached Figma data in `.alta/figma-cache/`.\n4. Stop the Aspire/Blazor process and close the browser (`alta browser close` + `alta browser deactivate`).\n5. Return `pass` if clean, or `attention` with concrete findings for PR discussion."
+    },
+    {
+      "id": "post-report",
+      "type": "comment",
+      "body": "## Visual & Aspire QA Report\n\n{qa.summary}",
+      "marker": "visual-qa"
+    }
+  ],
+  "connections": [
+    { "from": "start", "port": "next", "to": "qa" },
+    { "from": "qa", "port": "pass", "to": "post-report" },
+    { "from": "qa", "port": "attention", "to": "post-report" },
+    { "from": "post-report", "port": "next", "to": "end" }
+  ]
+}

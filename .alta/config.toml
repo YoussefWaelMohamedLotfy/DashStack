@@ -1,0 +1,51 @@
+[env]
+GITHUB_WEBHOOK_SECRET = "${secret:GITHUB_WEBHOOK_SECRET}"
+
+[automations.01a2b44b-6335-75cc-a85d-240be9c1ab42]
+name = "Factory: Figma to PR"
+enabled = false
+notify = "always"
+script = "figma-to-pr"
+
+[automations.01a2b44b-647e-7d37-be46-443445fbb053]
+name = "Factory: PR Review"
+enabled = true
+notify = "always"
+triggers = [{type = "pull_request", event = "opened"}]
+script = "pr-review"
+
+[automations.01a2b44b-661a-7bc4-bec4-d17019d212c4]
+name = "Factory: PR Comment Handler"
+enabled = true
+notify = "always"
+triggers = [{type = "command", command = "node .alta/hooks/github-webhook-listener.mjs --oneshot --events=pull_request_review_comment,pull_request_review,issue_comment --forward-events=workflow_run=http://127.0.0.1:4568/webhook/github"}]
+script = "pr-comment-handler"
+
+[automations.01a2b466-5121-7e2f-8f7b-36038a458bc4]
+name = "Factory: ngrok Tunnel"
+enabled = true
+notify = "failures"
+triggers = [{type = "command", command = "pwsh .alta/hooks/start-ngrok.ps1"}]
+prompt = '''The ngrok tunnel exited cleanly (exit code 0). Check whether it should still be running on $env:DASHSTACK_NGROK_DOMAIN.
+'''
+
+[automations.01a2b466-9f2a-4c11-8d0e-7b5e3c2a1f10]
+name = "Factory: CI Auto-Fix"
+enabled = true
+notify = "always"
+triggers = [
+  { type = "command", command = "node .alta/hooks/github-webhook-listener.mjs --oneshot --events=workflow_run --port=4568" },
+]
+script = "ci-failure-handler"
+
+[[sessions.archive_policies]]
+automations = ["Factory: PR Review"]
+keep_last = 2
+
+[[sessions.archive_policies]]
+automations = ["Factory: PR Comment Handler"]
+keep_last = 2
+
+[[sessions.archive_policies]]
+automations = ["Factory: CI Auto-Fix"]
+keep_last = 2

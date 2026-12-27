@@ -1,0 +1,728 @@
+NAME: "DashStack - Free Admin Dashboard UI Kit - Admin & Dashboard Ui Kit - Admin Dashboard (Community)"
+
+GLOBAL_VARS:
+fill_658ab2fa:
+  - '#FFFFFF'
+fill_97d170e1: []
+layout_3c4a099d:
+  mode: none
+  sizing: {}
+  locationRelativeToParent:
+    x: 0
+    y: 0
+  dimensions:
+    width: 361
+    height: 497
+layout_4f033b36:
+  mode: none
+  sizing: {}
+  locationRelativeToParent:
+    x: 0
+    y: 95
+  dimensions:
+    width: 126
+    height: 38
+layout_ef95f891:
+  mode: none
+  sizing: {}
+  locationRelativeToParent:
+    x: 0
+    y: 0
+  dimensions:
+    width: 126
+    height: 38
+fill_8aac37a2:
+  - '#E2EAF8'
+style_bd143f4f:
+  fontFamily: Nunito Sans
+  fontStyle: Bold
+  fontWeight: 700
+  fontSize: 14
+  lineHeight: 28px
+  textAlignHorizontal: LEFT
+  textAlignVertical: TOP
+fill_9a4fa349:
+  - '#202224'
+layout_64b16fc0:
+  mode: none
+  sizing: {}
+  locationRelativeToParent:
+    x: 0
+    y: 0
+  dimensions:
+    width: 44
+    height: 44
+layout_6bcb3230:
+  mode: none
+  sizing: {}
+  locationRelativeToParent:
+    x: 72
+    y: 2
+  dimensions:
+    width: 16
+    height: 16
+fill_255c9ca9:
+  - '#FF9500'
+layout_2b030045:
+  mode: none
+  sizing: {}
+  locationRelativeToParent:
+    x: 92
+    y: 0
+  dimensions:
+    width: 34
+    height: 19
+style_2ef2c62a:
+  fontFamily: Nunito Sans
+  fontStyle: SemiBold
+  fontWeight: 600
+  fontSize: 14
+  letterSpacing: '-0.0119em'
+  textAlignHorizontal: LEFT
+  textAlignVertical: TOP
+fill_34dc0314:
+  - '#000000'
+style_f836433d:
+  fontFamily: Nunito Sans
+  fontStyle: Bold
+  fontWeight: 700
+  fontSize: 18
+  lineHeight: 20px
+  textAlignHorizontal: LEFT
+  textAlignVertical: TOP
+layout_9b71508b:
+  mode: none
+  sizing: {}
+  locationRelativeToParent:
+    x: 0
+    y: 28
+  dimensions:
+    width: 52
+    height: 20
+style_77492ab4:
+  fontFamily: Nunito Sans
+  fontStyle: Bold
+  fontWeight: 700
+  fontSize: 16
+  lineHeight: 20px
+  textAlignHorizontal: LEFT
+  textAlignVertical: TOP
+fill_35536616:
+  - '#4880FF'
+layout_f0555b24:
+  mode: none
+  sizing: {}
+  locationRelativeToParent:
+    x: 0
+    y: 0
+  dimensions:
+    width: 361
+    height: 317
+layout_d6f63214:
+  mode: none
+  sizing: {}
+  locationRelativeToParent:
+    x: 0
+    y: 0
+  dimensions:
+    width: 1201
+    height: 70
+fill_9670e653:
+  - '#D8D8D8'
+layout_3ced6339:
+  mode: none
+  sizing: {}
+  locationRelativeToParent:
+    x: 0
+    y: 0
+  dimensions:
+    width: 40
+    height: 27
+layout_ecb7a40f:
+  mode: none
+  sizing: {}
+  locationRelativeToParent:
+    x: 0
+    y: 0
+  dimensions:
+    width: 240
+    height: 1070
+layout_75f9e01f:
+  mode: none
+  sizing: {}
+  locationRelativeToParent:
+    x: 0
+    y: 0
+  dimensions:
+    width: 240
+    height: 50
+style_17a7ea61:
+  fontFamily: Nunito Sans
+  fontStyle: SemiBold
+  fontWeight: 600
+  fontSize: 14
+  letterSpacing: 0.0214em
+  textAlignHorizontal: LEFT
+  textAlignVertical: TOP
+  paragraphSpacing: 1
+layout_6e238150:
+  mode: none
+  sizing: {}
+  locationRelativeToParent:
+    x: 46
+    y: 13
+  dimensions:
+    width: 11
+    height: 26
+style_66cab243:
+  fontFamily: Gilroy
+  fontStyle: Medium
+  fontWeight: 500
+  fontSize: 22
+  textAlignHorizontal: CENTER
+  textAlignVertical: TOP
+  paragraphSpacing: 1
+fill_1269856c:
+  - '#E0E0E0'
+layout_f0876c05:
+  mode: none
+  sizing: {}
+  locationRelativeToParent:
+    x: 78
+    y: 16
+  dimensions:
+    width: 37
+    height: 19
+layout_d884f4fd:
+  mode: none
+  sizing: {}
+  locationRelativeToParent:
+    x: 78
+    y: 16
+  dimensions:
+    width: 46
+    height: 19
+ts1:
+  fills:
+    - '#202224'
+
+ELEMENTS:
+EL-9736966d:
+  type: RECTANGLE
+  layout: layout_3c4a099d
+  fills: fill_658ab2fa
+  effects:
+    boxShadow: 6px 6px 54px 0px rgba(0, 0, 0, 0.05)
+  borderRadius: 14px
+EL-b6b3c883:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 24
+      y: 341
+    dimensions:
+      width: 321
+      height: 133
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-4aec2fb4:
+  type: GROUP
+  layout: layout_4f033b36
+  fills: fill_97d170e1
+  borderRadius: 12px
+EL-67b29074:
+  type: RECTANGLE
+  layout: layout_ef95f891
+  fills: fill_8aac37a2
+  opacity: 0.699999988079071
+  borderRadius: 12px
+EL-79bd15a7:
+  type: TEXT
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 23
+      y: 5
+    dimensions:
+      width: 81
+      height: 28
+  text: Edit Product
+  textStyle: style_bd143f4f
+  fills: fill_9a4fa349
+EL-6e9ad1c7:
+  type: IMAGE-SVG
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 277
+      y: 0
+    dimensions:
+      width: 44
+      height: 44
+  fills: fill_97d170e1
+EL-9b02ecd6:
+  type: GROUP
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 0
+      y: 56
+    dimensions:
+      width: 126
+      height: 19
+  fills: fill_97d170e1
+EL-4e7552ac:
+  type: IMAGE-SVG
+  layout: layout_6bcb3230
+  fills: fill_255c9ca9
+EL-d4fff7ef:
+  type: IMAGE-SVG
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 54
+      y: 2
+    dimensions:
+      width: 16
+      height: 16
+  fills: fill_255c9ca9
+EL-7727f8e9:
+  type: IMAGE-SVG
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 36
+      y: 2
+    dimensions:
+      width: 16
+      height: 16
+  fills: fill_255c9ca9
+EL-ea1b07b8:
+  type: IMAGE-SVG
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 18
+      y: 2
+    dimensions:
+      width: 16
+      height: 16
+  fills: fill_255c9ca9
+EL-12356af8:
+  type: IMAGE-SVG
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 0
+      y: 2
+    dimensions:
+      width: 16
+      height: 16
+  fills: fill_255c9ca9
+EL-8b9985b2:
+  type: GROUP
+  layout: layout_f0555b24
+  fills: fill_97d170e1
+  borderRadius: 0px 0px 0px 0px
+EL-260d0f97:
+  type: RECTANGLE
+  layout: layout_f0555b24
+  fills:
+    - '#F9F9F9'
+  borderRadius: 14px 14px 0px 0px
+EL-1ac556e3:
+  type: RECTANGLE
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 0
+      y: 0
+    dimensions:
+      width: 361
+      height: 328
+  fills:
+    - type: IMAGE
+      imageRef: 0d2c6057de3d241d3d4ae81a7687b62bb04e5361
+      scaleMode: FILL
+      objectFit: cover
+      isBackground: false
+      imageDownloadArguments:
+        needsCropping: false
+        requiresImageDimensions: false
+EL-72911dac:
+  type: IMAGE-SVG
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 306
+      y: 134
+    dimensions:
+      width: 41
+      height: 41
+  fills: fill_97d170e1
+EL-8002e36f:
+  type: IMAGE-SVG
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 14
+      y: 134
+    dimensions:
+      width: 41
+      height: 41
+  fills: fill_97d170e1
+EL-bbb02a5d:
+  type: IMAGE-SVG
+  layout: layout_6bcb3230
+  fills: fill_34dc0314
+  opacity: 0.20000000298023224
+EL-f702ad26:
+  type: GROUP
+  layout: layout_4f033b36
+  fills: fill_97d170e1
+  borderRadius: 22px
+EL-bc74077b:
+  type: RECTANGLE
+  layout: layout_ef95f891
+  fills: fill_8aac37a2
+  opacity: 0.699999988079071
+  borderRadius: 22px
+EL-acc7928d:
+  type: TEXT
+  layout:
+    mode: none
+    sizing: {}
+    locationRelativeToParent:
+      x: 23
+      y: 5
+    dimensions:
+      width: 79
+      height: 28
+  text: Add To Cart
+  textStyle: style_bd143f4f
+  fills: fill_9a4fa349
+EL-37d9be8e:
+  type: IMAGE-SVG
+  layout: layout_64b16fc0
+  fills: fill_9670e653
+EL-bc4afc84:
+  type: RECTANGLE
+  layout: layout_3ced6339
+  fills: fill_9670e653
+  borderRadius: 5px
+EL-815de3ed:
+  type: GROUP
+  layout: layout_75f9e01f
+  fills: fill_97d170e1
+EL-b44c4bce:
+  type: RECTANGLE
+  layout: layout_75f9e01f
+  fills: fill_658ab2fa
+  opacity: 0.00009999999747378752
+
+COMPONENTS:
+0:40454:
+  id: 0:40454
+  key: 7b76b9867d9eb236f57b389c65043ac4e1a08147
+  name: Main Bg Color Light
+0:40490:
+  id: 0:40490
+  key: 8b40ad716d9f245fd9c773678afd421a39121988
+  name: Favourite Product Card
+0:40369:
+  id: 0:40369
+  key: ee04035970f1185e719af15530356c0d39c9d38c
+  name: Navigation / Top Bar / Light
+0:40354:
+  id: 0:40354
+  key: d5118a4481395d00149cdfac4b78a7b7216930d9
+  name: Navigation / Sidebar Item (Light)
+0:40331:
+  id: 0:40331
+  key: 732de46b76f265922ddacc0ee9aef1c6499ed9f6
+  name: 'Navigation / Sidebar Item (Light) (Active) #1'
+0:40367:
+  id: 0:40367
+  key: dda7cc7efef1b7031344f1afd603ce83b7ad4457
+  name: Logo  (Light)
+0:40322:
+  id: 0:40322
+  key: 8d1da7e67f92623bff8363b62bb01028e781efcc
+  name: Navigation / Sidebar Item (Blue) (Active)
+0:40364:
+  id: 0:40364
+  key: 13becaeb0cc6ffe6c81137e33974afa844bb44ee
+  name: Logo  (Dark)
+
+NODES:
+[FRAME] "Dashboard  # 4" #0:10439 layout={"mode":"none","sizing":{}} fills=fill_658ab2fa
+  [IMAGE-SVG] "Main Bg Color" #0:10440 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":239,"y":0},"dimensions":{"width":1202,"height":1070}} componentId=0:40454
+  [GROUP] "Card" #0:10441 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":167},"dimensions":{"width":1141,"height":1024}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+    [GROUP] "Favourite Product Card" #0:10442 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":780,"y":0},"dimensions":{"width":361,"height":497}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+      [RECTANGLE] "Box" #0:10443 template=EL-9736966d
+      [GROUP] "Details" #0:10444 template=EL-b6b3c883
+        [GROUP] "Btn" #0:10445 template=EL-4aec2fb4
+          [RECTANGLE] "Rectangle" #0:10446 template=EL-67b29074
+          [TEXT] #0:10447 template=EL-79bd15a7
+        [IMAGE-SVG] "Favourite icon" #0:10448 template=EL-6e9ad1c7
+        [GROUP] "Stars" #0:10452 template=EL-9b02ecd6
+          [IMAGE-SVG] "Gray Star" #0:10453 template=EL-4e7552ac
+          [IMAGE-SVG] "Star" #0:10454 template=EL-d4fff7ef
+          [IMAGE-SVG] "Star" #0:10455 template=EL-7727f8e9
+          [IMAGE-SVG] "Star" #0:10456 template=EL-ea1b07b8
+          [IMAGE-SVG] "Star" #0:10457 template=EL-12356af8
+          [TEXT] #0:10458 layout=layout_2b030045 fills=fill_34dc0314 opacity=0.4000000059604645 textStyle=style_2ef2c62a text="\\(63\\)"
+        [TEXT] #0:10459 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":0},"dimensions":{"width":154,"height":20}} fills=fill_9a4fa349 textStyle=style_f836433d text="Minimal Chair Tool"
+        [TEXT] #0:10460 layout=layout_9b71508b fills=fill_35536616 textStyle=style_77492ab4 text="$24.59"
+      [GROUP] "Image" #0:10461 template=EL-8b9985b2
+        [RECTANGLE] "Mask" #0:10463 template=EL-260d0f97
+        [RECTANGLE] "Mask" #0:10462 template=EL-260d0f97
+        [RECTANGLE] "ruslan-bardash-4kTbAMRAHtQ-unsplash-removebg-preview" #0:10464 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":54,"y":-65},"dimensions":{"width":254,"height":382}} fills=[{"type":"IMAGE","imageRef":"6160db6eb73146cf953829fbea7ea388f577a263","scaleMode":"STRETCH","objectFit":"fill","isBackground":false,"imageDownloadArguments":{"needsCropping":true,"requiresImageDimensions":false,"cropTransform":[[1,0,0],[0,1,0]],"filenameSuffix":"56586a"}}]
+        [RECTANGLE] "Bitmap" #7:11801 template=EL-1ac556e3
+      [IMAGE-SVG] "Right arrow" #0:10465 template=EL-72911dac
+      [IMAGE-SVG] "Left" #0:10469 template=EL-8002e36f
+    [GROUP] "Favourite Product Card" #0:10473 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":391,"y":0},"dimensions":{"width":361,"height":497}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+      [RECTANGLE] "Box" #0:10474 template=EL-9736966d
+      [GROUP] "Details" #0:10475 template=EL-b6b3c883
+        [GROUP] "Btn" #0:10476 template=EL-4aec2fb4
+          [RECTANGLE] "Rectangle" #0:10477 template=EL-67b29074
+          [TEXT] #0:10478 template=EL-79bd15a7
+        [IMAGE-SVG] "Favourite icon" #0:10479 template=EL-6e9ad1c7
+        [GROUP] "Stars" #0:10483 template=EL-9b02ecd6
+          [IMAGE-SVG] "Gray Star" #0:10484 template=EL-bbb02a5d
+          [IMAGE-SVG] "Star" #0:10485 template=EL-d4fff7ef
+          [IMAGE-SVG] "Star" #0:10486 template=EL-7727f8e9
+          [IMAGE-SVG] "Star" #0:10487 template=EL-ea1b07b8
+          [IMAGE-SVG] "Star" #0:10488 template=EL-12356af8
+          [TEXT] #0:10489 layout=layout_2b030045 fills=fill_34dc0314 opacity=0.4000000059604645 textStyle=style_2ef2c62a text="\\(64\\)"
+        [TEXT] #0:10490 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":0},"dimensions":{"width":107,"height":20}} fills=fill_9a4fa349 textStyle=style_f836433d text="Air-Max-270"
+        [TEXT] #0:10491 layout=layout_9b71508b fills=fill_35536616 textStyle=style_77492ab4 text="$60.00"
+      [GROUP] "Image" #0:10492 template=EL-8b9985b2
+        [RECTANGLE] "Mask" #0:10494 template=EL-260d0f97
+        [RECTANGLE] "Mask" #0:10493 template=EL-260d0f97
+        [RECTANGLE] "air-max-270-mens-shoe-jKGdGN-removebg" #0:10495 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":-38,"y":-82},"dimensions":{"width":394.13,"height":418.65}} fills=[{"type":"IMAGE","imageRef":"fbb699dec99b5daf73a424e970948bc6e1a5921c","scaleMode":"STRETCH","objectFit":"fill","isBackground":false,"imageDownloadArguments":{"needsCropping":true,"requiresImageDimensions":false,"cropTransform":[[1,0,0],[0,1,0]],"filenameSuffix":"56586a"}}]
+        [RECTANGLE] "Bitmap" #7:11800 template=EL-1ac556e3
+      [IMAGE-SVG] "Right arrow" #0:10496 template=EL-72911dac
+      [IMAGE-SVG] "Left" #0:10500 template=EL-8002e36f
+    [INSTANCE] "Favourite Product Card" #0:10504 layout=layout_3c4a099d componentId=0:40490
+      [GROUP] "Product Card" #I0:10504;0:40491 layout=layout_3c4a099d fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+        [RECTANGLE] "Box" #I0:10504;0:40492 template=EL-9736966d
+        [GROUP] "Details" #I0:10504;0:40493 template=EL-b6b3c883
+          [GROUP] "Btn" #I0:10504;0:40494 template=EL-4aec2fb4
+            [RECTANGLE] "Rectangle" #I0:10504;0:40495 template=EL-67b29074
+            [TEXT] #I0:10504;0:40496 template=EL-79bd15a7
+          [IMAGE-SVG] "Favourite icon" #I0:10504;0:40497 template=EL-6e9ad1c7
+          [GROUP] "Stars" #I0:10504;0:40501 template=EL-9b02ecd6
+            [IMAGE-SVG] "Gray Star" #I0:10504;0:40502 template=EL-bbb02a5d
+            [IMAGE-SVG] "Star" #I0:10504;0:40503 template=EL-d4fff7ef
+            [IMAGE-SVG] "Star" #I0:10504;0:40504 template=EL-7727f8e9
+            [IMAGE-SVG] "Star" #I0:10504;0:40505 template=EL-ea1b07b8
+            [IMAGE-SVG] "Star" #I0:10504;0:40506 template=EL-12356af8
+            [TEXT] #I0:10504;0:40507 layout=layout_2b030045 fills=fill_34dc0314 opacity=0.4000000059604645 textStyle=style_2ef2c62a text="\\(131\\)"
+          [TEXT] #I0:10504;0:40508 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":0},"dimensions":{"width":182,"height":20}} fills=fill_9a4fa349 textStyle=style_f836433d text="Apple Watch Series 4 "
+          [TEXT] #I0:10504;0:40509 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":28},"dimensions":{"width":62,"height":20}} fills=fill_35536616 textStyle=style_77492ab4 text="$120.00"
+        [GROUP] "Image" #I0:10504;0:40510 template=EL-8b9985b2
+          [RECTANGLE] "Mask" #I0:10504;0:40512 template=EL-260d0f97
+          [RECTANGLE] "Mask" #I0:10504;0:40511 template=EL-260d0f97
+          [RECTANGLE] "Bitmap" #I0:10504;0:40513 template=EL-1ac556e3
+        [IMAGE-SVG] "Right arrow" #I0:10504;0:40514 template=EL-72911dac
+        [IMAGE-SVG] "Left" #I0:10504;0:40518 template=EL-8002e36f
+    [GROUP] "Favourite Product Card " #0:10505 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":527},"dimensions":{"width":361,"height":497}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+      [RECTANGLE] "Box" #0:10506 template=EL-9736966d
+      [GROUP] "Details" #0:10507 template=EL-b6b3c883
+        [GROUP] "Btn" #0:10508 template=EL-f702ad26
+          [RECTANGLE] "Rectangle" #0:10509 template=EL-bc74077b
+          [TEXT] #0:10510 template=EL-acc7928d
+        [IMAGE-SVG] "Favourite icon" #0:10511 template=EL-6e9ad1c7
+        [GROUP] "Stars" #0:10515 template=EL-9b02ecd6
+          [IMAGE-SVG] "Gray Star" #0:10516 template=EL-4e7552ac
+          [IMAGE-SVG] "Star" #0:10517 template=EL-d4fff7ef
+          [IMAGE-SVG] "Star" #0:10518 template=EL-7727f8e9
+          [IMAGE-SVG] "Star" #0:10519 template=EL-ea1b07b8
+          [IMAGE-SVG] "Star" #0:10520 template=EL-12356af8
+          [TEXT] #0:10521 layout=layout_2b030045 fills=fill_34dc0314 opacity=0.4000000059604645 textStyle=style_2ef2c62a text="\\(154\\)"
+        [TEXT] #0:10522 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":0},"dimensions":{"width":99,"height":20}} fills=fill_9a4fa349 textStyle=style_f836433d text="Amazfit Vip"
+        [TEXT] #0:10523 layout=layout_9b71508b fills=fill_35536616 textStyle=style_77492ab4 text="$78.35"
+      [GROUP] "Image" #0:10524 template=EL-8b9985b2
+        [RECTANGLE] "Mask" #0:10526 template=EL-260d0f97
+        [RECTANGLE] "Mask" #0:10525 template=EL-260d0f97
+        [RECTANGLE] "daniel-korpai-hbTKIbuMmBI-unsplash-removebg-preview" #0:10527 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":54,"y":0},"dimensions":{"width":253.49,"height":317}} fills=[{"type":"IMAGE","imageRef":"65193e104c8c0ede54c86d12a2b18314ee2c439d","scaleMode":"STRETCH","objectFit":"fill","isBackground":false,"imageDownloadArguments":{"needsCropping":true,"requiresImageDimensions":false,"cropTransform":[[1,0,0],[0,1,0]],"filenameSuffix":"56586a"}}]
+        [RECTANGLE] "Bitmap" #7:11804 template=EL-1ac556e3
+      [IMAGE-SVG] "Right arrow" #0:10528 template=EL-72911dac
+      [IMAGE-SVG] "Left" #0:10532 template=EL-8002e36f
+    [GROUP] "Favourite Product Card " #0:10536 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":389,"y":527},"dimensions":{"width":361,"height":497}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+      [RECTANGLE] "Box" #0:10537 template=EL-9736966d
+      [GROUP] "Details" #0:10538 template=EL-b6b3c883
+        [GROUP] "Btn" #0:10539 template=EL-f702ad26
+          [RECTANGLE] "Rectangle" #0:10540 template=EL-bc74077b
+          [TEXT] #0:10541 template=EL-acc7928d
+        [IMAGE-SVG] "Favourite icon" #0:10542 template=EL-6e9ad1c7
+        [GROUP] "Stars" #0:10546 template=EL-9b02ecd6
+          [IMAGE-SVG] "Gray Star" #0:10547 template=EL-4e7552ac
+          [IMAGE-SVG] "Star" #0:10548 template=EL-d4fff7ef
+          [IMAGE-SVG] "Star" #0:10549 template=EL-7727f8e9
+          [IMAGE-SVG] "Star" #0:10550 template=EL-ea1b07b8
+          [IMAGE-SVG] "Star" #0:10551 template=EL-12356af8
+          [TEXT] #0:10552 layout=layout_2b030045 fills=fill_34dc0314 opacity=0.4000000059604645 textStyle=style_2ef2c62a text="\\(35\\)"
+        [TEXT] #0:10553 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":0},"dimensions":{"width":120,"height":20}} fills=fill_9a4fa349 textStyle=style_f836433d text="Gumbo Mouse"
+        [TEXT] #0:10554 layout=layout_9b71508b fills=fill_35536616 textStyle=style_77492ab4 text="$32.42"
+      [GROUP] "Image" #0:10555 template=EL-8b9985b2
+        [RECTANGLE] "Mask" #0:10557 template=EL-260d0f97
+        [RECTANGLE] "Mask" #0:10556 template=EL-260d0f97
+        [RECTANGLE] "frankie-valentine-VghbBAYqUJ0-unsplash-removebg-preview" #0:10558 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":-33,"y":23},"dimensions":{"width":361,"height":287.51}} fills=[{"type":"IMAGE","imageRef":"866b974e32a906e1c41794b9da9a4f38e2cd6b98","scaleMode":"STRETCH","objectFit":"fill","isBackground":false,"imageDownloadArguments":{"needsCropping":true,"requiresImageDimensions":false,"cropTransform":[[1,0,0],[0,1,0]],"filenameSuffix":"56586a"}}] effects={"boxShadow":"10px 10px 90px 0px rgba(41, 41, 41, 0.07)"}
+        [RECTANGLE] "Bitmap" #7:11803 template=EL-1ac556e3
+      [IMAGE-SVG] "Right arrow" #0:10559 template=EL-72911dac
+      [IMAGE-SVG] "Left" #0:10563 template=EL-8002e36f
+    [GROUP] "Favourite Product Card " #0:10567 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":780,"y":527},"dimensions":{"width":361,"height":497}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+      [RECTANGLE] "Box" #0:10568 template=EL-9736966d
+      [GROUP] "Details" #0:10569 template=EL-b6b3c883
+        [GROUP] "Btn" #0:10570 template=EL-f702ad26
+          [RECTANGLE] "Rectangle" #0:10571 template=EL-bc74077b
+          [TEXT] #0:10572 template=EL-acc7928d
+        [IMAGE-SVG] "Favourite icon" #0:10573 template=EL-6e9ad1c7
+        [GROUP] "Stars" #0:10577 template=EL-9b02ecd6
+          [IMAGE-SVG] "Gray Star" #0:10578 template=EL-4e7552ac
+          [IMAGE-SVG] "Star" #0:10579 template=EL-d4fff7ef
+          [IMAGE-SVG] "Star" #0:10580 template=EL-7727f8e9
+          [IMAGE-SVG] "Star" #0:10581 template=EL-ea1b07b8
+          [IMAGE-SVG] "Star" #0:10582 template=EL-12356af8
+          [TEXT] #0:10583 layout=layout_2b030045 fills=fill_34dc0314 opacity=0.4000000059604645 textStyle=style_2ef2c62a text="\\(535\\)"
+        [TEXT] #0:10584 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":0},"dimensions":{"width":122,"height":20}} fills=fill_9a4fa349 textStyle=style_f836433d text="Camera Tripod"
+        [TEXT] #0:10585 layout=layout_9b71508b fills=fill_35536616 textStyle=style_77492ab4 text="$50.00"
+      [GROUP] "Image" #0:10586 template=EL-8b9985b2
+        [RECTANGLE] "Mask" #0:10588 template=EL-260d0f97
+        [RECTANGLE] "Mask" #0:10587 template=EL-260d0f97
+        [RECTANGLE] "ibrahim-rifath-TKf7JTw-Pvg-unsplash-removebg-preview" #0:10589 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":31,"y":-121},"dimensions":{"width":293,"height":439}} fills=[{"type":"IMAGE","imageRef":"4a7d6299c010318d8ca98bd037432c01a633954d","scaleMode":"STRETCH","objectFit":"fill","isBackground":false,"imageDownloadArguments":{"needsCropping":true,"requiresImageDimensions":false,"cropTransform":[[1,0,0],[0,1,0]],"filenameSuffix":"56586a"}}]
+        [RECTANGLE] "Bitmap" #7:11802 template=EL-1ac556e3
+      [IMAGE-SVG] "Right arrow" #0:10590 template=EL-72911dac
+      [IMAGE-SVG] "Left" #0:10594 template=EL-8002e36f
+  [TEXT] #0:10598 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":270,"y":100},"dimensions":{"width":134,"height":44}} fills=fill_9a4fa349 textStyle={"fontFamily":"Nunito Sans","fontStyle":"Bold","fontWeight":700,"fontSize":32,"letterSpacing":"-0.0036em","textAlignHorizontal":"LEFT","textAlignVertical":"TOP"} text="Favorites"
+  [INSTANCE] "Navigation / Top Bar #1" #0:10599 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":240,"y":0},"dimensions":{"width":1201,"height":70}} componentId=0:40369
+    [GROUP] "Navigation / Top Bar #1" #I0:10599;0:40370 layout=layout_d6f63214 fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+      [RECTANGLE] "Top Bar Bg" #I0:10599;0:40371 layout=layout_d6f63214 fills=fill_658ab2fa
+      [GROUP] "Profile" #I0:10599;0:40372 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":1001,"y":13},"dimensions":{"width":169,"height":44}} fills=fill_97d170e1
+        [IMAGE-SVG] "More" #I0:10599;0:40373 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":151,"y":13},"dimensions":{"width":18,"height":18}} fills=fill_97d170e1
+        [TEXT] #I0:10599;0:40378 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":64,"y":3},"dimensions":{"width":61,"height":19}} fills=["#404040"] textStyle={"fontFamily":"Nunito Sans","fontStyle":"Bold","fontWeight":700,"fontSize":14,"textAlignHorizontal":"LEFT","textAlignVertical":"TOP"} text="Moni Roy"
+        [TEXT] #I0:10599;0:40379 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":64,"y":25},"dimensions":{"width":37,"height":16}} fills=["#565656"] textStyle={"fontFamily":"Nunito Sans","fontStyle":"SemiBold","fontWeight":600,"fontSize":12,"textAlignHorizontal":"LEFT","textAlignVertical":"TOP"} text="Admin"
+        [GROUP] "man-438081_960_720" #I0:10599;0:40380 layout=layout_64b16fc0 fills=fill_97d170e1
+          [IMAGE-SVG] "Mask" #I0:10599;0:40382 template=EL-37d9be8e
+          [IMAGE-SVG] "Mask" #I0:10599;0:40381 template=EL-37d9be8e
+          [RECTANGLE] "a-l-l-e-f-v-i-n-i-c-i-u-s-343875-unsplash" #I0:10599;0:40383 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":-2,"y":-5},"dimensions":{"width":50,"height":52}} fills=[{"type":"IMAGE","imageRef":"95bca3ecaf6d28d115834f85b6163b6e58e91c7c","scaleMode":"STRETCH","objectFit":"fill","isBackground":false,"imageDownloadArguments":{"needsCropping":true,"requiresImageDimensions":false,"cropTransform":[[1,0,0],[0,1,0]],"filenameSuffix":"56586a"}}]
+      [GROUP] "English" #I0:10599;0:40384 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":851,"y":22},"dimensions":{"width":123.08,"height":27}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+        [TEXT] #I0:10599;0:40385 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":56,"y":5},"dimensions":{"width":48,"height":19}} fills=["#646464"] textStyle={"fontFamily":"Nunito Sans","fontStyle":"SemiBold","fontWeight":600,"fontSize":14,"textAlignHorizontal":"LEFT","textAlignVertical":"TOP"} text="English"
+        [IMAGE-SVG] "Drop Down" #I0:10599;0:40386 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":114.92,"y":9.67},"dimensions":{"width":8.17,"height":4.67}} fills=fill_97d170e1
+        [GROUP] "Flag" #I0:10599;0:40389 layout=layout_3ced6339 fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+          [RECTANGLE] "Mask" #I0:10599;0:40391 template=EL-bc4afc84
+          [RECTANGLE] "Mask" #I0:10599;0:40390 template=EL-bc4afc84
+          [RECTANGLE] "UK Flag" #I0:10599;0:40392 layout=layout_3ced6339 fills=[{"type":"IMAGE","imageRef":"7260fbd7cccd7993400c3b1165f33370bf034acd","scaleMode":"STRETCH","objectFit":"fill","isBackground":false,"imageDownloadArguments":{"needsCropping":true,"requiresImageDimensions":false,"cropTransform":[[1,0,0],[0,1,0]],"filenameSuffix":"56586a"}}]
+      [GROUP] "Icon" #I0:10599;0:40394 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":796,"y":19},"dimensions":{"width":29,"height":30.5}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+        [IMAGE-SVG] "icon" #I0:10599;0:40395 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":5},"dimensions":{"width":24,"height":25.5}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+        [IMAGE-SVG] "Oval" #I0:10599;0:40400 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":13,"y":0},"dimensions":{"width":16,"height":16}} fills=["#F93C65"]
+        [TEXT] #I0:10599;0:40401 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":17,"y":0},"dimensions":{"width":8,"height":16}} fills=fill_658ab2fa textStyle={"fontFamily":"Nunito Sans","fontStyle":"Bold","fontWeight":700,"fontSize":12,"textAlignHorizontal":"LEFT","textAlignVertical":"TOP"} text="6"
+      [IMAGE-SVG] "Oval" #I0:10599;0:40402 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":808,"y":18},"dimensions":{"width":18,"height":18}} fills=["rgba(249, 60, 101, 0.61)"] opacity=0.1732235848903656
+      [GROUP] "Icon" #I0:10599;0:40403 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":30,"y":23},"dimensions":{"width":24,"height":26}} fills=fill_97d170e1 opacity=0.8980189561843872
+        [IMAGE-SVG] "Path" #I0:10599;0:40404 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":0},"dimensions":{"width":24,"height":24}}
+        [TEXT] #I0:10599;0:40405 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":7,"y":0},"dimensions":{"width":11,"height":26}} fills=fill_9a4fa349 textStyle={"fontFamily":"Gilroy","fontStyle":"Medium","fontWeight":500,"fontSize":22,"textAlignHorizontal":"CENTER","textAlignVertical":"TOP"} text=""
+      [GROUP] "Search" #I0:10599;0:40406 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":78,"y":16},"dimensions":{"width":388,"height":38}} fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+        [RECTANGLE] "Bg" #I0:10599;0:40407 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":0},"dimensions":{"width":388,"height":38}} fills=["#F5F6FA"] strokes=["#D5D5D5"] strokeWeight=0.6000000238418579px borderRadius=19px
+        [TEXT] #I0:10599;0:40408 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":45,"y":10},"dimensions":{"width":43,"height":19}} fills=fill_9a4fa349 opacity=0.5 textStyle={"fontFamily":"Nunito Sans","fontStyle":"Regular","fontWeight":400,"fontSize":14,"textAlignHorizontal":"CENTER","textAlignVertical":"TOP"} text="Search"
+        [IMAGE-SVG] "search" #I0:10599;0:40409 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":16.55,"y":10.55},"dimensions":{"width":15.01,"height":15.01}} fills=fill_97d170e1 opacity=0.5
+  [GROUP] "Navigation / Sidebar Menu / Light" #0:10600 layout=layout_ecb7a40f fills=fill_97d170e1
+    [RECTANGLE] "Side Bar Bg" #0:10601 layout=layout_ecb7a40f fills=fill_658ab2fa
+    [INSTANCE] "Navigation / Sidebar Item / Light" #0:10602 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":929},"dimensions":{"width":240,"height":50}} componentId=0:40354
+      [GROUP] "Products" #I0:10602;0:40355 template=EL-815de3ed
+        [RECTANGLE] "Hide Bg" #I0:10602;0:40356 template=EL-b44c4bce
+        [TEXT] #I0:10602;0:40357 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":78,"y":16},"dimensions":{"width":47,"height":19}} fills=fill_9a4fa349 textStyle=style_17a7ea61 text="Logout"
+        [TEXT] #I0:10602;0:40358 layout=layout_6e238150 fills=fill_9a4fa349 textStyle=style_66cab243 text=""
+    [INSTANCE] "Navigation / Sidebar Item / Light" #0:10603 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":879},"dimensions":{"width":240,"height":50}} componentId=0:40354
+      [GROUP] "Products" #I0:10603;0:40355 template=EL-815de3ed
+        [RECTANGLE] "Hide Bg" #I0:10603;0:40356 template=EL-b44c4bce
+        [TEXT] #I0:10603;0:40357 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":78,"y":16},"dimensions":{"width":55,"height":19}} fills=fill_9a4fa349 textStyle=style_17a7ea61 text="Settings"
+        [TEXT] #I0:10603;0:40358 layout=layout_6e238150 fills=fill_9a4fa349 textStyle=style_66cab243 text=""
+    [IMAGE-SVG] "Divider " #0:10604 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":862},"dimensions":{"width":240,"height":1}} fills=fill_97d170e1 strokes=fill_1269856c strokeWeight=0.6000000238418579px
+    [INSTANCE] "Navigation / Sidebar Item / Light" #0:10605 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":796},"dimensions":{"width":240,"height":50}} componentId=0:40354
+      [GROUP] "Products" #I0:10605;0:40355 template=EL-815de3ed
+        [RECTANGLE] "Hide Bg" #I0:10605;0:40356 template=EL-b44c4bce
+        [TEXT] #I0:10605;0:40357 layout=layout_f0876c05 fills=fill_9a4fa349 textStyle=style_17a7ea61 text="Table"
+        [TEXT] #I0:10605;0:40358 layout=layout_6e238150 fills=fill_9a4fa349 textStyle=style_66cab243 text=""
+    [INSTANCE] "Navigation / Sidebar Item / Light" #0:10606 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":746},"dimensions":{"width":240,"height":50}} componentId=0:40354
+      [GROUP] "Products" #I0:10606;0:40355 template=EL-815de3ed
+        [RECTANGLE] "Hide Bg" #I0:10606;0:40356 template=EL-b44c4bce
+        [TEXT] #I0:10606;0:40357 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":78,"y":16},"dimensions":{"width":36,"height":19}} fills=fill_9a4fa349 textStyle=style_17a7ea61 text="Team"
+        [TEXT] #I0:10606;0:40358 layout=layout_6e238150 fills=fill_9a4fa349 textStyle=style_66cab243 text=""
+    [INSTANCE] "Navigation / Sidebar Item / Light" #0:10607 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":696},"dimensions":{"width":240,"height":50}} componentId=0:40354
+      [GROUP] "Products" #I0:10607;0:40355 template=EL-815de3ed
+        [RECTANGLE] "Hide Bg" #I0:10607;0:40356 template=EL-b44c4bce
+        [TEXT] #I0:10607;0:40357 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":78,"y":16},"dimensions":{"width":81,"height":19}} fills=fill_9a4fa349 textStyle=style_17a7ea61 text="UI Elements"
+        [TEXT] #I0:10607;0:40358 layout=layout_6e238150 fills=fill_9a4fa349 textStyle=style_66cab243 text=""
+    [INSTANCE] "Navigation / Sidebar Item / Light" #0:10608 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":646},"dimensions":{"width":240,"height":50}} componentId=0:40354
+      [GROUP] "Products" #I0:10608;0:40355 template=EL-815de3ed
+        [RECTANGLE] "Hide Bg" #I0:10608;0:40356 template=EL-b44c4bce
+        [TEXT] #I0:10608;0:40357 layout=layout_d884f4fd fills=fill_9a4fa349 textStyle=style_17a7ea61 text="Invoice"
+        [TEXT] #I0:10608;0:40358 layout=layout_6e238150 fills=fill_9a4fa349 textStyle=style_66cab243 text=""
+    [INSTANCE] "Navigation / Sidebar Item / Light" #0:10609 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":596},"dimensions":{"width":240,"height":50}} componentId=0:40354
+      [GROUP] "Products" #I0:10609;0:40355 template=EL-815de3ed
+        [RECTANGLE] "Hide Bg" #I0:10609;0:40356 template=EL-b44c4bce
+        [TEXT] #I0:10609;0:40357 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":78,"y":16},"dimensions":{"width":52,"height":19}} fills=fill_9a4fa349 textStyle=style_17a7ea61 text="Contact"
+        [TEXT] #I0:10609;0:40358 layout=layout_6e238150 fills=fill_9a4fa349 textStyle=style_66cab243 text=""
+    [INSTANCE] "Navigation / Sidebar Item / Light" #0:10610 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":546},"dimensions":{"width":240,"height":50}} componentId=0:40354
+      [GROUP] "Products" #I0:10610;0:40355 template=EL-815de3ed
+        [RECTANGLE] "Hide Bg" #I0:10610;0:40356 template=EL-b44c4bce
+        [TEXT] #I0:10610;0:40357 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":78,"y":16},"dimensions":{"width":42,"height":19}} fills=fill_9a4fa349 textStyle=style_17a7ea61 text="To-Do"
+        [TEXT] #I0:10610;0:40358 layout=layout_6e238150 fills=fill_9a4fa349 textStyle=style_66cab243 text=""
+    [INSTANCE] "Navigation / Sidebar Item / Light" #0:10611 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":496},"dimensions":{"width":240,"height":50}} componentId=0:40354
+      [GROUP] "Products" #I0:10611;0:40355 template=EL-815de3ed
+        [RECTANGLE] "Hide Bg" #I0:10611;0:40356 template=EL-b44c4bce
+        [TEXT] #I0:10611;0:40357 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":78,"y":16},"dimensions":{"width":60,"height":19}} fills=fill_9a4fa349 textStyle=style_17a7ea61 text="Calender"
+        [TEXT] #I0:10611;0:40358 layout=layout_6e238150 fills=fill_9a4fa349 textStyle=style_66cab243 text=""
+    [INSTANCE] "Navigation / Sidebar Item / Light" #0:10612 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":446},"dimensions":{"width":240,"height":50}} componentId=0:40354
+      [GROUP] "Products" #I0:10612;0:40355 template=EL-815de3ed
+        [RECTANGLE] "Hide Bg" #I0:10612;0:40356 template=EL-b44c4bce
+        [TEXT] #I0:10612;0:40357 layout=layout_d884f4fd fills=fill_9a4fa349 textStyle=style_17a7ea61 text="Pricing"
+        [TEXT] #I0:10612;0:40358 layout=layout_6e238150 fills=fill_9a4fa349 textStyle=style_66cab243 text=""
+    [TEXT] #0:10613 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":40,"y":414},"dimensions":{"width":41,"height":16}} fills=fill_9a4fa349 opacity=0.6000000238418579 textStyle={"fontFamily":"Nunito Sans","fontStyle":"Bold","fontWeight":700,"fontSize":12,"letterSpacing":"0.0214em","textAlignHorizontal":"LEFT","textAlignVertical":"TOP","paragraphSpacing":1} text="PAGES"
+    [IMAGE-SVG] "Divider" #0:10614 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":397},"dimensions":{"width":240,"height":1}} fills=fill_97d170e1 strokes=fill_1269856c strokeWeight=0.6000000238418579px
+    [INSTANCE] "Navigation / Sidebar Item / Light" #0:10615 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":331},"dimensions":{"width":240,"height":50}} componentId=0:40354
+      [GROUP] "Products" #I0:10615;0:40355 template=EL-815de3ed
+        [RECTANGLE] "Hide Bg" #I0:10615;0:40356 template=EL-b44c4bce
+        [TEXT] #I0:10615;0:40357 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":78,"y":16},"dimensions":{"width":93,"height":19}} fills=fill_9a4fa349 textStyle=style_17a7ea61 text="Product Stock"
+        [TEXT] #I0:10615;0:40358 layout=layout_6e238150 fills=fill_9a4fa349 textStyle=style_66cab243 text=""
+    [INSTANCE] "Navigation / Sidebar Item / Light" #0:10616 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":281},"dimensions":{"width":240,"height":50}} componentId=0:40354
+      [GROUP] "Products" #I0:10616;0:40355 template=EL-815de3ed
+        [RECTANGLE] "Hide Bg" #I0:10616;0:40356 template=EL-b44c4bce
+        [TEXT] #I0:10616;0:40357 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":78,"y":16},"dimensions":{"width":74,"height":19}} fills=fill_9a4fa349 textStyle=style_17a7ea61 text="Order Lists"
+        [TEXT] #I0:10616;0:40358 layout=layout_6e238150 fills=fill_9a4fa349 textStyle=style_66cab243 text=""
+    [INSTANCE] "Navigation / Sidebar Item / Light" #0:10617 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":231},"dimensions":{"width":240,"height":50}} componentId=0:40354
+      [GROUP] "Products" #I0:10617;0:40355 template=EL-815de3ed
+        [RECTANGLE] "Hide Bg" #I0:10617;0:40356 template=EL-b44c4bce
+        [TEXT] #I0:10617;0:40357 layout=layout_f0876c05 fills=fill_9a4fa349 textStyle=style_17a7ea61 text="Inbox"
+        [TEXT] #I0:10617;0:40358 layout=layout_6e238150 fills=fill_9a4fa349 textStyle=style_66cab243 text=""
+    [INSTANCE] "Navigation / Sidebar Item / Light" #0:10618 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":181},"dimensions":{"width":240,"height":50}} componentId=0:40331
+      [GROUP] "Products" #I0:10618;0:40332 layout=layout_75f9e01f fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+        [IMAGE-SVG] "Hide Bg + Hide Bg Copy Mask" #I0:10618;0:40333 layout=layout_75f9e01f fills=fill_97d170e1 borderRadius="0px 0px 0px 0px"
+        [TEXT] #I0:10618;0:40338 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":78,"y":16},"dimensions":{"width":61,"height":19}} fills=fill_658ab2fa textStyle=style_17a7ea61 text="Favorites"
+        [TEXT] #I0:10618;0:40339 layout=layout_6e238150 fills=fill_658ab2fa textStyle=style_66cab243 text=""
+    [INSTANCE] "Navigation / Sidebar Item / Light" #0:10619 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":131},"dimensions":{"width":240,"height":50}} componentId=0:40354
+      [GROUP] "Products" #I0:10619;0:40355 template=EL-815de3ed
+        [RECTANGLE] "Hide Bg" #I0:10619;0:40356 template=EL-b44c4bce
+        [TEXT] #I0:10619;0:40357 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":78,"y":16},"dimensions":{"width":59,"height":19}} fills=fill_9a4fa349 textStyle=style_17a7ea61 text="Products"
+        [TEXT] #I0:10619;0:40358 layout=layout_6e238150 fills=fill_9a4fa349 textStyle=style_66cab243 text=""
+    [INSTANCE] "Navigation / Sidebar Item / Light" #0:10620 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":81},"dimensions":{"width":240,"height":50}} componentId=0:40354
+      [GROUP] "Products" #I0:10620;0:40355 template=EL-815de3ed
+        [RECTANGLE] "Hide Bg" #I0:10620;0:40356 template=EL-b44c4bce
+        [TEXT] #I0:10620;0:40357 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":78,"y":16},"dimensions":{"width":73,"height":19}} fills=fill_9a4fa349 textStyle=style_17a7ea61 text="Dashboard"
+        [TEXT] #I0:10620;0:40358 layout=layout_6e238150 fills=fill_9a4fa349 textStyle=style_66cab243 text=""
+    [INSTANCE] "Logo" #0:10621 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":66,"y":24},"dimensions":{"width":129,"height":27}} componentId=0:40367
+      [TEXT] #I0:10621;0:40368 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":0},"dimensions":{"width":120.64,"height":27}} fills=fill_35536616 textStyle={"fontFamily":"Nunito Sans","fontStyle":"ExtraBold","fontWeight":800,"fontSize":20,"textAlignHorizontal":"LEFT","textAlignVertical":"TOP"} text="Dash{ts1}Stack{/ts1}"

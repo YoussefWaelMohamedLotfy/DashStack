@@ -1,0 +1,84 @@
+{
+  "version": 4,
+  "displayName": "DashStack Figma to PR",
+  "context": "Implement a DashStack Blazor page from the cached Figma design data under .alta/figma-cache/ (to protect the free-tier REST API quota). Work only inside the run's git worktree. Follow the Features vertical slice structure (/Features/<Page>/<Feature>) with .razor.cs code-behind files, BootstrapBlazor 11 components, mock data behind service interfaces, light & dark mode via [data-bs-theme], and Directory.Build.props rules (net11, nullable, TreatWarningsAsErrors, SonarAnalyzer). When updating or syncing branches with the base branch, never alter existing functionality; if merge or rebase conflicts arise, abort cleanly and report the conflicting files. Never force-push or bypass gates.",
+  "worktree": true,
+  "runsChecks": true,
+  "maxReturns": 3,
+  "blocks": [
+    {
+      "id": "implement",
+      "type": "agent",
+      "prompt": "Implement the requested DashStack page from Figma inside this worktree. Read cached Figma JSON under .alta/figma-cache/ before calling Figma MCP. Keep all mock data behind service interfaces, co-locate .cs code-behind files beside .razor files, and support both light and dark mode via data-bs-theme. If sent back by `gates.fail`, `review.rework`, or `approval.rework`, fix every reported issue thoroughly. If sent back by `merge.checks-failed`, inspect the failed GitHub Actions run logs (`gh run view <run-id> --log-failed`) and fix the root cause without weakening analyzers or skipping tests."
+    },
+    {
+      "id": "gates",
+      "type": "flow",
+      "flow": "dashstack-quality-gates",
+      "ports": ["pass", "fail"]
+    },
+    {
+      "id": "review",
+      "type": "agent",
+      "ports": ["pass", "rework"],
+      "prompt": "Review the changes in this single pass across: (1) Correctness & mock-data boundaries, (2) Blazor Server / BootstrapBlazor 11 / accessibility / responsive layout, (3) Light & dark mode via [data-bs-theme], and (4) .NET 11 / TreatWarningsAsErrors / SonarAnalyzer compliance. Always finish with a fenced ```json block containing {\"port\":\"pass\"|\"rework\",\"summary\":\"...\"}, returning `pass` only when no high or medium issues remain."
+    },
+    {
+      "id": "publish",
+      "type": "agent",
+      "prompt": "Before pushing, fetch `origin/{target}` and ensure this branch is up to date cleanly without changing any functionality. If merging or rebasing `origin/{target}` would produce conflicts, abort immediately (`git rebase --abort` or `git merge --abort`), do NOT force-push or drop/alter functionality, and report the conflicting files clearly. Otherwise stage, commit (ending with `Co-authored-by: CodeAlta <noreply@codealta.io>`), push the branch to origin, and open (or update) a GitHub PR with `gh pr create`. Always apply reusable labels (`--label \"type:feature,area:ui,theme:dark-mode,source:figma,factory:automated\"`, plus any matching `area:<slice>` label that exists). Return `pullRequest` URL and full `head` commit SHA."
+    },
+    {
+      "id": "visual-qa",
+      "type": "agent",
+      "ports": ["pass", "attention"],
+      "prompt": "Run the app via Aspire (`src/Aspire/DashStack.AppHost`, verifying `/health` and `/alive` and checking logs), open it in CodeAlta's browser (`alta browser activate`), check console/network errors, inspect both light and dark mode (`data-bs-theme=\"dark\"`), and compare against cached Figma data in `.alta/figma-cache/`. Post findings as a review comment on the PR for discussion and add the `review:visual-check` label. Always stop the app process and close the browser when done."
+    },
+    {
+      "id": "approval",
+      "type": "wait",
+      "ports": ["approve", "rework", "stop"],
+      "summarize": true,
+      "source": "summary",
+      "reads": ["gates", "review", "publish", "visual-qa"],
+      "prompt": "Review the PR and Visual QA report from `publish` and `visual-qa`. **approve** squash-merges the verified head commit and deletes the branch; **rework** sends your note back to `implement`; **stop** leaves the PR open."
+    },
+    {
+      "id": "merge",
+      "type": "merge",
+      "pullRequest": "{publish.pullRequest}",
+      "head": "{publish.head}",
+      "method": "squash",
+      "deleteBranch": true
+    },
+    {
+      "id": "report-conflict",
+      "type": "github",
+      "args": "pr comment {publish.pullRequest} --body \"## Merge Refused / Conflict\n\n{merge.reason}\n\nAuto-merge stopped without changing any functionality. Please resolve the conflict or branch condition manually.\""
+    },
+    {
+      "id": "stopped",
+      "type": "end",
+      "outcome": "stopped"
+    }
+  ],
+  "connections": [
+    { "from": "start", "port": "next", "to": "implement" },
+    { "from": "implement", "port": "next", "to": "gates" },
+    { "from": "gates", "port": "pass", "to": "review" },
+    { "from": "gates", "port": "fail", "to": "implement" },
+    { "from": "review", "port": "pass", "to": "publish" },
+    { "from": "review", "port": "rework", "to": "implement" },
+    { "from": "publish", "port": "next", "to": "visual-qa" },
+    { "from": "visual-qa", "port": "pass", "to": "approval" },
+    { "from": "visual-qa", "port": "attention", "to": "approval" },
+    { "from": "approval", "port": "approve", "to": "merge" },
+    { "from": "approval", "port": "rework", "to": "implement" },
+    { "from": "approval", "port": "stop", "to": "end" },
+    { "from": "merge", "port": "merged", "to": "end" },
+    { "from": "merge", "port": "checks-failed", "to": "implement", "maxReturns": 0 },
+    { "from": "merge", "port": "refused", "to": "report-conflict" },
+    { "from": "report-conflict", "port": "pass", "to": "stopped" },
+    { "from": "report-conflict", "port": "fail", "to": "stopped" }
+  ]
+}
