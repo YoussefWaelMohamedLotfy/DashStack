@@ -1,6 +1,10 @@
 using DashStack.Blazor.Components;
 using DashStack.Blazor.Features.Dashboard.Services;
+using DashStack.Blazor.Features.Favorites.Services;
 using DashStack.Blazor.Features.Inbox.Services;
+using DashStack.Blazor.Features.Pricing.Services;
+using DashStack.Blazor.Features.Products.Services;
+using DashStack.Blazor.Features.ProductStock.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,9 +16,13 @@ builder.Services.AddRazorComponents()
 
 builder.Services.AddBootstrapBlazor();
 
-// Feature services (replace MockDashboardService / MockInboxService with HTTP client implementations when backend is ready).
+// Feature services (replace mock services with HTTP client implementations when backend is ready).
 builder.Services.AddScoped<IDashboardService, MockDashboardService>();
+builder.Services.AddScoped<IFavoritesService, MockFavoritesService>();
 builder.Services.AddScoped<IInboxService, MockInboxService>();
+builder.Services.AddScoped<IPricingService, MockPricingService>();
+builder.Services.AddScoped<IProductsService, MockProductsService>();
+builder.Services.AddScoped<IStockService, MockStockService>();
 
 var app = builder.Build();
 
