@@ -1,0 +1,186 @@
+.ds-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    background-color: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.ds-modal-dialog {
+    width: 100%;
+    max-width: 780px;
+    padding: 2rem 2.25rem;
+    background-color: var(--ds-surface);
+    color: var(--ds-text);
+    border: 1px solid var(--ds-border-subtle);
+    border-radius: var(--ds-card-radius);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+}
+
+.ds-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.ds-modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ds-text);
+    margin: 0;
+}
+
+.ds-modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--ds-border-subtle);
+    background-color: transparent;
+    color: var(--ds-text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ds-modal-close:hover,
+.ds-modal-close:focus-visible {
+    background-color: var(--ds-surface-subtle);
+    color: var(--ds-text);
+    border-color: var(--ds-border-strong);
+    outline: none;
+}
+
+.ds-photo-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 2rem;
+}
+
+.ds-photo-placeholder {
+    width: 84px;
+    height: 84px;
+    border-radius: 999px;
+    background-color: var(--ds-surface-subtle);
+    border: 1px solid var(--ds-border);
+    color: var(--ds-text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+}
+
+.ds-photo-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ds-primary);
+}
+
+.ds-form-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ds-text-secondary);
+    margin-bottom: 0.45rem;
+}
+
+::deep .ds-form-control {
+    background-color: var(--ds-surface-subtle);
+    border: 1px solid var(--ds-border);
+    border-radius: 6px;
+    color: var(--ds-text);
+    padding: 0.65rem 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+::deep .ds-form-control::placeholder {
+    color: var(--ds-text-muted);
+    font-weight: 400;
+}
+
+::deep .ds-form-control:focus {
+    background-color: var(--ds-surface);
+    border-color: var(--ds-primary);
+    color: var(--ds-text);
+    box-shadow: 0 0 0 3px var(--ds-primary-soft);
+}
+
+::deep .ds-validation-message {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.8125rem;
+    color: var(--ds-danger);
+    font-weight: 600;
+}
+
+.ds-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.ds-btn-primary {
+    min-width: 220px;
+    padding: 0.72rem 1.75rem;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--ds-primary);
+    color: #FFFFFF;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ds-btn-primary:hover,
+.ds-btn-primary:focus-visible {
+    background-color: var(--ds-primary-hover);
+    box-shadow: 0 0 0 3px var(--ds-primary-soft);
+    outline: none;
+}
+
+.ds-btn-secondary {
+    min-width: 120px;
+    padding: 0.72rem 1.5rem;
+    border: 1px solid var(--ds-border-strong);
+    border-radius: 10px;
+    background-color: transparent;
+    color: var(--ds-text-secondary);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ds-btn-secondary:hover,
+.ds-btn-secondary:focus-visible {
+    background-color: var(--ds-surface-subtle);
+    color: var(--ds-text);
+    outline: none;
+}
+
+@media (max-width: 575.98px) {
+    .ds-modal-dialog {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .ds-btn-primary,
+    .ds-btn-secondary {
+        width: 100%;
+    }
+}

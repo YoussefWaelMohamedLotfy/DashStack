@@ -1,0 +1,108 @@
+@using DashStack.Blazor.Features.Contact.Models
+
+@if (IsOpen)
+{
+    <div class="ds-modal-backdrop"
+         role="presentation"
+         @onclick="HandleBackdropClickAsync"
+         @onkeydown="HandleKeyDownAsync">
+        <div class="ds-card ds-modal-dialog"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="add-contact-title"
+             tabindex="-1"
+             @onclick:stopPropagation="true">
+            <div class="ds-modal-header">
+                <h2 id="add-contact-title" class="ds-modal-title">Add New Contact</h2>
+                <button type="button"
+                        class="ds-modal-close"
+                        aria-label="Close Add New Contact dialog"
+                        @onclick="CloseAsync">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <EditForm Model="@Input" OnValidSubmit="HandleValidSubmitAsync" class="ds-modal-form">
+                <DataAnnotationsValidator />
+
+                <div class="ds-photo-upload">
+                    <div class="ds-photo-placeholder" aria-hidden="true">
+                        <i class="bi bi-camera-fill"></i>
+                    </div>
+                    <span class="ds-photo-label">Upload Photo</span>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-12 col-md-6">
+                        <label for="contact-first-name" class="ds-form-label">First Name</label>
+                        <InputText id="contact-first-name"
+                                   class="form-control ds-form-control"
+                                   placeholder="Enter your first name"
+                                   @bind-Value="Input.FirstName" />
+                        <ValidationMessage For="@(() => Input.FirstName)" class="ds-validation-message" />
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="contact-last-name" class="ds-form-label">Last Name</label>
+                        <InputText id="contact-last-name"
+                                   class="form-control ds-form-control"
+                                   placeholder="Enter your last name"
+                                   @bind-Value="Input.LastName" />
+                        <ValidationMessage For="@(() => Input.LastName)" class="ds-validation-message" />
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="contact-email" class="ds-form-label">Your email</label>
+                        <InputText id="contact-email"
+                                   type="email"
+                                   class="form-control ds-form-control"
+                                   placeholder="Enter your email"
+                                   @bind-Value="Input.Email" />
+                        <ValidationMessage For="@(() => Input.Email)" class="ds-validation-message" />
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="contact-phone" class="ds-form-label">Phone Number</label>
+                        <InputText id="contact-phone"
+                                   type="tel"
+                                   class="form-control ds-form-control"
+                                   placeholder="Enter your phone number"
+                                   @bind-Value="Input.PhoneNumber" />
+                        <ValidationMessage For="@(() => Input.PhoneNumber)" class="ds-validation-message" />
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="contact-dob" class="ds-form-label">Date of Birth</label>
+                        <InputDate id="contact-dob"
+                                   class="form-control ds-form-control"
+                                   @bind-Value="Input.DateOfBirth" />
+                        <ValidationMessage For="@(() => Input.DateOfBirth)" class="ds-validation-message" />
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="contact-gender" class="ds-form-label">Gender</label>
+                        <InputSelect id="contact-gender"
+                                     class="form-select ds-form-control"
+                                     @bind-Value="Input.Gender">
+                            <option value="@ContactGender.Male">Male</option>
+                            <option value="@ContactGender.Female">Female</option>
+                            <option value="@ContactGender.NonBinary">Non-binary</option>
+                            <option value="@ContactGender.PreferNotToSay">Prefer not to say</option>
+                        </InputSelect>
+                    </div>
+                </div>
+
+                <div class="ds-modal-actions">
+                    <button type="button"
+                            class="ds-btn-secondary"
+                            @onclick="CloseAsync">
+                        Cancel
+                    </button>
+                    <button type="submit" class="ds-btn-primary">
+                        Add Now
+                    </button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+}

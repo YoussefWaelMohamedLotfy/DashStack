@@ -1,0 +1,19 @@
+@using DashStack.Blazor.Features.Contact.Models
+
+<article class="ds-card ds-contact-card" aria-label="@Contact.FullName">
+    <div class="ds-contact-banner @GetAccentClass()" aria-hidden="true">
+        <span class="ds-contact-avatar">@Contact.Initials</span>
+    </div>
+
+    <div class="ds-contact-body">
+        <h2 class="ds-contact-name">@Contact.FullName</h2>
+        <p class="ds-contact-email" title="@Contact.Email">@Contact.Email</p>
+
+        <a class="ds-contact-message-btn"
+           href="/inbox"
+           aria-label="Message @Contact.FullName">
+            <i class="bi bi-envelope" aria-hidden="true"></i>
+            <span>Message</span>
+        </a>
+    </div>
+</article>
