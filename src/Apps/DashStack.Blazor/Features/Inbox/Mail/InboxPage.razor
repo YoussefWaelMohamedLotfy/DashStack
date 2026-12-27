@@ -3,6 +3,7 @@
 
 <PageTitle>Inbox - DashStack</PageTitle>
 
+<div class="ds-inbox-page">
 <h1 class="ds-page-title">Inbox</h1>
 
 <div class="ds-inbox-layout">
@@ -106,7 +107,7 @@
                         @foreach (var message in Messages)
                         {
                             var isChecked = SelectedIds.Contains(message.Id);
-                            <li class="ds-inbox-row @(!message.IsRead ? "is-unread" : string.Empty) @(isChecked ? "is-selected" : string.Empty)">
+                            <li @key="message.Id" class="ds-inbox-row @(!message.IsRead ? "is-unread" : string.Empty) @(isChecked ? "is-selected" : string.Empty)">
                                 <div class="ds-inbox-row-controls">
                                     <input type="checkbox"
                                            class="form-check-input ds-inbox-checkbox"
@@ -117,7 +118,7 @@
                                     <button type="button"
                                             class="btn ds-inbox-star-btn @(message.IsStarred ? "is-starred" : string.Empty)"
                                             aria-label="@(message.IsStarred ? $"Unstar message from {message.SenderName}" : $"Star message from {message.SenderName}")"
-                                            aria-pressed="@message.IsStarred"
+                                            aria-pressed="@(message.IsStarred ? "true" : "false")"
                                             @onclick="() => ToggleStarAsync(message.Id)">
                                         <i class="bi @(message.IsStarred ? "bi-star-fill" : "bi-star")" aria-hidden="true"></i>
                                     </button>
@@ -169,3 +170,4 @@
 <ComposeMailModal IsOpen="@IsComposeOpen"
                   OnClose="CloseCompose"
                   OnSend="SendComposedMessageAsync" />
+</div>

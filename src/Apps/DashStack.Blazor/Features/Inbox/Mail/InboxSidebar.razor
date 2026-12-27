@@ -41,7 +41,7 @@
                 <li>
                     <button type="button"
                             class="ds-inbox-label-btn @(isSelected ? "is-active" : string.Empty)"
-                            aria-pressed="@isSelected"
+                            aria-pressed="@(isSelected ? "true" : "false")"
                             @onclick="() => ToggleLabelAsync(label.Label)">
                         <span class="ds-inbox-label-square @label.CssClass" aria-hidden="true"></span>
                         <span>@label.Name</span>

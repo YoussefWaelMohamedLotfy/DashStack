@@ -34,8 +34,8 @@ public partial class InboxMessageDetail
         }
 
         var body = _replyText.Trim();
-        _replyText = string.Empty;
         await OnSendReply.InvokeAsync(body);
+        _replyText = string.Empty;
     }
 
     private static string GetLabelCssClass(MailLabel label) => label switch

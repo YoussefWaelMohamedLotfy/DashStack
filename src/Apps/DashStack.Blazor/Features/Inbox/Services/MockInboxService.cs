@@ -130,6 +130,32 @@ public sealed class MockInboxService : IInboxService
         }
     }
 
+    public Task<int> MarkAsReadAsync(IReadOnlyCollection<string> ids, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(ids);
+        cancellationToken.ThrowIfCancellationRequested();
+
+        if (ids.Count == 0)
+        {
+            return Task.FromResult(0);
+        }
+
+        lock (_gate)
+        {
+            var updatedCount = 0;
+            for (var i = 0; i < _messages.Count; i++)
+            {
+                if (ids.Contains(_messages[i].Id) && !_messages[i].IsRead)
+                {
+                    _messages[i] = _messages[i] with { IsRead = true };
+                    updatedCount++;
+                }
+            }
+
+            return Task.FromResult(updatedCount);
+        }
+    }
+
     public Task<int> ArchiveMessagesAsync(IReadOnlyCollection<string> ids, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(ids);

@@ -3,10 +3,13 @@
 @if (IsOpen)
 {
     <div class="ds-inbox-modal-backdrop" @onclick="CloseAsync">
-        <div class="ds-card ds-inbox-modal"
+        <div @ref="_dialogRef"
+             class="ds-card ds-inbox-modal"
              role="dialog"
              aria-modal="true"
              aria-labelledby="compose-modal-title"
+             tabindex="-1"
+             @onkeydown="HandleKeyDownAsync"
              @onclick:stopPropagation="true">
             <div class="ds-inbox-modal-header">
                 <h2 id="compose-modal-title" class="ds-inbox-modal-title">New Message</h2>
@@ -28,7 +31,8 @@
 
                 <div class="mb-3">
                     <label for="compose-to" class="form-label ds-inbox-form-label">To</label>
-                    <input id="compose-to"
+                    <input @ref="_toInputRef"
+                           id="compose-to"
                            type="email"
                            class="form-control ds-inbox-input"
                            placeholder="recipient@dashstack.io"
@@ -51,7 +55,6 @@
                         <label for="compose-label" class="form-label ds-inbox-form-label">Label</label>
                         <select id="compose-label"
                                 class="form-select ds-inbox-input"
-                                aria-label="Message label"
                                 @bind="_label">
                             @foreach (var label in Enum.GetValues<MailLabel>())
                             {

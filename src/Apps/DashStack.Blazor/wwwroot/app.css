@@ -10,6 +10,7 @@
     --ds-success-soft: rgba(0, 182, 155, 0.18);
     --ds-warning: #FCBE2D;
     --ds-warning-soft: rgba(252, 190, 45, 0.2);
+    --ds-warning-text: #8A5A00;
     --ds-danger: #FD5454;
     --ds-danger-accent: #F93C65;
     --ds-danger-soft: rgba(253, 84, 84, 0.18);
@@ -81,6 +82,7 @@
     --ds-primary-soft: rgba(72, 128, 255, 0.22);
     --ds-success-soft: rgba(0, 182, 155, 0.22);
     --ds-warning-soft: rgba(252, 190, 45, 0.22);
+    --ds-warning-text: var(--ds-warning);
     --ds-danger-soft: rgba(253, 84, 84, 0.22);
 
     /* Chart */

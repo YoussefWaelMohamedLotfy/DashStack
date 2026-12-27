@@ -106,4 +106,23 @@ public sealed class MockInboxServiceTests
         await Assert.That(() => service.GetMessagesAsync(MailFolder.Inbox, cancellationToken: cts.Token))
             .Throws<OperationCanceledException>();
     }
+
+    [Test]
+    public async Task MarkAsReadAsyncBulkMarksOnlyUnreadMessagesAndHonorsCancelledToken()
+    {
+        MockInboxService service = new();
+
+        // m-01 and m-02 are unread; m-03 is already read; missing ID is ignored.
+        var markedCount = await service.MarkAsReadAsync(["m-01", "m-02", "m-03", "missing"]);
+        await Assert.That(markedCount).IsEqualTo(2);
+
+        var secondPass = await service.MarkAsReadAsync(["m-01", "m-02"]);
+        await Assert.That(secondPass).IsEqualTo(0);
+
+        using CancellationTokenSource cts = new();
+        await cts.CancelAsync();
+
+        await Assert.That(() => service.MarkAsReadAsync(["m-04"], cts.Token))
+            .Throws<OperationCanceledException>();
+    }
 }

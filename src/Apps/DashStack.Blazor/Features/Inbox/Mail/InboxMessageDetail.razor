@@ -14,7 +14,7 @@
             <button type="button"
                     class="btn ds-inbox-icon-btn @(Message.IsStarred ? "is-starred" : string.Empty)"
                     aria-label="@(Message.IsStarred ? "Unstar message" : "Star message")"
-                    aria-pressed="@Message.IsStarred"
+                    aria-pressed="@(Message.IsStarred ? "true" : "false")"
                     @onclick="() => OnToggleStar.InvokeAsync(Message.Id)">
                 <i class="bi @(Message.IsStarred ? "bi-star-fill" : "bi-star")" aria-hidden="true"></i>
             </button>
@@ -93,7 +93,6 @@
                       class="form-control ds-inbox-textarea"
                       rows="3"
                       placeholder="Write your reply..."
-                      aria-label="Reply message"
                       @bind="_replyText"
                       @bind:event="oninput"></textarea>
             <div class="ds-inbox-reply-footer">

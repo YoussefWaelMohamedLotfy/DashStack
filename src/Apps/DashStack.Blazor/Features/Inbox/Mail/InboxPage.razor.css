@@ -391,7 +391,7 @@
 ::deep .ds-badge-work,
 .ds-badge-work {
     background-color: var(--ds-warning-soft);
-    color: var(--ds-warning);
+    color: var(--ds-warning-text);
 }
 
 ::deep .ds-badge-friends,
@@ -679,7 +679,14 @@
 ::deep .ds-inbox-modal {
     width: 100%;
     max-width: 600px;
+    max-height: calc(100vh - 2rem);
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
+}
+
+::deep .ds-inbox-modal:focus {
+    outline: none;
 }
 
 ::deep .ds-inbox-modal-header {
@@ -688,6 +695,7 @@
     justify-content: space-between;
     padding: 1.15rem 1.5rem;
     border-bottom: 1px solid var(--ds-border-subtle);
+    flex-shrink: 0;
 }
 
 ::deep .ds-inbox-modal-title {
@@ -699,6 +707,8 @@
 
 ::deep .ds-inbox-modal-body {
     padding: 1.5rem;
+    overflow-y: auto;
+    min-height: 0;
 }
 
 /* Responsive */

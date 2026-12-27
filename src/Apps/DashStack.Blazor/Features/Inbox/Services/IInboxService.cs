@@ -22,6 +22,8 @@ public interface IInboxService
 
     Task<MailMessage?> MarkAsReadAsync(string id, CancellationToken cancellationToken = default);
 
+    Task<int> MarkAsReadAsync(IReadOnlyCollection<string> ids, CancellationToken cancellationToken = default);
+
     Task<int> ArchiveMessagesAsync(IReadOnlyCollection<string> ids, CancellationToken cancellationToken = default);
 
     Task<int> DeleteMessagesAsync(IReadOnlyCollection<string> ids, CancellationToken cancellationToken = default);
