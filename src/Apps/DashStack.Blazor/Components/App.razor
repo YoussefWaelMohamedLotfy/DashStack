@@ -40,6 +40,90 @@
                 return resolved;
             }
         };
+        window.dashStackModal = (function () {
+            let activeModal = null;
+            let previousFocus = null;
+            let trapHandler = null;
+
+            function getFocusable(container) {
+                const selector = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+                return Array.from(container.querySelectorAll(selector)).filter(function (el) {
+                    return el.offsetParent !== null || el === document.activeElement;
+                });
+            }
+
+            function close() {
+                if (trapHandler) {
+                    document.removeEventListener('keydown', trapHandler);
+                }
+
+                const elementToRestore = previousFocus;
+                activeModal = null;
+                previousFocus = null;
+                trapHandler = null;
+
+                if (elementToRestore && elementToRestore.isConnected && typeof elementToRestore.focus === 'function') {
+                    elementToRestore.focus();
+                }
+            }
+
+            return {
+                open: function (modalElement) {
+                    if (!modalElement) {
+                        return;
+                    }
+
+                    if (trapHandler) {
+                        document.removeEventListener('keydown', trapHandler);
+                    }
+
+                    if (!activeModal || !activeModal.contains(document.activeElement)) {
+                        previousFocus = document.activeElement;
+                    }
+
+                    activeModal = modalElement;
+                    trapHandler = function (event) {
+                        if (event.key !== 'Tab') {
+                            return;
+                        }
+
+                        if (!modalElement.isConnected) {
+                            close();
+                            return;
+                        }
+
+                        const focusable = getFocusable(modalElement);
+                        if (focusable.length === 0) {
+                            event.preventDefault();
+                            modalElement.focus();
+                            return;
+                        }
+
+                        const first = focusable[0];
+                        const last = focusable[focusable.length - 1];
+                        if (event.shiftKey) {
+                            if (document.activeElement === first || !modalElement.contains(document.activeElement)) {
+                                event.preventDefault();
+                                last.focus();
+                            }
+                        } else if (document.activeElement === last || !modalElement.contains(document.activeElement)) {
+                            event.preventDefault();
+                            first.focus();
+                        }
+                    };
+
+                    document.addEventListener('keydown', trapHandler);
+
+                    const focusable = getFocusable(modalElement);
+                    if (focusable.length > 0) {
+                        focusable[0].focus();
+                    } else {
+                        modalElement.focus();
+                    }
+                },
+                close: close
+            };
+        })();
     </script>
     <ImportMap />
     <HeadOutlet @rendermode="InteractiveServer" />
