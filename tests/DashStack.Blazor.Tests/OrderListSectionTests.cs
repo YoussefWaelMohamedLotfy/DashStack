@@ -50,4 +50,19 @@ public sealed class OrderListSectionTests
         await Assert.That(cut.FindAll("tbody tr").Count).IsEqualTo(1);
         await Assert.That(cut.Find("tbody").TextContent).Contains("Alfred Murray");
     }
+
+    [Test]
+    [Arguments("Unknown")]
+    [Arguments("99")]
+    public async Task RejectsUnknownAndOutOfRangeStatusFilterValues(string filterValue)
+    {
+        await using BunitContext context = new();
+
+        var cut = context.Render<OrderListSection>(parameters => parameters
+            .Add(p => p.Orders, CreateOrders()));
+
+        await cut.Find("select[aria-label='Filter orders by status']").ChangeAsync(new() { Value = filterValue });
+
+        await Assert.That(cut.Find("tbody").TextContent).Contains("No orders match your current search or filter.");
+    }
 }

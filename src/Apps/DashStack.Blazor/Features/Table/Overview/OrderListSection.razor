@@ -51,7 +51,7 @@
                 {
                     @foreach (var order in filteredOrders)
                     {
-                        <tr>
+                        <tr @key="order.Id">
                             <td class="ds-order-id">@order.Id</td>
                             <td class="ds-stock-name">@order.CustomerName</td>
                             <td>@order.Address</td>

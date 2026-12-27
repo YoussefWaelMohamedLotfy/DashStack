@@ -228,13 +228,26 @@
 }
 
 ::deep .ds-action-delete {
-    color: var(--ds-danger-accent);
+    color: var(--ds-pill-rejected-fg);
 }
 
 ::deep .ds-action-delete:hover,
 ::deep .ds-action-delete:focus-visible {
     background-color: var(--ds-danger-soft);
-    color: var(--ds-danger-accent);
+    color: var(--ds-pill-rejected-fg);
+}
+
+::deep .ds-btn-cancel {
+    color: var(--ds-text-secondary);
+    border-color: var(--ds-border-strong);
+    background-color: transparent;
+}
+
+::deep .ds-btn-cancel:hover,
+::deep .ds-btn-cancel:focus-visible {
+    color: var(--ds-text);
+    border-color: var(--ds-border-strong);
+    background-color: var(--ds-surface-subtle);
 }
 
 ::deep .ds-feedback-banner {
@@ -247,9 +260,24 @@
     margin-bottom: 1.15rem;
     font-size: 0.875rem;
     font-weight: 600;
-    background-color: var(--ds-success-soft);
     color: var(--ds-text);
     border: 1px solid var(--ds-border-subtle);
+}
+
+::deep .ds-feedback-success {
+    background-color: var(--ds-success-soft);
+}
+
+::deep .ds-feedback-success .ds-feedback-icon {
+    color: var(--ds-pill-completed-fg);
+}
+
+::deep .ds-feedback-error {
+    background-color: var(--ds-danger-soft);
+}
+
+::deep .ds-feedback-error .ds-feedback-icon {
+    color: var(--ds-pill-rejected-fg);
 }
 
 ::deep .ds-inline-confirm {

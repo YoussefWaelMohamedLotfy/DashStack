@@ -47,7 +47,7 @@
 
     /* Table soft status pills */
     --ds-pill-completed-bg: rgba(0, 182, 155, 0.16);
-    --ds-pill-completed-fg: #008A74;
+    --ds-pill-completed-fg: #00705E;
     --ds-pill-processing-bg: rgba(98, 38, 239, 0.14);
     --ds-pill-processing-fg: #6226EF;
     --ds-pill-rejected-bg: rgba(239, 56, 38, 0.14);

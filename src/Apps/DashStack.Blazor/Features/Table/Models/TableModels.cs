@@ -33,3 +33,9 @@ public sealed record ProductStockRow(
 public sealed record TableShowcaseSnapshot(
     IReadOnlyList<OrderListRow> Orders,
     IReadOnlyList<ProductStockRow> Products);
+
+public sealed record ProductUpdateRequest(
+    string ProductId,
+    string ProductName,
+    decimal Price,
+    int Pieces);

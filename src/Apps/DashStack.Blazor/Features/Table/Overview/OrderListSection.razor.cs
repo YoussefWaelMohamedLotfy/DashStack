@@ -19,8 +19,9 @@ public partial class OrderListSection
     private bool MatchesFilter(OrderListRow order)
     {
         if (!string.Equals(SelectedStatusFilter, AllStatuses, StringComparison.Ordinal)
-            && Enum.TryParse<OrderStatus>(SelectedStatusFilter, out var selectedStatus)
-            && order.Status != selectedStatus)
+            && (!Enum.TryParse<OrderStatus>(SelectedStatusFilter, out var selectedStatus)
+                || !Enum.IsDefined(selectedStatus)
+                || order.Status != selectedStatus))
         {
             return false;
         }

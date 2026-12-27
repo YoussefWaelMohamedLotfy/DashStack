@@ -5,20 +5,24 @@ using Microsoft.AspNetCore.Components;
 
 namespace DashStack.Blazor.Features.Table.Overview;
 
-public sealed record ProductUpdateRequest(
-    string ProductId,
-    string ProductName,
-    decimal Price,
-    int Pieces);
-
 public partial class TablePage : IDisposable
 {
+    private readonly CancellationTokenSource _lifetimeCts = new();
+    private readonly CancellationToken _lifetimeToken;
     private CancellationTokenSource? _loadCts;
+    private int _disposed;
+
+    public TablePage()
+    {
+        _lifetimeToken = _lifetimeCts.Token;
+    }
 
     [Inject]
     private ITableShowcaseService TableShowcaseService { get; set; } = default!;
 
     private TableShowcaseSnapshot? Snapshot { get; set; }
+
+    private bool IsDisposed => Volatile.Read(ref _disposed) != 0;
 
     protected override async Task OnInitializedAsync()
     {
@@ -27,6 +31,11 @@ public partial class TablePage : IDisposable
 
     private async Task ReloadAsync()
     {
+        if (IsDisposed || _lifetimeToken.IsCancellationRequested)
+        {
+            return;
+        }
+
         var cts = new CancellationTokenSource();
         var token = cts.Token;
         var previousCts = Interlocked.Exchange(ref _loadCts, cts);
@@ -36,20 +45,26 @@ public partial class TablePage : IDisposable
             previousCts.Dispose();
         }
 
-        if (token.IsCancellationRequested)
+        if (IsDisposed || token.IsCancellationRequested)
         {
+            if (Interlocked.CompareExchange(ref _loadCts, null, cts) == cts)
+            {
+                await cts.CancelAsync();
+                cts.Dispose();
+            }
+
             return;
         }
 
         try
         {
             var snapshot = await TableShowcaseService.GetTableDataAsync(token);
-            if (!token.IsCancellationRequested)
+            if (!IsDisposed && !token.IsCancellationRequested)
             {
                 Snapshot = snapshot;
             }
         }
-        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        catch (OperationCanceledException) when (token.IsCancellationRequested || _lifetimeToken.IsCancellationRequested)
         {
             // Superseded by a newer reload or component disposal.
         }
@@ -57,34 +72,62 @@ public partial class TablePage : IDisposable
 
     private async Task<bool> DeleteProductAsync(string productId)
     {
-        var token = _loadCts?.Token ?? CancellationToken.None;
-        bool deleted = await TableShowcaseService.DeleteProductAsync(productId, token);
-        if (deleted)
+        if (IsDisposed || _lifetimeToken.IsCancellationRequested)
         {
-            await ReloadAsync();
-            StateHasChanged();
+            return false;
         }
 
-        return deleted;
+        try
+        {
+            bool deleted = await TableShowcaseService.DeleteProductAsync(productId, _lifetimeToken);
+            if (deleted && !IsDisposed && !_lifetimeToken.IsCancellationRequested)
+            {
+                await ReloadAsync();
+                if (!IsDisposed && !_lifetimeToken.IsCancellationRequested)
+                {
+                    StateHasChanged();
+                }
+            }
+
+            return deleted;
+        }
+        catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested)
+        {
+            return false;
+        }
     }
 
     private async Task<bool> UpdateProductAsync(ProductUpdateRequest request)
     {
-        var token = _loadCts?.Token ?? CancellationToken.None;
-        bool updated = await TableShowcaseService.UpdateProductAsync(
-            request.ProductId,
-            request.ProductName,
-            request.Price,
-            request.Pieces,
-            token);
-
-        if (updated)
+        if (IsDisposed || _lifetimeToken.IsCancellationRequested)
         {
-            await ReloadAsync();
-            StateHasChanged();
+            return false;
         }
 
-        return updated;
+        try
+        {
+            bool updated = await TableShowcaseService.UpdateProductAsync(
+                request.ProductId,
+                request.ProductName,
+                request.Price,
+                request.Pieces,
+                _lifetimeToken);
+
+            if (updated && !IsDisposed && !_lifetimeToken.IsCancellationRequested)
+            {
+                await ReloadAsync();
+                if (!IsDisposed && !_lifetimeToken.IsCancellationRequested)
+                {
+                    StateHasChanged();
+                }
+            }
+
+            return updated;
+        }
+        catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested)
+        {
+            return false;
+        }
     }
 
     public void Dispose()
@@ -95,18 +138,19 @@ public partial class TablePage : IDisposable
 
     protected virtual void Dispose(bool disposing)
     {
-        if (!disposing)
+        if (!disposing || Interlocked.Exchange(ref _disposed, 1) != 0)
         {
             return;
         }
 
-        var cts = Interlocked.Exchange(ref _loadCts, null);
-        if (cts is null)
+        var loadCts = Interlocked.Exchange(ref _loadCts, null);
+        if (loadCts is not null)
         {
-            return;
+            loadCts.Cancel();
+            loadCts.Dispose();
         }
 
-        cts.Cancel();
-        cts.Dispose();
+        _lifetimeCts.Cancel();
+        _lifetimeCts.Dispose();
     }
 }

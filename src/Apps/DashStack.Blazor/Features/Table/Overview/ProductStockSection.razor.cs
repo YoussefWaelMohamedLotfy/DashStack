@@ -24,6 +24,11 @@ public partial class ProductStockSection
     private decimal EditPrice { get; set; }
     private int EditPieces { get; set; }
     private string? FeedbackMessage { get; set; }
+    private bool IsErrorFeedback { get; set; }
+    private bool IsBusy { get; set; }
+    private bool IsEditNameInvalid { get; set; }
+    private bool IsEditPriceInvalid { get; set; }
+    private bool IsEditPiecesInvalid { get; set; }
 
     private IReadOnlyList<ProductStockRow> GetFilteredProducts() => [.. Products.Where(MatchesSearch)];
 
@@ -47,63 +52,184 @@ public partial class ProductStockSection
 
     private void RequestDelete(string productId)
     {
+        if (IsBusy)
+        {
+            return;
+        }
+
         EditingProductId = null;
+        ClearEditValidation();
         PendingDeleteProductId = productId;
     }
 
     private void CancelDelete()
     {
+        if (IsBusy)
+        {
+            return;
+        }
+
         PendingDeleteProductId = null;
     }
 
     private async Task ConfirmDeleteAsync(ProductStockRow product)
     {
-        PendingDeleteProductId = null;
-        if (OnDeleteProduct is null)
+        if (IsBusy)
         {
             return;
         }
 
-        bool deleted = await OnDeleteProduct(product.Id);
-        if (deleted)
+        ClearFeedback();
+
+        if (OnDeleteProduct is null)
         {
-            FeedbackMessage = $"Deleted \"{product.ProductName}\" from product stock.";
+            PendingDeleteProductId = null;
+            SetErrorFeedback($"Unable to delete \"{product.ProductName}\".");
+            return;
+        }
+
+        IsBusy = true;
+        try
+        {
+            bool deleted = await OnDeleteProduct(product.Id);
+            PendingDeleteProductId = null;
+            if (deleted)
+            {
+                SetSuccessFeedback($"Deleted \"{product.ProductName}\" from product stock.");
+            }
+            else
+            {
+                SetErrorFeedback($"Failed to delete \"{product.ProductName}\". Please try again.");
+            }
+        }
+        finally
+        {
+            IsBusy = false;
         }
     }
 
     private void BeginEdit(ProductStockRow product)
     {
+        if (IsBusy)
+        {
+            return;
+        }
+
         PendingDeleteProductId = null;
         EditingProductId = product.Id;
         EditName = product.ProductName;
         EditPrice = product.Price;
         EditPieces = product.Pieces;
+        ClearEditValidation();
     }
 
     private void CancelEdit()
     {
-        EditingProductId = null;
-    }
-
-    private async Task SaveEditAsync(string productId)
-    {
-        if (OnUpdateProduct is null || string.IsNullOrWhiteSpace(EditName) || EditPrice < 0m || EditPieces < 0)
+        if (IsBusy)
         {
             return;
         }
 
-        string trimmedName = EditName.Trim();
-        bool updated = await OnUpdateProduct(new ProductUpdateRequest(productId, trimmedName, EditPrice, EditPieces));
-        if (updated)
+        EditingProductId = null;
+        ClearEditValidation();
+    }
+
+    private async Task SaveEditAsync(string productId)
+    {
+        if (IsBusy)
         {
-            EditingProductId = null;
-            FeedbackMessage = $"Updated \"{trimmedName}\".";
+            return;
+        }
+
+        ClearFeedback();
+
+        IsEditNameInvalid = string.IsNullOrWhiteSpace(EditName);
+        IsEditPriceInvalid = EditPrice < 0m;
+        IsEditPiecesInvalid = EditPieces < 0;
+
+        if (IsEditNameInvalid || IsEditPriceInvalid || IsEditPiecesInvalid)
+        {
+            SetErrorFeedback(BuildValidationMessage());
+            return;
+        }
+
+        if (OnUpdateProduct is null)
+        {
+            SetErrorFeedback("Unable to save product changes.");
+            return;
+        }
+
+        IsBusy = true;
+        try
+        {
+            string trimmedName = EditName.Trim();
+            bool updated = await OnUpdateProduct(new ProductUpdateRequest(productId, trimmedName, EditPrice, EditPieces));
+            if (updated)
+            {
+                EditingProductId = null;
+                ClearEditValidation();
+                SetSuccessFeedback($"Updated \"{trimmedName}\".");
+            }
+            else
+            {
+                SetErrorFeedback($"Failed to update \"{trimmedName}\". Please try again.");
+            }
+        }
+        finally
+        {
+            IsBusy = false;
         }
     }
 
     private void DismissFeedback()
     {
+        ClearFeedback();
+    }
+
+    private void ClearFeedback()
+    {
         FeedbackMessage = null;
+        IsErrorFeedback = false;
+    }
+
+    private void SetSuccessFeedback(string message)
+    {
+        FeedbackMessage = message;
+        IsErrorFeedback = false;
+    }
+
+    private void SetErrorFeedback(string message)
+    {
+        FeedbackMessage = message;
+        IsErrorFeedback = true;
+    }
+
+    private void ClearEditValidation()
+    {
+        IsEditNameInvalid = false;
+        IsEditPriceInvalid = false;
+        IsEditPiecesInvalid = false;
+    }
+
+    private string BuildValidationMessage()
+    {
+        List<string> issues = [];
+        if (IsEditNameInvalid)
+        {
+            issues.Add("product name is required");
+        }
+
+        if (IsEditPriceInvalid)
+        {
+            issues.Add("price must be 0 or greater");
+        }
+
+        if (IsEditPiecesInvalid)
+        {
+            issues.Add("pieces must be 0 or greater");
+        }
+
+        return $"Cannot save product: {string.Join(", ", issues)}.";
     }
 
     private static string FormatCurrency(decimal price) =>

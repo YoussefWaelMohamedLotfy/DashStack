@@ -16,9 +16,11 @@
 
     @if (!string.IsNullOrEmpty(FeedbackMessage))
     {
-        <div class="ds-feedback-banner" role="status" aria-live="polite">
+        <div class="ds-feedback-banner @(IsErrorFeedback ? "ds-feedback-error" : "ds-feedback-success")"
+             role="@(IsErrorFeedback ? "alert" : "status")"
+             aria-live="@(IsErrorFeedback ? "assertive" : "polite")">
             <span class="d-inline-flex align-items-center gap-2">
-                <i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i>
+                <i class="bi @(IsErrorFeedback ? "bi-exclamation-circle-fill" : "bi-check-circle-fill") ds-feedback-icon" aria-hidden="true"></i>
                 @FeedbackMessage
             </span>
             <button type="button"
@@ -58,7 +60,7 @@
                         bool isEditing = string.Equals(EditingProductId, product.Id, StringComparison.Ordinal);
                         bool isPendingDelete = string.Equals(PendingDeleteProductId, product.Id, StringComparison.Ordinal);
 
-                        <tr>
+                        <tr @key="product.Id">
                             <td>
                                 <span class="ds-stock-thumb" aria-hidden="true">
                                     <i class="bi @product.ProductIconClass"></i>
@@ -68,8 +70,10 @@
                                 @if (isEditing)
                                 {
                                     <input type="text"
-                                           class="form-control form-control-sm"
+                                           class="form-control form-control-sm @(IsEditNameInvalid ? "is-invalid" : string.Empty)"
                                            aria-label="Edit product name"
+                                           aria-invalid="@(IsEditNameInvalid ? "true" : null)"
+                                           disabled="@IsBusy"
                                            @bind="EditName" />
                                 }
                                 else
@@ -82,10 +86,12 @@
                                 @if (isEditing)
                                 {
                                     <input type="number"
-                                           class="form-control form-control-sm"
+                                           class="form-control form-control-sm @(IsEditPriceInvalid ? "is-invalid" : string.Empty)"
                                            min="0"
                                            step="0.01"
                                            aria-label="Edit product price"
+                                           aria-invalid="@(IsEditPriceInvalid ? "true" : null)"
+                                           disabled="@IsBusy"
                                            @bind="EditPrice" />
                                 }
                                 else
@@ -97,10 +103,12 @@
                                 @if (isEditing)
                                 {
                                     <input type="number"
-                                           class="form-control form-control-sm"
+                                           class="form-control form-control-sm @(IsEditPiecesInvalid ? "is-invalid" : string.Empty)"
                                            min="0"
                                            step="1"
                                            aria-label="Edit product pieces"
+                                           aria-invalid="@(IsEditPiecesInvalid ? "true" : null)"
+                                           disabled="@IsBusy"
                                            @bind="EditPieces" />
                                 }
                                 else
@@ -127,12 +135,14 @@
                                         <button type="button"
                                                 class="btn btn-sm btn-primary"
                                                 aria-label="Save @product.ProductName"
+                                                disabled="@IsBusy"
                                                 @onclick="() => SaveEditAsync(product.Id)">
                                             Save
                                         </button>
                                         <button type="button"
-                                                class="btn btn-sm btn-outline-secondary"
+                                                class="btn btn-sm ds-btn-cancel"
                                                 aria-label="Cancel editing @product.ProductName"
+                                                disabled="@IsBusy"
                                                 @onclick="CancelEdit">
                                             Cancel
                                         </button>
@@ -144,12 +154,14 @@
                                         <button type="button"
                                                 class="btn btn-sm btn-danger"
                                                 aria-label="Confirm delete @product.ProductName"
+                                                disabled="@IsBusy"
                                                 @onclick="() => ConfirmDeleteAsync(product)">
                                             Confirm
                                         </button>
                                         <button type="button"
-                                                class="btn btn-sm btn-outline-secondary"
+                                                class="btn btn-sm ds-btn-cancel"
                                                 aria-label="Cancel delete @product.ProductName"
+                                                disabled="@IsBusy"
                                                 @onclick="CancelDelete">
                                             Cancel
                                         </button>
@@ -161,12 +173,14 @@
                                         <button type="button"
                                                 class="ds-action-btn"
                                                 aria-label="Edit @product.ProductName"
+                                                disabled="@IsBusy"
                                                 @onclick="() => BeginEdit(product)">
                                             <i class="bi bi-pencil-square" aria-hidden="true"></i>
                                         </button>
                                         <button type="button"
                                                 class="ds-action-btn ds-action-delete"
                                                 aria-label="Delete @product.ProductName"
+                                                disabled="@IsBusy"
                                                 @onclick="() => RequestDelete(product.Id)">
                                             <i class="bi bi-trash3" aria-hidden="true"></i>
                                         </button>
