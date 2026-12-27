@@ -3,6 +3,7 @@ using DashStack.Blazor.Features.Dashboard.Services;
 using DashStack.Blazor.Features.Favorites.Services;
 using DashStack.Blazor.Features.Pricing.Services;
 using DashStack.Blazor.Features.Products.Services;
+using DashStack.Blazor.Features.ProductStock.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +20,7 @@ builder.Services.AddScoped<IDashboardService, MockDashboardService>();
 builder.Services.AddScoped<IFavoritesService, MockFavoritesService>();
 builder.Services.AddScoped<IPricingService, MockPricingService>();
 builder.Services.AddScoped<IProductsService, MockProductsService>();
+builder.Services.AddScoped<IStockService, MockStockService>();
 
 var app = builder.Build();
 
