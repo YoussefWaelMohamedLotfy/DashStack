@@ -9,6 +9,7 @@
     --ds-success: #00B69B;
     --ds-success-soft: rgba(0, 182, 155, 0.18);
     --ds-warning: #FCBE2D;
+    --ds-warning-fg: #D97706;
     --ds-warning-soft: rgba(252, 190, 45, 0.2);
     --ds-danger: #FD5454;
     --ds-danger-accent: #F93C65;
@@ -80,6 +81,7 @@
     /* Soft semantic tints tuned for dark backgrounds */
     --ds-primary-soft: rgba(72, 128, 255, 0.22);
     --ds-success-soft: rgba(0, 182, 155, 0.22);
+    --ds-warning-fg: var(--ds-warning);
     --ds-warning-soft: rgba(252, 190, 45, 0.22);
     --ds-danger-soft: rgba(253, 84, 84, 0.22);
 

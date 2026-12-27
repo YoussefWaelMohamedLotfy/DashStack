@@ -342,7 +342,7 @@
 }
 
 ::deep .ds-media-amber .ds-product-icon-shell {
-    color: #D97706;
+    color: var(--ds-warning-fg);
 }
 
 ::deep .ds-media-rose .ds-product-icon-shell {
@@ -450,7 +450,7 @@
 }
 
 ::deep .ds-star-filled {
-    color: #D97706;
+    color: var(--ds-warning-fg);
 }
 
 ::deep .ds-star-empty {
