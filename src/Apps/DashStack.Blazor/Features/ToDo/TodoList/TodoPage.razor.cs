@@ -7,29 +7,74 @@ namespace DashStack.Blazor.Features.ToDo.TodoList;
 
 public partial class TodoPage : IDisposable
 {
+    private readonly CancellationTokenSource _disposeCts = new();
+    private readonly CancellationToken _disposeToken;
     private CancellationTokenSource? _loadCts;
+    private int _disposed;
+    private string _newTaskTitle = string.Empty;
+
+    public TodoPage()
+    {
+        _disposeToken = _disposeCts.Token;
+    }
 
     [Inject]
     private ITodoService TodoService { get; set; } = default!;
 
     private IReadOnlyList<TodoItem>? Items { get; set; }
     private bool IsAdding { get; set; }
-    private string NewTaskTitle { get; set; } = string.Empty;
+    private bool IsSubmitting { get; set; }
+
+    private string NewTaskTitle
+    {
+        get => _newTaskTitle;
+        set
+        {
+            _newTaskTitle = value;
+            if (!string.IsNullOrWhiteSpace(value))
+            {
+                ValidationMessage = null;
+            }
+        }
+    }
+
     private string? ValidationMessage { get; set; }
 
     private bool HasValidationError => !string.IsNullOrEmpty(ValidationMessage);
+    private bool IsDisposed => Volatile.Read(ref _disposed) != 0;
 
     protected override async Task OnInitializedAsync() => await LoadTodosAsync();
 
     private async Task LoadTodosAsync()
     {
+        if (IsDisposed)
+        {
+            return;
+        }
+
         var cts = new CancellationTokenSource();
         var token = cts.Token;
         var previousCts = Interlocked.Exchange(ref _loadCts, cts);
         if (previousCts is not null)
         {
-            await previousCts.CancelAsync();
-            previousCts.Dispose();
+            try
+            {
+                await previousCts.CancelAsync();
+            }
+            finally
+            {
+                previousCts.Dispose();
+            }
+        }
+
+        if (IsDisposed)
+        {
+            if (ReferenceEquals(Interlocked.CompareExchange(ref _loadCts, null, cts), cts))
+            {
+                cts.Dispose();
+            }
+
+            return;
         }
 
         if (token.IsCancellationRequested)
@@ -40,12 +85,12 @@ public partial class TodoPage : IDisposable
         try
         {
             var items = await TodoService.GetTodosAsync(token);
-            if (!token.IsCancellationRequested)
+            if (!token.IsCancellationRequested && !IsDisposed)
             {
                 Items = items;
             }
         }
-        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        catch (OperationCanceledException) when (token.IsCancellationRequested || IsDisposed)
         {
             // Superseded by a newer load or component disposal.
         }
@@ -70,6 +115,11 @@ public partial class TodoPage : IDisposable
 
     private async Task AddTaskAsync()
     {
+        if (IsSubmitting || IsDisposed)
+        {
+            return;
+        }
+
         var trimmed = NewTaskTitle.Trim();
         if (string.IsNullOrEmpty(trimmed))
         {
@@ -78,31 +128,65 @@ public partial class TodoPage : IDisposable
         }
 
         ValidationMessage = null;
-        await TodoService.AddTodoAsync(trimmed, GetActiveToken());
-        NewTaskTitle = string.Empty;
-        IsAdding = false;
-        await LoadTodosAsync();
+        IsSubmitting = true;
+        try
+        {
+            if (!await RunMutationAsync(token => TodoService.AddTodoAsync(trimmed, token)))
+            {
+                return;
+            }
+
+            NewTaskTitle = string.Empty;
+            IsAdding = false;
+            await LoadTodosAsync();
+        }
+        finally
+        {
+            IsSubmitting = false;
+        }
     }
 
     private async Task ToggleCompleteAsync(Guid id)
     {
-        await TodoService.ToggleCompleteAsync(id, GetActiveToken());
-        await LoadTodosAsync();
+        if (await RunMutationAsync(token => TodoService.ToggleCompleteAsync(id, token)))
+        {
+            await LoadTodosAsync();
+        }
     }
 
     private async Task ToggleImportantAsync(Guid id)
     {
-        await TodoService.ToggleImportantAsync(id, GetActiveToken());
-        await LoadTodosAsync();
+        if (await RunMutationAsync(token => TodoService.ToggleImportantAsync(id, token)))
+        {
+            await LoadTodosAsync();
+        }
     }
 
     private async Task DeleteAsync(Guid id)
     {
-        await TodoService.DeleteTodoAsync(id, GetActiveToken());
-        await LoadTodosAsync();
+        if (await RunMutationAsync(token => TodoService.DeleteTodoAsync(id, token)))
+        {
+            await LoadTodosAsync();
+        }
     }
 
-    private CancellationToken GetActiveToken() => _loadCts?.Token ?? CancellationToken.None;
+    private async Task<bool> RunMutationAsync(Func<CancellationToken, Task> mutation)
+    {
+        if (IsDisposed)
+        {
+            return false;
+        }
+
+        try
+        {
+            await mutation(_disposeToken);
+            return !IsDisposed;
+        }
+        catch (OperationCanceledException) when (_disposeToken.IsCancellationRequested)
+        {
+            return false;
+        }
+    }
 
     public void Dispose()
     {
@@ -112,18 +196,19 @@ public partial class TodoPage : IDisposable
 
     protected virtual void Dispose(bool disposing)
     {
-        if (!disposing)
+        if (!disposing || Interlocked.Exchange(ref _disposed, 1) != 0)
         {
             return;
         }
 
-        var cts = Interlocked.Exchange(ref _loadCts, null);
-        if (cts is null)
+        var loadCts = Interlocked.Exchange(ref _loadCts, null);
+        if (loadCts is not null)
         {
-            return;
+            loadCts.Cancel();
+            loadCts.Dispose();
         }
 
-        cts.Cancel();
-        cts.Dispose();
+        _disposeCts.Cancel();
+        _disposeCts.Dispose();
     }
 }

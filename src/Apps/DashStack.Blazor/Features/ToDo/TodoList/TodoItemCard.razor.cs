@@ -36,10 +36,6 @@ public partial class TodoItemCard
         ? "bi bi-star-fill"
         : "bi bi-star";
 
-    private string CompleteAriaLabel => Item.IsCompleted
-        ? $"Mark \"{Item.Title}\" as incomplete"
-        : $"Mark \"{Item.Title}\" as complete";
-
     private string ImportantAriaLabel => Item.IsImportant
         ? $"Remove important status from \"{Item.Title}\""
         : $"Mark \"{Item.Title}\" as important";

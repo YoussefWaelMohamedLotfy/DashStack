@@ -8,7 +8,7 @@
         <button type="button"
                 class="btn ds-todo-add-btn"
                 aria-expanded="@(IsAdding ? "true" : "false")"
-                aria-controls="ds-todo-add-form"
+                aria-controls="@(IsAdding ? "ds-todo-add-form" : null)"
                 @onclick="ToggleAddForm">
             @if (IsAdding)
             {
@@ -50,7 +50,7 @@
             </div>
 
             <div class="ds-todo-add-actions">
-                <button type="submit" class="btn ds-todo-save-btn">Save</button>
+                <button type="submit" class="btn ds-todo-save-btn" disabled="@IsSubmitting">Save</button>
                 <button type="button" class="btn ds-todo-cancel-btn" @onclick="CancelAdd">Cancel</button>
             </div>
         </form>

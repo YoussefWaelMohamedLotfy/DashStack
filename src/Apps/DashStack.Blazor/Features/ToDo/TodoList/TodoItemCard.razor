@@ -6,7 +6,6 @@
                type="checkbox"
                class="form-check-input ds-todo-checkbox"
                checked="@Item.IsCompleted"
-               aria-label="@CompleteAriaLabel"
                @onchange="HandleToggleCompleteAsync" />
         <label for="@CheckboxId" class="@TitleCssClass">@Item.Title</label>
     </div>

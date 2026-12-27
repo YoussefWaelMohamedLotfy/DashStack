@@ -20,6 +20,7 @@ public sealed class TodoItemCardTests
         await Assert.That(card.ClassList.Contains("ds-todo-card-important")).IsFalse();
         await Assert.That(cut.Find("label.ds-todo-title").TextContent).IsEqualTo("Check design files");
         await Assert.That(cut.Find("input[type='checkbox']").HasAttribute("checked")).IsFalse();
+        await Assert.That(cut.Find("input[type='checkbox']").HasAttribute("aria-label")).IsFalse();
         await Assert.That(cut.Find("button.ds-todo-star-btn").GetAttribute("aria-pressed")).IsEqualTo("false");
         await Assert.That(cut.Find("button.ds-todo-star-btn i").ClassList.Contains("bi-star")).IsTrue();
     }
