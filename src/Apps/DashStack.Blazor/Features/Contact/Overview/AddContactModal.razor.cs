@@ -80,9 +80,35 @@ public sealed partial class AddContactModal : IAsyncDisposable
 
         try
         {
-            _focusModule ??= await JsRuntime.InvokeAsync<IJSObjectReference>("import", FocusModulePath);
+            var module = Volatile.Read(ref _focusModule);
+            if (module is null)
+            {
+                var imported = await JsRuntime.InvokeAsync<IJSObjectReference>("import", FocusModulePath);
+                var existing = Interlocked.CompareExchange(ref _focusModule, imported, null);
+                if (existing is not null)
+                {
+                    await imported.DisposeAsync();
+                    module = existing;
+                }
+                else
+                {
+                    module = imported;
+                }
+
+                if (Volatile.Read(ref _disposed) != 0)
+                {
+                    var stale = Interlocked.Exchange(ref _focusModule, null);
+                    if (stale is not null)
+                    {
+                        await stale.DisposeAsync();
+                    }
+
+                    return;
+                }
+            }
+
             var initialFocus = _firstNameInput?.Element ?? _dialogRef;
-            await _focusModule.InvokeVoidAsync("activate", _instanceId, _dialogRef, initialFocus);
+            await module.InvokeVoidAsync("activate", _instanceId, _dialogRef, initialFocus);
         }
         catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException or ObjectDisposedException)
         {
