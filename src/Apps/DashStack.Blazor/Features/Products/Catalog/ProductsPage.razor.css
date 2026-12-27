@@ -1,0 +1,579 @@
+.ds-products-header {
+    margin-bottom: 1.5rem;
+}
+
+.ds-products-notice {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    background-color: var(--ds-success-soft);
+    color: var(--ds-text);
+    border: 1px solid var(--ds-success);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.ds-products-notice > i {
+    color: var(--ds-success);
+}
+
+.ds-notice-dismiss {
+    margin-left: auto;
+    border: none;
+    background: transparent;
+    color: var(--ds-text-secondary);
+    cursor: pointer;
+    padding: 0.15rem 0.35rem;
+    border-radius: 6px;
+    line-height: 1;
+}
+
+.ds-notice-dismiss:hover,
+.ds-notice-dismiss:focus-visible {
+    background-color: var(--ds-surface-subtle);
+    color: var(--ds-text);
+    outline: none;
+}
+
+/* Shared carousel arrow control */
+::deep .ds-carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 41px;
+    height: 41px;
+    border-radius: 999px;
+    border: 1px solid var(--ds-border-subtle);
+    background-color: var(--ds-surface);
+    color: var(--ds-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: var(--ds-card-shadow);
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    z-index: 2;
+}
+
+::deep .ds-carousel-arrow:hover,
+::deep .ds-carousel-arrow:focus-visible {
+    background-color: var(--ds-primary);
+    border-color: var(--ds-primary);
+    color: #FFFFFF;
+    outline: none;
+}
+
+::deep .ds-carousel-arrow:focus-visible {
+    box-shadow: 0 0 0 3px var(--ds-primary-soft);
+}
+
+/* Featured promo banner carousel */
+::deep .ds-promo-banner {
+    position: relative;
+    min-height: 346px;
+    border-radius: var(--ds-card-radius);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2.75rem 5.5rem;
+    box-shadow: var(--ds-card-shadow);
+    color: #FFFFFF;
+    background-color: var(--ds-primary);
+}
+
+::deep .ds-promo-primary {
+    background: linear-gradient(125deg, var(--ds-primary) 0%, #5B8FFF 60%, #3A72EE 100%);
+}
+
+::deep .ds-promo-indigo {
+    background: linear-gradient(125deg, #4355E8 0%, #6374FF 60%, #3948CC 100%);
+}
+
+::deep .ds-promo-teal {
+    background: linear-gradient(125deg, #009E8B 0%, var(--ds-success) 60%, #008271 100%);
+}
+
+::deep .ds-promo-pattern {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: #FFFFFF;
+    opacity: 0.12;
+    pointer-events: none;
+}
+
+::deep .ds-promo-content {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+}
+
+::deep .ds-promo-date {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 0 0 0.75rem;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+::deep .ds-promo-heading {
+    font-size: clamp(1.75rem, 3vw, 2.3125rem);
+    font-weight: 900;
+    line-height: 1.3;
+    white-space: pre-line;
+    margin: 0 0 0.9rem;
+    color: #FFFFFF;
+}
+
+::deep .ds-promo-subtitle {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.6;
+    margin: 0 0 1.75rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+::deep .ds-promo-cta {
+    min-width: 156px;
+    height: 44px;
+    padding: 0 1.75rem;
+    border-radius: 11px;
+    border: none;
+    background-color: #FF8743;
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+::deep .ds-promo-cta:hover,
+::deep .ds-promo-cta:focus-visible {
+    background-color: #F0732C;
+    outline: none;
+}
+
+::deep .ds-promo-cta:focus-visible {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45);
+}
+
+::deep .ds-promo-visual {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 1.5rem;
+}
+
+::deep .ds-promo-visual-ring {
+    width: 184px;
+    height: 184px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    color: #FFFFFF;
+    backdrop-filter: blur(4px);
+}
+
+::deep .ds-promo-arrow-prev {
+    left: 1.25rem;
+    background-color: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #FFFFFF;
+}
+
+::deep .ds-promo-arrow-next {
+    right: 1.25rem;
+    background-color: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #FFFFFF;
+}
+
+::deep .ds-promo-dots {
+    position: absolute;
+    bottom: 1.15rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.5rem;
+    z-index: 2;
+}
+
+::deep .ds-promo-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background-color: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: width 0.15s ease, background-color 0.15s ease;
+}
+
+::deep .ds-promo-dot.active {
+    width: 24px;
+    background-color: #FFFFFF;
+}
+
+/* Product card */
+::deep .ds-product-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+::deep .ds-product-media {
+    position: relative;
+    height: 290px;
+    border-radius: var(--ds-card-radius) var(--ds-card-radius) 0 0;
+    background-color: var(--ds-surface-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+::deep .ds-product-media-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    width: 100%;
+    height: 100%;
+    padding: 1.5rem 3.75rem;
+}
+
+::deep .ds-product-icon-shell {
+    width: 112px;
+    height: 112px;
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.25rem;
+    background-color: var(--ds-surface);
+    color: var(--ds-primary);
+    box-shadow: var(--ds-card-shadow);
+    border: 1px solid var(--ds-border-subtle);
+}
+
+::deep .ds-media-blue .ds-product-icon-shell {
+    color: var(--ds-primary);
+}
+
+::deep .ds-media-indigo .ds-product-icon-shell {
+    color: var(--ds-kpi-users-fg);
+}
+
+::deep .ds-media-teal .ds-product-icon-shell {
+    color: var(--ds-success);
+}
+
+::deep .ds-media-amber .ds-product-icon-shell {
+    color: var(--ds-kpi-orders-fg);
+}
+
+::deep .ds-media-rose .ds-product-icon-shell {
+    color: var(--ds-danger-accent);
+}
+
+::deep .ds-media-slate .ds-product-icon-shell {
+    color: var(--ds-text-secondary);
+}
+
+::deep .ds-product-view-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    background-color: var(--ds-surface);
+    border: 1px solid var(--ds-border-subtle);
+    color: var(--ds-text-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+::deep .ds-product-arrow-prev {
+    left: 0.875rem;
+}
+
+::deep .ds-product-arrow-next {
+    right: 0.875rem;
+}
+
+::deep .ds-product-details {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    flex: 1;
+}
+
+::deep .ds-product-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+::deep .ds-product-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ds-text);
+    margin: 0 0 0.45rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+::deep .ds-product-price {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ds-primary);
+    margin: 0;
+}
+
+::deep .ds-favorite-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--ds-border-subtle);
+    background-color: var(--ds-surface-subtle);
+    color: var(--ds-text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+::deep .ds-favorite-btn:hover,
+::deep .ds-favorite-btn:focus-visible {
+    border-color: var(--ds-danger-accent);
+    color: var(--ds-danger-accent);
+    outline: none;
+}
+
+::deep .ds-favorite-btn.is-favorite {
+    background-color: var(--ds-danger-soft);
+    border-color: var(--ds-danger-accent);
+    color: var(--ds-danger-accent);
+}
+
+::deep .ds-product-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+::deep .ds-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    font-size: 0.95rem;
+}
+
+::deep .ds-star-filled {
+    color: #FF9500;
+}
+
+::deep .ds-star-empty {
+    color: var(--ds-border-strong);
+}
+
+::deep .ds-review-count {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ds-text-muted);
+}
+
+::deep .ds-product-actions {
+    margin-top: auto;
+    padding-top: 0.35rem;
+}
+
+::deep .ds-edit-product-btn {
+    min-width: 126px;
+    height: 38px;
+    padding: 0 1.25rem;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background-color: var(--ds-primary-soft);
+    color: var(--ds-text);
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+::deep .ds-edit-product-btn:hover,
+::deep .ds-edit-product-btn:focus-visible {
+    background-color: var(--ds-primary);
+    color: #FFFFFF;
+    outline: none;
+}
+
+/* Edit Product Modal */
+::deep .ds-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(18, 22, 60, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 1050;
+}
+
+::deep .ds-modal-dialog {
+    width: 100%;
+    max-width: 520px;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--ds-surface);
+    color: var(--ds-text);
+    border: 1px solid var(--ds-border);
+}
+
+::deep .ds-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--ds-border-subtle);
+}
+
+::deep .ds-modal-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--ds-text);
+}
+
+::deep .ds-modal-close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: none;
+    background-color: transparent;
+    color: var(--ds-text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+::deep .ds-modal-close-btn:hover,
+::deep .ds-modal-close-btn:focus-visible {
+    background-color: var(--ds-surface-subtle);
+    color: var(--ds-text);
+    outline: none;
+}
+
+::deep .ds-modal-body {
+    padding: 1.5rem;
+}
+
+::deep .ds-form-label {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--ds-text-secondary);
+}
+
+::deep .ds-form-control {
+    background-color: var(--ds-surface-header);
+    border: 1px solid var(--ds-border-strong);
+    color: var(--ds-text);
+}
+
+::deep .ds-form-control:focus {
+    background-color: var(--ds-surface-header);
+    border-color: var(--ds-primary);
+    color: var(--ds-text);
+    box-shadow: 0 0 0 0.2rem var(--ds-primary-soft);
+}
+
+::deep .ds-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--ds-border-subtle);
+    background-color: var(--ds-surface-header);
+}
+
+::deep .ds-btn-secondary {
+    height: 40px;
+    padding: 0 1.25rem;
+    border-radius: 10px;
+    border: 1px solid var(--ds-border-strong);
+    background-color: var(--ds-surface);
+    color: var(--ds-text);
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+::deep .ds-btn-secondary:hover,
+::deep .ds-btn-secondary:focus-visible {
+    background-color: var(--ds-surface-subtle);
+    outline: none;
+}
+
+::deep .ds-btn-primary {
+    height: 40px;
+    padding: 0 1.35rem;
+    border-radius: 10px;
+    border: none;
+    background-color: var(--ds-primary);
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+::deep .ds-btn-primary:hover,
+::deep .ds-btn-primary:focus-visible {
+    background-color: var(--ds-primary-hover);
+    outline: none;
+}
+
+@media (max-width: 991.98px) {
+    ::deep .ds-promo-banner {
+        padding: 2.25rem 4rem 3rem;
+        min-height: 290px;
+    }
+
+    ::deep .ds-promo-visual {
+        display: none;
+    }
+}
+
+@media (max-width: 575.98px) {
+    ::deep .ds-promo-banner {
+        padding: 2rem 1.5rem 3.25rem;
+        min-height: 260px;
+    }
+
+    ::deep .ds-promo-arrow-prev,
+    ::deep .ds-promo-arrow-next {
+        display: none;
+    }
+}

@@ -1,0 +1,69 @@
+@using DashStack.Blazor.Features.Products.Models
+
+@if (CurrentSlide is not null)
+{
+    <section class="ds-promo-banner @ThemeVariantCssClass"
+             aria-roledescription="carousel"
+             aria-label="Featured promotions">
+        <svg class="ds-promo-pattern"
+             viewBox="0 0 1141 346"
+             preserveAspectRatio="xMidYMid slice"
+             aria-hidden="true">
+            <path d="M-80 280 C120 80, 340 380, 560 160 S920 20, 1220 210"
+                  fill="none" stroke="currentColor" stroke-width="56" stroke-linecap="round" />
+            <path d="M40 -40 C260 180, 500 -20, 720 190 S1020 340, 1240 120"
+                  fill="none" stroke="currentColor" stroke-width="38" stroke-linecap="round" />
+            <circle cx="960" cy="84" r="110" fill="currentColor" opacity="0.35" />
+            <circle cx="880" cy="276" r="130" fill="currentColor" opacity="0.22" />
+            <circle cx="190" cy="320" r="95" fill="currentColor" opacity="0.18" />
+        </svg>
+
+        <div class="ds-promo-content">
+            <p class="ds-promo-date">@CurrentSlide.DateRange</p>
+            <h2 class="ds-promo-heading">@CurrentSlide.Heading</h2>
+            <p class="ds-promo-subtitle">@CurrentSlide.Subtitle</p>
+            <button type="button"
+                    class="ds-promo-cta"
+                    @onclick="HandleActionClickAsync">
+                @CurrentSlide.ActionLabel
+            </button>
+        </div>
+
+        <div class="ds-promo-visual" aria-hidden="true">
+            <div class="ds-promo-visual-ring">
+                <i class="bi @CurrentSlide.AccentIconClass"></i>
+            </div>
+        </div>
+
+        @if (Slides.Count > 1)
+        {
+            <button type="button"
+                    class="ds-carousel-arrow ds-promo-arrow-prev"
+                    aria-label="Previous promotion"
+                    @onclick="ShowPreviousSlide">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+
+            <button type="button"
+                    class="ds-carousel-arrow ds-promo-arrow-next"
+                    aria-label="Next promotion"
+                    @onclick="ShowNextSlide">
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+
+            <div class="ds-promo-dots" aria-label="Promotion slides">
+                @for (var i = 0; i < Slides.Count; i++)
+                {
+                    var slideIndex = i;
+                    var isActive = slideIndex == _activeIndex;
+                    <button type="button"
+                            class="ds-promo-dot @(isActive ? "active" : string.Empty)"
+                            aria-label="Go to slide @(slideIndex + 1)"
+                            aria-current="@(isActive ? "true" : "false")"
+                            @onclick="() => GoToSlide(slideIndex)">
+                    </button>
+                }
+            </div>
+        }
+    </section>
+}
