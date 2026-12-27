@@ -1,0 +1,29 @@
+@using DashStack.Blazor.Features.ToDo.Models
+
+<article class="@CardCssClass">
+    <div class="ds-todo-main">
+        <input id="@CheckboxId"
+               type="checkbox"
+               class="form-check-input ds-todo-checkbox"
+               checked="@Item.IsCompleted"
+               @onchange="HandleToggleCompleteAsync" />
+        <label for="@CheckboxId" class="@TitleCssClass">@Item.Title</label>
+    </div>
+
+    <div class="ds-todo-actions">
+        <button type="button"
+                class="@StarButtonCssClass"
+                aria-label="@ImportantAriaLabel"
+                aria-pressed="@(Item.IsImportant ? "true" : "false")"
+                @onclick="HandleToggleImportantAsync">
+            <i class="@StarIconClass" aria-hidden="true"></i>
+        </button>
+
+        <button type="button"
+                class="ds-todo-icon-btn ds-todo-delete-btn"
+                aria-label="@DeleteAriaLabel"
+                @onclick="HandleDeleteAsync">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+</article>
