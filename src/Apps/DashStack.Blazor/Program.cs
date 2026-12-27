@@ -1,6 +1,16 @@
 using DashStack.Blazor.Components;
+using DashStack.Blazor.Features.Calendar.Services;
+using DashStack.Blazor.Features.Contact.Services;
 using DashStack.Blazor.Features.Dashboard.Services;
+using DashStack.Blazor.Features.Favorites.Services;
+using DashStack.Blazor.Features.Inbox.Services;
 using DashStack.Blazor.Features.Invoice.Services;
+using DashStack.Blazor.Features.OrderLists.Services;
+using DashStack.Blazor.Features.Pricing.Services;
+using DashStack.Blazor.Features.Products.Services;
+using DashStack.Blazor.Features.ProductStock.Services;
+using DashStack.Blazor.Features.ToDo.Services;
+using DashStack.Blazor.Features.UIElements.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,9 +22,19 @@ builder.Services.AddRazorComponents()
 
 builder.Services.AddBootstrapBlazor();
 
-// Feature services (replace mock implementations with HTTP clients when backend is ready).
+// Feature services (replace mock services with HTTP client implementations when backend is ready).
+builder.Services.AddScoped<ICalendarService, MockCalendarService>();
+builder.Services.AddScoped<IContactService, MockContactService>();
 builder.Services.AddScoped<IDashboardService, MockDashboardService>();
+builder.Services.AddScoped<IFavoritesService, MockFavoritesService>();
+builder.Services.AddScoped<IInboxService, MockInboxService>();
 builder.Services.AddScoped<IInvoiceService, MockInvoiceService>();
+builder.Services.AddScoped<IOrdersService, MockOrdersService>();
+builder.Services.AddScoped<IPricingService, MockPricingService>();
+builder.Services.AddScoped<IProductsService, MockProductsService>();
+builder.Services.AddScoped<IStockService, MockStockService>();
+builder.Services.AddScoped<ITodoService, MockTodoService>();
+builder.Services.AddScoped<IUiElementsService, MockUiElementsService>();
 
 var app = builder.Build();
 

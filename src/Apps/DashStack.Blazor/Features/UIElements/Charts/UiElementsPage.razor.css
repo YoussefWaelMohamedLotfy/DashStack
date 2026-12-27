@@ -1,0 +1,231 @@
+.ds-ui-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.ds-ui-filter-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem;
+    min-height: 56px;
+}
+
+.ds-ui-filter-icon {
+    color: var(--ds-text);
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+}
+
+.ds-ui-filter-label {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--ds-text);
+    white-space: nowrap;
+    margin: 0;
+}
+
+.ds-ui-filter-select {
+    background-color: var(--ds-surface-header);
+    border: 1px solid var(--ds-border-strong);
+    color: var(--ds-text-secondary);
+    font-weight: 600;
+    min-width: 132px;
+}
+
+.ds-ui-filter-reset {
+    color: var(--ds-danger-accent);
+    padding: 0.2rem 0.35rem;
+    font-size: 1rem;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.ds-ui-filter-reset:disabled {
+    color: var(--ds-text-muted);
+    opacity: 0.55;
+}
+
+.ds-ui-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+::deep .ds-ui-section-card {
+    padding: 1.5rem 1.75rem;
+}
+
+::deep .ds-ui-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+::deep .ds-ui-section-title {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--ds-text);
+    margin: 0;
+}
+
+::deep .ds-ui-chart-tile {
+    background-color: var(--ds-surface-header);
+    border: 1px solid var(--ds-border-subtle);
+    border-radius: 12px;
+    padding: 1rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+::deep .ds-ui-tile-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+::deep .ds-ui-tile-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ds-text);
+    margin: 0;
+}
+
+::deep .ds-ui-tile-subtitle {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ds-text-muted);
+}
+
+::deep .ds-ui-bar-wrap {
+    width: 100%;
+}
+
+::deep .ds-ui-bar-svg {
+    width: 100%;
+    height: auto;
+    max-height: 158px;
+    display: block;
+}
+
+::deep .ds-ui-gridline {
+    stroke: var(--ds-chart-grid);
+    stroke-width: 1;
+}
+
+::deep .ds-ui-bar-rect {
+    transition: opacity 0.15s ease;
+}
+
+::deep .ds-ui-bar-rect:hover {
+    opacity: 0.85;
+}
+
+::deep .ds-ui-axis-text {
+    fill: var(--ds-text-muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+::deep .ds-ui-radial-body {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex: 1;
+}
+
+::deep .ds-ui-radial-wrap {
+    width: 118px;
+    flex-shrink: 0;
+}
+
+::deep .ds-ui-radial-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+::deep .ds-ui-pie-slice,
+::deep .ds-ui-donut-arc {
+    transition: opacity 0.15s ease;
+}
+
+::deep .ds-ui-pie-slice:hover,
+::deep .ds-ui-donut-arc:hover {
+    opacity: 0.85;
+}
+
+::deep .ds-ui-donut-value {
+    fill: var(--ds-text);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+::deep .ds-ui-donut-label {
+    fill: var(--ds-text-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+::deep .ds-ui-legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex: 1;
+    min-width: 0;
+}
+
+::deep .ds-ui-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    color: var(--ds-text-secondary);
+}
+
+::deep .ds-ui-legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+::deep .ds-ui-legend-label {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+::deep .ds-ui-legend-value {
+    font-weight: 700;
+    color: var(--ds-text);
+}
+
+@media (max-width: 575.98px) {
+    .ds-ui-filter-bar {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    ::deep .ds-ui-radial-body {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    ::deep .ds-ui-radial-wrap {
+        align-self: center;
+    }
+}
