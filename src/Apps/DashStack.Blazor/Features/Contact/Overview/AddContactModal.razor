@@ -11,12 +11,14 @@
              aria-modal="true"
              aria-labelledby="add-contact-title"
              tabindex="-1"
+             @ref="_dialogRef"
              @onclick:stopPropagation="true">
             <div class="ds-modal-header">
                 <h2 id="add-contact-title" class="ds-modal-title">Add New Contact</h2>
                 <button type="button"
                         class="ds-modal-close"
                         aria-label="Close Add New Contact dialog"
+                        disabled="@IsSaving"
                         @onclick="CloseAsync">
                     <i class="bi bi-x-lg" aria-hidden="true"></i>
                 </button>
@@ -29,8 +31,16 @@
                     <div class="ds-photo-placeholder" aria-hidden="true">
                         <i class="bi bi-camera-fill"></i>
                     </div>
-                    <span class="ds-photo-label">Upload Photo</span>
+                    <span class="ds-photo-label">Photo upload coming soon</span>
                 </div>
+
+                @if (!string.IsNullOrEmpty(ErrorMessage))
+                {
+                    <div class="ds-modal-error" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+                        <span>@ErrorMessage</span>
+                    </div>
+                }
 
                 <div class="row g-4">
                     <div class="col-12 col-md-6">
@@ -38,6 +48,7 @@
                         <InputText id="contact-first-name"
                                    class="form-control ds-form-control"
                                    placeholder="Enter your first name"
+                                   @ref="_firstNameInput"
                                    @bind-Value="Input.FirstName" />
                         <ValidationMessage For="@(() => Input.FirstName)" class="ds-validation-message" />
                     </div>
@@ -95,11 +106,23 @@
                 <div class="ds-modal-actions">
                     <button type="button"
                             class="ds-btn-secondary"
+                            disabled="@IsSaving"
                             @onclick="CloseAsync">
                         Cancel
                     </button>
-                    <button type="submit" class="ds-btn-primary">
-                        Add Now
+                    <button type="submit"
+                            class="ds-btn-primary"
+                            disabled="@IsSaving"
+                            aria-busy="@(IsSaving ? "true" : "false")">
+                        @if (IsSaving)
+                        {
+                            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                            <span>Saving...</span>
+                        }
+                        else
+                        {
+                            <span>Add Now</span>
+                        }
                     </button>
                 </div>
             </EditForm>

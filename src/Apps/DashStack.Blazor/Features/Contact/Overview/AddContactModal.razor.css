@@ -52,12 +52,17 @@
     transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.ds-modal-close:hover,
-.ds-modal-close:focus-visible {
+.ds-modal-close:hover:not(:disabled),
+.ds-modal-close:focus-visible:not(:disabled) {
     background-color: var(--ds-surface-subtle);
     color: var(--ds-text);
     border-color: var(--ds-border-strong);
     outline: none;
+}
+
+.ds-modal-close:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .ds-photo-upload {
@@ -84,7 +89,20 @@
 .ds-photo-label {
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--ds-primary);
+    color: var(--ds-text-muted);
+}
+
+.ds-modal-error {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1rem;
+    margin-bottom: 1.25rem;
+    border-radius: 10px;
+    background-color: var(--ds-danger-soft);
+    color: var(--ds-danger);
+    font-size: 0.875rem;
+    font-weight: 600;
 }
 
 .ds-form-label {
@@ -147,11 +165,16 @@
     transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.ds-btn-primary:hover,
-.ds-btn-primary:focus-visible {
+.ds-btn-primary:hover:not(:disabled),
+.ds-btn-primary:focus-visible:not(:disabled) {
     background-color: var(--ds-primary-hover);
     box-shadow: 0 0 0 3px var(--ds-primary-soft);
     outline: none;
+}
+
+.ds-btn-primary:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
 }
 
 .ds-btn-secondary {
@@ -167,11 +190,16 @@
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.ds-btn-secondary:hover,
-.ds-btn-secondary:focus-visible {
+.ds-btn-secondary:hover:not(:disabled),
+.ds-btn-secondary:focus-visible:not(:disabled) {
     background-color: var(--ds-surface-subtle);
     color: var(--ds-text);
     outline: none;
+}
+
+.ds-btn-secondary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 @media (max-width: 575.98px) {

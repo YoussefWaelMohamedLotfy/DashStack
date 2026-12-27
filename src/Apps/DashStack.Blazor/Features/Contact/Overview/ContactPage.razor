@@ -21,7 +21,19 @@
         </div>
     }
 
-    @if (Contacts is null)
+    @if (!string.IsNullOrEmpty(LoadErrorMessage))
+    {
+        <div class="ds-contact-error" role="alert">
+            <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+            <span>@LoadErrorMessage</span>
+            <button type="button"
+                    class="ds-retry-btn"
+                    @onclick="LoadContactsAsync">
+                Retry
+            </button>
+        </div>
+    }
+    else if (Contacts is null)
     {
         <div class="ds-card p-4 text-center text-secondary">
             <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
@@ -47,6 +59,8 @@
     }
 
     <AddContactModal IsOpen="@IsAddModalOpen"
+                     IsSaving="@IsSaving"
+                     ErrorMessage="@SaveErrorMessage"
                      OnClose="CloseAddModal"
                      OnSave="SaveContactAsync" />
 </section>

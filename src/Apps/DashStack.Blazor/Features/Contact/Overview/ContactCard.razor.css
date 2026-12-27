@@ -32,41 +32,35 @@
     font-size: 2rem;
     font-weight: 800;
     letter-spacing: 0.04em;
-    color: var(--ds-surface);
-    background: rgba(255, 255, 255, 0.22);
-    border: 2px solid rgba(255, 255, 255, 0.45);
+    color: var(--ds-contact-avatar-fg);
+    background: var(--ds-contact-avatar-bg);
+    border: 2px solid var(--ds-contact-avatar-border);
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
     backdrop-filter: blur(4px);
 }
 
-:global([data-bs-theme="dark"]) .ds-contact-avatar {
-    color: #FFFFFF;
-    background: rgba(15, 23, 42, 0.36);
-    border-color: rgba(255, 255, 255, 0.28);
-}
-
 .ds-contact-accent-blue {
-    background: linear-gradient(135deg, #4880FF 0%, #7BA6FF 100%);
+    background: linear-gradient(135deg, var(--ds-contact-accent-blue-start) 0%, var(--ds-contact-accent-blue-end) 100%);
 }
 
 .ds-contact-accent-purple {
-    background: linear-gradient(135deg, #8280FF 0%, #B388FF 100%);
+    background: linear-gradient(135deg, var(--ds-contact-accent-purple-start) 0%, var(--ds-contact-accent-purple-end) 100%);
 }
 
 .ds-contact-accent-teal {
-    background: linear-gradient(135deg, #00B69B 0%, #4AD991 100%);
+    background: linear-gradient(135deg, var(--ds-contact-accent-teal-start) 0%, var(--ds-contact-accent-teal-end) 100%);
 }
 
 .ds-contact-accent-amber {
-    background: linear-gradient(135deg, #F59E0B 0%, #FCBE2D 100%);
+    background: linear-gradient(135deg, var(--ds-contact-accent-amber-start) 0%, var(--ds-contact-accent-amber-end) 100%);
 }
 
 .ds-contact-accent-rose {
-    background: linear-gradient(135deg, #F93C65 0%, #FF8A65 100%);
+    background: linear-gradient(135deg, var(--ds-contact-accent-rose-start) 0%, var(--ds-contact-accent-rose-end) 100%);
 }
 
 .ds-contact-accent-indigo {
-    background: linear-gradient(135deg, #5B6CFA 0%, #38BDF8 100%);
+    background: linear-gradient(135deg, var(--ds-contact-accent-indigo-start) 0%, var(--ds-contact-accent-indigo-end) 100%);
 }
 
 .ds-contact-body {
@@ -113,14 +107,19 @@
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.ds-contact-message-btn:hover,
-.ds-contact-message-btn:focus-visible {
+.ds-contact-message-btn:hover:not(:disabled),
+.ds-contact-message-btn:focus-visible:not(:disabled) {
     background-color: var(--ds-primary-soft);
     border-color: var(--ds-primary);
     color: var(--ds-primary);
     outline: none;
 }
 
-.ds-contact-message-btn:focus-visible {
+.ds-contact-message-btn:focus-visible:not(:disabled) {
     box-shadow: 0 0 0 3px var(--ds-primary-soft);
+}
+
+.ds-contact-message-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }

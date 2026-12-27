@@ -29,7 +29,7 @@ public partial class MainLayout
         new("Pricing", "#pricing", "bi-gift", NavLinkMatch.Prefix, IsAvailable: false),
         new("Calendar", "#calendar", "bi-calendar3", NavLinkMatch.Prefix, IsAvailable: false),
         new("To-Do", "#todo", "bi-clipboard-check", NavLinkMatch.Prefix, IsAvailable: false),
-        new("Contact", "#contact", "bi-people", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Contact", "/contact", "bi-people", NavLinkMatch.Prefix, IsAvailable: true),
         new("Invoice", "#invoice", "bi-receipt", NavLinkMatch.Prefix, IsAvailable: false),
         new("UI Elements", "#ui-elements", "bi-bar-chart", NavLinkMatch.Prefix, IsAvailable: false),
         new("Team", "#team", "bi-person-badge", NavLinkMatch.Prefix, IsAvailable: false),

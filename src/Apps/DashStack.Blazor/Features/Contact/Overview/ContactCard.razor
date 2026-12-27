@@ -9,11 +9,13 @@
         <h2 class="ds-contact-name">@Contact.FullName</h2>
         <p class="ds-contact-email" title="@Contact.Email">@Contact.Email</p>
 
-        <a class="ds-contact-message-btn"
-           href="/inbox"
-           aria-label="Message @Contact.FullName">
+        <button type="button"
+                class="ds-contact-message-btn"
+                disabled
+                title="Messaging coming soon"
+                aria-label="Message @Contact.FullName (coming soon)">
             <i class="bi bi-envelope" aria-hidden="true"></i>
             <span>Message</span>
-        </a>
+        </button>
     </div>
 </article>
