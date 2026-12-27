@@ -47,7 +47,7 @@ jobs:
         run: tar -czf dashstack-blazor.tar.gz -C ./publish .
 
       - name: Upload deployment artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dashstack-blazor-release
           path: dashstack-blazor.tar.gz
