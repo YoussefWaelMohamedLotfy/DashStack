@@ -1,0 +1,104 @@
+@if (IsOpen)
+{
+    <div class="ds-modal-backdrop" @onclick="HandleBackdropClickAsync" @onkeydown="HandleKeyDownAsync">
+        <div class="ds-card ds-modal-dialog"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="add-team-member-title"
+             tabindex="-1"
+             @onclick:stopPropagation="true">
+            <div class="ds-modal-header">
+                <h2 id="add-team-member-title" class="ds-modal-title">Add Team Member</h2>
+                <button type="button"
+                        class="ds-modal-close"
+                        aria-label="Close modal"
+                        @onclick="CloseAsync">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="ds-photo-placeholder" aria-hidden="true">
+                <div class="ds-photo-circle">
+                    <i class="bi bi-camera-fill"></i>
+                </div>
+                <span class="ds-photo-label">Upload Photo</span>
+            </div>
+
+            <EditForm Model="@_formModel" OnValidSubmit="HandleValidSubmitAsync" class="ds-member-form">
+                <DataAnnotationsValidator />
+
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="member-first-name" class="form-label ds-form-label">First Name</label>
+                        <InputText id="member-first-name"
+                                   class="form-control ds-form-control"
+                                   placeholder="Enter your first name"
+                                   @bind-Value="_formModel.FirstName" />
+                        <ValidationMessage For="@(() => _formModel.FirstName)" />
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="member-last-name" class="form-label ds-form-label">Last Name</label>
+                        <InputText id="member-last-name"
+                                   class="form-control ds-form-control"
+                                   placeholder="Enter your last name"
+                                   @bind-Value="_formModel.LastName" />
+                        <ValidationMessage For="@(() => _formModel.LastName)" />
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="member-email" class="form-label ds-form-label">Your email</label>
+                        <InputText id="member-email"
+                                   type="email"
+                                   class="form-control ds-form-control"
+                                   placeholder="Enter your email"
+                                   @bind-Value="_formModel.Email" />
+                        <ValidationMessage For="@(() => _formModel.Email)" />
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="member-phone" class="form-label ds-form-label">Phone Number</label>
+                        <InputText id="member-phone"
+                                   type="tel"
+                                   class="form-control ds-form-control"
+                                   placeholder="Enter your phone number"
+                                   @bind-Value="_formModel.PhoneNumber" />
+                        <ValidationMessage For="@(() => _formModel.PhoneNumber)" />
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="member-position" class="form-label ds-form-label">Position</label>
+                        <InputSelect id="member-position"
+                                     class="form-select ds-form-control"
+                                     @bind-Value="_formModel.Position">
+                            <option value="">Select position</option>
+                            @foreach (var position in Positions)
+                            {
+                                <option value="@position">@position</option>
+                            }
+                        </InputSelect>
+                        <ValidationMessage For="@(() => _formModel.Position)" />
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="member-gender" class="form-label ds-form-label">Gender</label>
+                        <InputSelect id="member-gender"
+                                     class="form-select ds-form-control"
+                                     @bind-Value="_formModel.Gender">
+                            <option value="">Select gender</option>
+                            @foreach (var gender in GenderOptions)
+                            {
+                                <option value="@gender">@gender</option>
+                            }
+                        </InputSelect>
+                        <ValidationMessage For="@(() => _formModel.Gender)" />
+                    </div>
+                </div>
+
+                <div class="ds-modal-actions">
+                    <button type="submit" class="btn ds-primary-btn ds-submit-btn">Add Now</button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+}
