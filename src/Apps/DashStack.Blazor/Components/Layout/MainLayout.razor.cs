@@ -39,7 +39,7 @@ public partial class MainLayout
         new("Invoice", "#invoice", "bi-receipt", NavLinkMatch.Prefix, IsAvailable: false),
         new("UI Elements", "#ui-elements", "bi-bar-chart", NavLinkMatch.Prefix, IsAvailable: false),
         new("Team", "#team", "bi-person-badge", NavLinkMatch.Prefix, IsAvailable: false),
-        new("Table", "#table", "bi-table", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Table", "/table", "bi-table", NavLinkMatch.Prefix, IsAvailable: true),
     ];
 
     private static readonly NavMenuItem[] FooterNavItems =
