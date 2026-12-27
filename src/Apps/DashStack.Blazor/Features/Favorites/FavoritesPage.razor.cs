@@ -9,7 +9,7 @@ using Microsoft.JSInterop;
 
 namespace DashStack.Blazor.Features.Favorites;
 
-public partial class FavoritesPage : IDisposable
+public partial class FavoritesPage : IDisposable, IAsyncDisposable
 {
     private readonly Lock _lifecycleLock = new();
     private CancellationTokenSource? _loadCts;
@@ -21,6 +21,7 @@ public partial class FavoritesPage : IDisposable
     private ElementReference _editDialogRef;
     private bool _pendingFocusTrap;
     private bool _pendingFocusRestore;
+    private bool _modalOpened;
 
     [Inject]
     private IFavoritesService FavoritesService { get; set; } = default!;
@@ -53,11 +54,29 @@ public partial class FavoritesPage : IDisposable
         if (_pendingFocusTrap && EditingProduct is not null)
         {
             _pendingFocusTrap = false;
-            await InvokeModalInteropAsync("dashStackModal.open", _editDialogRef);
+            var shouldOpen = false;
+            lock (_lifecycleLock)
+            {
+                if (!_disposed)
+                {
+                    _modalOpened = true;
+                    shouldOpen = true;
+                }
+            }
+
+            if (shouldOpen)
+            {
+                await InvokeModalInteropAsync("dashStackModal.open", _editDialogRef);
+            }
         }
         else if (_pendingFocusRestore && EditingProduct is null)
         {
             _pendingFocusRestore = false;
+            lock (_lifecycleLock)
+            {
+                _modalOpened = false;
+            }
+
             await InvokeModalInteropAsync("dashStackModal.close");
         }
     }
@@ -215,7 +234,11 @@ public partial class FavoritesPage : IDisposable
             return;
         }
 
-        if (!decimal.TryParse(EditPriceInput, NumberStyles.Number, CultureInfo.InvariantCulture, out var price))
+        const NumberStyles priceNumberStyles = NumberStyles.AllowLeadingSign
+            | NumberStyles.AllowDecimalPoint
+            | NumberStyles.AllowLeadingWhite
+            | NumberStyles.AllowTrailingWhite;
+        if (!decimal.TryParse(EditPriceInput, priceNumberStyles, CultureInfo.InvariantCulture, out var price))
         {
             EditError = "Price must be a valid number.";
             return;
@@ -236,6 +259,12 @@ public partial class FavoritesPage : IDisposable
         {
             await RunMutationAsync(async token =>
             {
+                if (EditingProduct is null ||
+                    !string.Equals(EditingProduct.Id, productId, StringComparison.Ordinal))
+                {
+                    return;
+                }
+
                 try
                 {
                     var updated = await FavoritesService.UpdateProductAsync(
@@ -310,7 +339,7 @@ public partial class FavoritesPage : IDisposable
 
         lock (_lifecycleLock)
         {
-            return _disposed ? null : cts.Token;
+            return _disposed || !ReferenceEquals(_loadCts, cts) ? null : cts.Token;
         }
     }
 
@@ -418,6 +447,25 @@ public partial class FavoritesPage : IDisposable
     public void Dispose()
     {
         Dispose(disposing: true);
+        GC.SuppressFinalize(this);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        bool shouldCloseModal;
+        lock (_lifecycleLock)
+        {
+            shouldCloseModal = _modalOpened;
+            _modalOpened = false;
+        }
+
+        Dispose(disposing: true);
+
+        if (shouldCloseModal)
+        {
+            await InvokeModalInteropAsync("dashStackModal.close");
+        }
+
         GC.SuppressFinalize(this);
     }
 

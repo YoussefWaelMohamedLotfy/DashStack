@@ -52,14 +52,29 @@
                 });
             }
 
+            function close() {
+                if (trapHandler) {
+                    document.removeEventListener('keydown', trapHandler);
+                }
+
+                const elementToRestore = previousFocus;
+                activeModal = null;
+                previousFocus = null;
+                trapHandler = null;
+
+                if (elementToRestore && elementToRestore.isConnected && typeof elementToRestore.focus === 'function') {
+                    elementToRestore.focus();
+                }
+            }
+
             return {
                 open: function (modalElement) {
                     if (!modalElement) {
                         return;
                     }
 
-                    if (trapHandler && activeModal) {
-                        activeModal.removeEventListener('keydown', trapHandler);
+                    if (trapHandler) {
+                        document.removeEventListener('keydown', trapHandler);
                     }
 
                     if (!activeModal || !activeModal.contains(document.activeElement)) {
@@ -69,6 +84,11 @@
                     activeModal = modalElement;
                     trapHandler = function (event) {
                         if (event.key !== 'Tab') {
+                            return;
+                        }
+
+                        if (!modalElement.isConnected) {
+                            close();
                             return;
                         }
 
@@ -92,7 +112,7 @@
                         }
                     };
 
-                    modalElement.addEventListener('keydown', trapHandler);
+                    document.addEventListener('keydown', trapHandler);
 
                     const focusable = getFocusable(modalElement);
                     if (focusable.length > 0) {
@@ -101,20 +121,7 @@
                         modalElement.focus();
                     }
                 },
-                close: function () {
-                    if (trapHandler && activeModal) {
-                        activeModal.removeEventListener('keydown', trapHandler);
-                    }
-
-                    const elementToRestore = previousFocus;
-                    activeModal = null;
-                    previousFocus = null;
-                    trapHandler = null;
-
-                    if (elementToRestore && elementToRestore.isConnected && typeof elementToRestore.focus === 'function') {
-                        elementToRestore.focus();
-                    }
-                }
+                close: close
             };
         })();
     </script>

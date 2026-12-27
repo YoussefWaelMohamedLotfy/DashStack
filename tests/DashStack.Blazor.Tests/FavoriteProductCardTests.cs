@@ -31,6 +31,7 @@ public sealed class FavoriteProductCardTests
         var cut = context.Render<FavoriteProductCard>(parameters => parameters.Add(p => p.Product, product));
 
         await Assert.That(cut.Find(".ds-fav-title").TextContent).IsEqualTo("Apple Watch Series 4");
+        await Assert.That(cut.Find(".ds-fav-title-wrap").ClassList).DoesNotContain("min-w-0");
         await Assert.That(cut.Find(".ds-fav-price").TextContent).IsEqualTo("$120.00");
         await Assert.That(cut.FindAll(".ds-fav-star-filled").Count).IsEqualTo(4);
         await Assert.That(cut.FindAll(".ds-fav-star-empty").Count).IsEqualTo(1);

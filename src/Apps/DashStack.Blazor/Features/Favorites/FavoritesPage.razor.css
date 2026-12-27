@@ -187,6 +187,10 @@
     flex: 1 1 auto;
 }
 
+::deep .ds-fav-title-wrap {
+    min-width: 0;
+}
+
 ::deep .ds-fav-title {
     font-size: 1.125rem;
     font-weight: 700;

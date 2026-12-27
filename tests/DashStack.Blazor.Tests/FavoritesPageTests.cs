@@ -121,6 +121,10 @@ public sealed class FavoritesPageTests
         await cut.Find("form").SubmitAsync();
         await Assert.That(cut.Find("[role='alert']").TextContent).IsEqualTo("Price must be a valid number.");
 
+        await cut.Find("#edit-product-price").ChangeAsync(new() { Value = "1,2" });
+        await cut.Find("form").SubmitAsync();
+        await Assert.That(cut.Find("[role='alert']").TextContent).IsEqualTo("Price must be a valid number.");
+
         await cut.Find("#edit-product-price").ChangeAsync(new() { Value = "-12.50" });
         await cut.Find("form").SubmitAsync();
         await Assert.That(cut.Find("[role='alert']").TextContent).IsEqualTo("Price must be zero or greater.");
@@ -275,6 +279,93 @@ public sealed class FavoritesPageTests
 
         await Assert.That(cut.Markup).Contains("Watch Pro");
         await Assert.That(cut.Markup).Contains("$249.50");
+    }
+
+    [Test]
+    public async Task QueuedSaveEditBailsOutWhenEarlierToggleClosesDialog()
+    {
+        await using BunitContext context = new();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        MockFavoritesService inner = new();
+        var toggleStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var releaseToggle = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var updateCalled = false;
+
+        context.Services.AddScoped<IFavoritesService>(_ => new DelegatingFavoritesService(
+            getFavorites: inner.GetFavoritesAsync,
+            toggleFavorite: async (id, token) =>
+            {
+                toggleStarted.TrySetResult();
+                await releaseToggle.Task;
+                return await inner.ToggleFavoriteAsync(id, token);
+            },
+            updateProduct: (id, name, price, token) =>
+            {
+                updateCalled = true;
+                return inner.UpdateProductAsync(id, name, price, token);
+            },
+            restoreDefaults: inner.RestoreDefaultsAsync));
+
+        var cut = context.Render<FavoritesPage>();
+
+        var toggleTask = cut.Find(".ds-fav-heart-btn").ClickAsync();
+        await toggleStarted.Task;
+
+        await cut.Find(".ds-fav-edit-btn").ClickAsync();
+        await cut.Find("#edit-product-name").ChangeAsync(new() { Value = "Stale Edit" });
+        await cut.Find("#edit-product-price").ChangeAsync(new() { Value = "999.00" });
+
+        var saveTask = cut.Find("form").SubmitAsync();
+        releaseToggle.TrySetResult();
+        await Task.WhenAll(toggleTask, saveTask);
+
+        await Assert.That(updateCalled).IsFalse();
+        await Assert.That(cut.Markup).DoesNotContain("Stale Edit");
+        await Assert.That(cut.Find("[role='status']").TextContent).Contains("Removed");
+        await Assert.That(cut.FindAll("[role='dialog']").Count).IsEqualTo(0);
+    }
+
+    [Test]
+    public async Task LoadingIndicatorPlacesStatusRoleOnContainerNotHiddenSpinner()
+    {
+        await using BunitContext context = new();
+        var loadTcs = new TaskCompletionSource<IReadOnlyList<FavoriteProduct>>(TaskCreationOptions.RunContinuationsAsynchronously);
+        MockFavoritesService inner = new();
+
+        context.Services.AddScoped<IFavoritesService>(_ => new DelegatingFavoritesService(
+            getFavorites: _ => loadTcs.Task,
+            toggleFavorite: inner.ToggleFavoriteAsync,
+            updateProduct: inner.UpdateProductAsync,
+            restoreDefaults: inner.RestoreDefaultsAsync));
+
+        var cut = context.Render<FavoritesPage>();
+
+        var statusContainer = cut.Find("[role='status']");
+        await Assert.That(statusContainer.TextContent).Contains("Loading favorites...");
+        await Assert.That(statusContainer.GetAttribute("aria-hidden")).IsNull();
+
+        var spinner = cut.Find(".spinner-border");
+        await Assert.That(spinner.GetAttribute("aria-hidden")).IsEqualTo("true");
+        await Assert.That(spinner.GetAttribute("role")).IsNull();
+
+        loadTcs.TrySetResult([]);
+    }
+
+    [Test]
+    public async Task DisposingWithOpenEditDialogClosesModalInterop()
+    {
+        await using BunitContext context = new();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        context.Services.AddScoped<IFavoritesService, MockFavoritesService>();
+
+        var cut = context.Render<FavoritesPage>();
+        await cut.Find(".ds-fav-edit-btn").ClickAsync();
+
+        await Assert.That(context.JSInterop.Invocations.Count(i => i.Identifier == "dashStackModal.close")).IsEqualTo(0);
+
+        await cut.Instance.DisposeAsync();
+
+        await Assert.That(context.JSInterop.Invocations.Count(i => i.Identifier == "dashStackModal.close")).IsEqualTo(1);
     }
 
     [Test]
