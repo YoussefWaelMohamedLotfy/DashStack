@@ -48,7 +48,9 @@ else
         </div>
     </section>
 
-    <EditProductModal Model="@EditingProduct"
-                      OnSave="HandleSaveProductAsync"
-                      OnCancel="CloseEditModal" />
+    <div>
+        <EditProductModal Model="@EditingProduct"
+                          OnSave="HandleSaveProductAsync"
+                          OnCancel="CloseEditModal" />
+    </div>
 }
