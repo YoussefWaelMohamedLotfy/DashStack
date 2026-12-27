@@ -1,0 +1,66 @@
+@page "/contact"
+
+<PageTitle>Contact - DashStack</PageTitle>
+
+<section class="ds-contact-page" aria-labelledby="contact-page-title">
+    <div class="ds-contact-header">
+        <h1 id="contact-page-title" class="ds-page-title mb-0">Contact</h1>
+        <button type="button"
+                class="ds-add-contact-btn"
+                @onclick="OpenAddModal">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i>
+            <span>Add New Contact</span>
+        </button>
+    </div>
+
+    @if (!string.IsNullOrEmpty(StatusMessage))
+    {
+        <div class="ds-contact-status" role="status" aria-live="polite">
+            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+            <span>@StatusMessage</span>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(LoadErrorMessage))
+    {
+        <div class="ds-contact-error" role="alert">
+            <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+            <span>@LoadErrorMessage</span>
+            <button type="button"
+                    class="ds-retry-btn"
+                    @onclick="LoadContactsAsync">
+                Retry
+            </button>
+        </div>
+    }
+    else if (Contacts is null)
+    {
+        <div class="ds-card p-4 text-center text-secondary">
+            <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+            Loading contacts...
+        </div>
+    }
+    else if (Contacts.Count == 0)
+    {
+        <div class="ds-card p-5 text-center">
+            <p class="text-secondary mb-0">No contacts yet. Click <strong>Add New Contact</strong> to create one.</p>
+        </div>
+    }
+    else
+    {
+        <div class="ds-contact-grid" role="list" aria-label="Contacts">
+            @foreach (var contact in Contacts)
+            {
+                <div role="listitem" @key="contact.Id">
+                    <ContactCard Contact="@contact" />
+                </div>
+            }
+        </div>
+    }
+
+    <AddContactModal IsOpen="@IsAddModalOpen"
+                     IsSaving="@IsSaving"
+                     ErrorMessage="@SaveErrorMessage"
+                     OnClose="CloseAddModal"
+                     OnSave="SaveContactAsync" />
+</section>
