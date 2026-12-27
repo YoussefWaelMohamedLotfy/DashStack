@@ -55,10 +55,20 @@
                     @foreach (var item in FooterNavItems)
                     {
                         <div class="ds-nav-row">
-                            <span class="ds-nav-link ds-nav-disabled" title="Coming soon" aria-disabled="true">
-                                <i class="bi @item.IconClass ds-nav-icon" aria-hidden="true"></i>
-                                <span class="ds-nav-label">@item.Label</span>
-                            </span>
+                            @if (item.IsAvailable)
+                            {
+                                <NavLink href="@item.Href" Match="@item.Match" class="ds-nav-link" @onclick="CloseMobileMenu">
+                                    <i class="bi @item.IconClass ds-nav-icon" aria-hidden="true"></i>
+                                    <span class="ds-nav-label">@item.Label</span>
+                                </NavLink>
+                            }
+                            else
+                            {
+                                <span class="ds-nav-link ds-nav-disabled" title="Coming soon" aria-disabled="true">
+                                    <i class="bi @item.IconClass ds-nav-icon" aria-hidden="true"></i>
+                                    <span class="ds-nav-label">@item.Label</span>
+                                </span>
+                            }
                         </div>
                     }
                 </div>
@@ -125,7 +135,9 @@
             </header>
 
             <main class="ds-content">
-                @Body
+                <CascadingValue Name="ThemeChanged" Value="ThemeChangedCallback" IsFixed="true">
+                    @Body
+                </CascadingValue>
             </main>
         </div>
     </div>

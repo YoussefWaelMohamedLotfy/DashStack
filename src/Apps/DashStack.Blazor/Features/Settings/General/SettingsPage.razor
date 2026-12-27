@@ -9,7 +9,7 @@
     {
         <div class="ds-settings-banner @(IsErrorStatus ? "ds-settings-banner-error" : "ds-settings-banner-success")"
              role="@(IsErrorStatus ? "alert" : "status")"
-             aria-live="polite">
+             aria-live="@(IsErrorStatus ? "assertive" : "polite")">
             <div class="ds-settings-banner-content">
                 <i class="bi @(IsErrorStatus ? "bi-exclamation-circle-fill" : "bi-check-circle-fill")" aria-hidden="true"></i>
                 <span>@StatusMessage</span>
@@ -25,8 +25,8 @@
 
     @if (FormModel is null)
     {
-        <div class="ds-card ds-settings-card p-4 text-center text-secondary">
-            <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+        <div class="ds-card ds-settings-card ds-settings-loading p-4 text-center" role="status">
+            <div class="spinner-border spinner-border-sm me-2" aria-hidden="true"></div>
             Loading settings...
         </div>
     }
@@ -40,8 +40,13 @@
                 <DataAnnotationsValidator />
 
                 <div class="ds-settings-logo-section">
-                    <div class="ds-settings-logo-circle" aria-label="Site logo preview">
-                        @if (!string.IsNullOrWhiteSpace(FormModel.LogoPreviewSource))
+                    @{
+                        var hasLogoPreview = !string.IsNullOrWhiteSpace(FormModel.LogoPreviewSource);
+                    }
+                    <div class="ds-settings-logo-circle"
+                         role="@(hasLogoPreview ? null : "img")"
+                         aria-label="@(hasLogoPreview ? null : "Site logo placeholder")">
+                        @if (hasLogoPreview)
                         {
                             <img src="@FormModel.LogoPreviewSource"
                                  alt="@($"{FormModel.SiteName} logo preview")"
@@ -153,10 +158,10 @@
                 <div class="ds-settings-actions">
                     <button type="submit"
                             class="btn ds-settings-save-btn"
-                            disabled="@IsSaving">
+                            disabled="@(IsSaving || IsUploadingLogo)">
                         @if (IsSaving)
                         {
-                            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
                             <span>Saving...</span>
                         }
                         else
