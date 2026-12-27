@@ -1,0 +1,27 @@
+@page "/table"
+
+<PageTitle>Table - DashStack</PageTitle>
+
+<div class="ds-table-page">
+    <h1 class="ds-page-title">Table</h1>
+
+    <hr class="ds-table-divider" aria-hidden="true" />
+
+    @if (Snapshot is null)
+    {
+        <div class="ds-card p-4 text-center text-secondary">
+            <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+            Loading table data...
+        </div>
+    }
+    else
+    {
+        <OrderListSection Orders="@Snapshot.Orders" />
+
+        <hr class="ds-table-divider" aria-hidden="true" />
+
+        <ProductStockSection Products="@Snapshot.Products"
+                             OnDeleteProduct="DeleteProductAsync"
+                             OnUpdateProduct="UpdateProductAsync" />
+    }
+</div>

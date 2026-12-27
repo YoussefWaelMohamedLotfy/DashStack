@@ -1,0 +1,182 @@
+<section class="ds-card ds-table-card" aria-labelledby="product-stock-heading">
+    <div class="ds-table-header">
+        <h2 id="product-stock-heading" class="ds-table-title">Product Stock</h2>
+        <div class="ds-table-controls">
+            <div class="ds-search-box">
+                <i class="bi bi-search ds-search-icon" aria-hidden="true"></i>
+                <input type="search"
+                       class="form-control form-control-sm ds-search-input"
+                       placeholder="Search product name..."
+                       aria-label="Search products"
+                       value="@SearchQuery"
+                       @oninput="HandleSearchInput" />
+            </div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(FeedbackMessage))
+    {
+        <div class="ds-feedback-banner" role="status" aria-live="polite">
+            <span class="d-inline-flex align-items-center gap-2">
+                <i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i>
+                @FeedbackMessage
+            </span>
+            <button type="button"
+                    class="btn-close btn-sm"
+                    aria-label="Dismiss notification"
+                    @onclick="DismissFeedback"></button>
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table ds-data-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">Image</th>
+                    <th scope="col">Product Name</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Piece</th>
+                    <th scope="col">Available Color</th>
+                    <th scope="col" class="text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var filteredProducts = GetFilteredProducts();
+                }
+                @if (filteredProducts.Count == 0)
+                {
+                    <tr>
+                        <td colspan="7" class="ds-empty-row">No products match your search.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var product in filteredProducts)
+                    {
+                        bool isEditing = string.Equals(EditingProductId, product.Id, StringComparison.Ordinal);
+                        bool isPendingDelete = string.Equals(PendingDeleteProductId, product.Id, StringComparison.Ordinal);
+
+                        <tr>
+                            <td>
+                                <span class="ds-stock-thumb" aria-hidden="true">
+                                    <i class="bi @product.ProductIconClass"></i>
+                                </span>
+                            </td>
+                            <td class="ds-stock-name">
+                                @if (isEditing)
+                                {
+                                    <input type="text"
+                                           class="form-control form-control-sm"
+                                           aria-label="Edit product name"
+                                           @bind="EditName" />
+                                }
+                                else
+                                {
+                                    @product.ProductName
+                                }
+                            </td>
+                            <td>@product.Category</td>
+                            <td>
+                                @if (isEditing)
+                                {
+                                    <input type="number"
+                                           class="form-control form-control-sm"
+                                           min="0"
+                                           step="0.01"
+                                           aria-label="Edit product price"
+                                           @bind="EditPrice" />
+                                }
+                                else
+                                {
+                                    @FormatCurrency(product.Price)
+                                }
+                            </td>
+                            <td>
+                                @if (isEditing)
+                                {
+                                    <input type="number"
+                                           class="form-control form-control-sm"
+                                           min="0"
+                                           step="1"
+                                           aria-label="Edit product pieces"
+                                           @bind="EditPieces" />
+                                }
+                                else
+                                {
+                                    @product.Pieces
+                                }
+                            </td>
+                            <td>
+                                <div class="ds-swatch-list" role="list" aria-label="@GetColorsAriaLabel(product)">
+                                    @foreach (var color in product.AvailableColors)
+                                    {
+                                        <span class="ds-color-swatch"
+                                              role="listitem"
+                                              style="background-color: @color.HexColor;"
+                                              title="@color.Name"
+                                              aria-label="@color.Name"></span>
+                                    }
+                                </div>
+                            </td>
+                            <td class="text-end">
+                                @if (isEditing)
+                                {
+                                    <div class="ds-inline-confirm">
+                                        <button type="button"
+                                                class="btn btn-sm btn-primary"
+                                                aria-label="Save @product.ProductName"
+                                                @onclick="() => SaveEditAsync(product.Id)">
+                                            Save
+                                        </button>
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-secondary"
+                                                aria-label="Cancel editing @product.ProductName"
+                                                @onclick="CancelEdit">
+                                            Cancel
+                                        </button>
+                                    </div>
+                                }
+                                else if (isPendingDelete)
+                                {
+                                    <div class="ds-inline-confirm" role="group" aria-label="Confirm deleting @product.ProductName">
+                                        <button type="button"
+                                                class="btn btn-sm btn-danger"
+                                                aria-label="Confirm delete @product.ProductName"
+                                                @onclick="() => ConfirmDeleteAsync(product)">
+                                            Confirm
+                                        </button>
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-secondary"
+                                                aria-label="Cancel delete @product.ProductName"
+                                                @onclick="CancelDelete">
+                                            Cancel
+                                        </button>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="ds-action-group" role="group" aria-label="Actions for @product.ProductName">
+                                        <button type="button"
+                                                class="ds-action-btn"
+                                                aria-label="Edit @product.ProductName"
+                                                @onclick="() => BeginEdit(product)">
+                                            <i class="bi bi-pencil-square" aria-hidden="true"></i>
+                                        </button>
+                                        <button type="button"
+                                                class="ds-action-btn ds-action-delete"
+                                                aria-label="Delete @product.ProductName"
+                                                @onclick="() => RequestDelete(product.Id)">
+                                            <i class="bi bi-trash3" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
