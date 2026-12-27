@@ -6,9 +6,15 @@ namespace DashStack.Blazor.Components.Layout;
 
 public partial class MainLayout
 {
+    public MainLayout()
+    {
+        ThemeChangedCallback = EventCallback.Factory.Create<bool>(this, HandleThemeChanged);
+    }
+
     [Inject]
     private IJSRuntime JsRuntime { get; set; } = default!;
 
+    private EventCallback<bool> ThemeChangedCallback { get; }
     private bool IsSidebarCollapsed { get; set; }
     private bool IsMobileMenuOpen { get; set; }
     private bool IsDarkMode { get; set; }
@@ -38,7 +44,7 @@ public partial class MainLayout
 
     private static readonly NavMenuItem[] FooterNavItems =
     [
-        new("Settings", "#settings", "bi-gear", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Settings", "/settings", "bi-gear", NavLinkMatch.Prefix, IsAvailable: true),
         new("Logout", "#logout", "bi-box-arrow-right", NavLinkMatch.Prefix, IsAvailable: false),
     ];
 
@@ -78,6 +84,11 @@ public partial class MainLayout
     private void CloseMobileMenu()
     {
         IsMobileMenuOpen = false;
+    }
+
+    private void HandleThemeChanged(bool isDarkMode)
+    {
+        IsDarkMode = isDarkMode;
     }
 
     private async Task ToggleThemeAsync()
