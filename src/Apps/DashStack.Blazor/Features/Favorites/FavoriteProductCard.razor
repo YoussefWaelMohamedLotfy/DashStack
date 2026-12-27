@@ -48,7 +48,9 @@
             </button>
         </div>
 
-        <div class="ds-fav-rating" aria-label="@($"Rated {ClampedRating} out of 5 stars from {Product.ReviewCount} reviews")">
+        <div class="ds-fav-rating"
+             role="img"
+             aria-label="@($"Rated {ClampedRating} out of 5 stars from {Product.ReviewCount} reviews")">
             @for (var star = 1; star <= MaxStars; star++)
             {
                 <i class="bi bi-star-fill @(star <= ClampedRating ? "ds-fav-star-filled" : "ds-fav-star-empty")"

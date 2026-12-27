@@ -1,26 +1,45 @@
+using System.Globalization;
+
 using DashStack.Blazor.Features.Favorites.Models;
 using DashStack.Blazor.Features.Favorites.Services;
 
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Web;
+using Microsoft.JSInterop;
 
 namespace DashStack.Blazor.Features.Favorites;
 
 public partial class FavoritesPage : IDisposable
 {
+    private readonly Lock _lifecycleLock = new();
     private CancellationTokenSource? _loadCts;
+    private CancellationTokenSource? _disposeCts = new();
+    private Task _mutationQueue = Task.CompletedTask;
+    private long _stateVersion;
+    private bool _disposed;
+
+    private ElementReference _editDialogRef;
+    private bool _pendingFocusTrap;
+    private bool _pendingFocusRestore;
 
     [Inject]
     private IFavoritesService FavoritesService { get; set; } = default!;
 
+    [Inject]
+    private IJSRuntime JsRuntime { get; set; } = default!;
+
     private IReadOnlyList<FavoriteProduct> AllProducts { get; set; } = [];
     private IReadOnlyList<FavoriteProduct> VisibleFavorites { get; set; } = [];
     private bool IsLoaded { get; set; }
+    private bool LoadFailed { get; set; }
     private string? StatusMessage { get; set; }
+    private bool IsStatusError { get; set; }
 
     private FavoriteProduct? EditingProduct { get; set; }
     private string EditName { get; set; } = string.Empty;
-    private decimal EditPrice { get; set; }
+    private string EditPriceInput { get; set; } = string.Empty;
     private string? EditError { get; set; }
+    private bool IsSaving { get; set; }
 
     private int RemovedCount => AllProducts.Count - VisibleFavorites.Count;
 
@@ -29,104 +48,163 @@ public partial class FavoritesPage : IDisposable
         await LoadFavoritesAsync();
     }
 
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_pendingFocusTrap && EditingProduct is not null)
+        {
+            _pendingFocusTrap = false;
+            await InvokeModalInteropAsync("dashStackModal.open", _editDialogRef);
+        }
+        else if (_pendingFocusRestore && EditingProduct is null)
+        {
+            _pendingFocusRestore = false;
+            await InvokeModalInteropAsync("dashStackModal.close");
+        }
+    }
+
     private async Task LoadFavoritesAsync()
     {
-        var token = await BeginOperationAsync();
-        if (token.IsCancellationRequested)
+        var token = await BeginReadAsync();
+        if (token is null || token.Value.IsCancellationRequested)
         {
             return;
         }
 
+        var loadVersion = Volatile.Read(ref _stateVersion);
         try
         {
-            var products = await FavoritesService.GetFavoritesAsync(token);
-            if (!token.IsCancellationRequested)
+            var products = await FavoritesService.GetFavoritesAsync(token.Value);
+            if (!token.Value.IsCancellationRequested && Volatile.Read(ref _stateVersion) == loadVersion)
             {
                 SetProducts(products);
+                LoadFailed = false;
+                if (IsStatusError)
+                {
+                    SetStatus(null, isError: false);
+                }
+
                 IsLoaded = true;
             }
         }
-        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        catch (OperationCanceledException) when (token.Value.IsCancellationRequested)
         {
-            // Superseded by a newer request or component disposal.
+            // Superseded by a newer read or component disposal.
+        }
+        catch (Exception ex) when (IsServiceException(ex))
+        {
+            if (!token.Value.IsCancellationRequested && Volatile.Read(ref _stateVersion) == loadVersion)
+            {
+                LoadFailed = true;
+                SetStatus("Unable to load favorites. Please try again.", isError: true);
+                IsLoaded = true;
+            }
         }
     }
 
-    private async Task ToggleFavoriteAsync(string productId)
-    {
-        var token = await BeginOperationAsync();
-        if (token.IsCancellationRequested)
+    private Task ToggleFavoriteAsync(string productId) =>
+        RunMutationAsync(async token =>
         {
-            return;
-        }
-
-        try
-        {
-            var updated = await FavoritesService.ToggleFavoriteAsync(productId, token);
-            if (token.IsCancellationRequested)
+            try
             {
-                return;
+                var updated = await FavoritesService.ToggleFavoriteAsync(productId, token);
+                if (token.IsCancellationRequested)
+                {
+                    return;
+                }
+
+                Interlocked.Increment(ref _stateVersion);
+                SetProducts(ReplaceProduct(AllProducts, updated));
+                SetStatus(
+                    updated.IsFavorite
+                        ? $"Restored {updated.Name} to favorites."
+                        : $"Removed {updated.Name} from favorites.",
+                    isError: false);
+
+                if (EditingProduct is not null && string.Equals(EditingProduct.Id, productId, StringComparison.Ordinal))
+                {
+                    CloseEditDialog();
+                }
             }
-
-            SetProducts(ReplaceProduct(AllProducts, updated));
-            StatusMessage = updated.IsFavorite
-                ? $"Restored {updated.Name} to favorites."
-                : $"Removed {updated.Name} from favorites.";
-
-            if (EditingProduct is not null && string.Equals(EditingProduct.Id, productId, StringComparison.Ordinal))
+            catch (OperationCanceledException) when (token.IsCancellationRequested)
             {
-                CloseEditDialog();
+                // Component was disposed while the mutation was in flight.
             }
-        }
-        catch (OperationCanceledException) when (token.IsCancellationRequested)
-        {
-            // Superseded by a newer request or component disposal.
-        }
-    }
-
-    private async Task RestoreDefaultsAsync()
-    {
-        var token = await BeginOperationAsync();
-        if (token.IsCancellationRequested)
-        {
-            return;
-        }
-
-        try
-        {
-            var restored = await FavoritesService.RestoreDefaultsAsync(token);
-            if (!token.IsCancellationRequested)
+            catch (Exception ex) when (IsServiceException(ex))
             {
-                SetProducts(restored);
-                StatusMessage = "Default favorites restored.";
-                CloseEditDialog();
+                if (!token.IsCancellationRequested)
+                {
+                    SetStatus(
+                        ex is KeyNotFoundException
+                            ? "This product is no longer available."
+                            : "Unable to update favorite status. Please try again.",
+                        isError: true);
+                }
             }
-        }
-        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        });
+
+    private Task RestoreDefaultsAsync() =>
+        RunMutationAsync(async token =>
         {
-            // Superseded by a newer request or component disposal.
-        }
-    }
+            try
+            {
+                var restored = await FavoritesService.RestoreDefaultsAsync(token);
+                if (!token.IsCancellationRequested)
+                {
+                    Interlocked.Increment(ref _stateVersion);
+                    SetProducts(restored);
+                    LoadFailed = false;
+                    SetStatus("Default favorites restored.", isError: false);
+                    CloseEditDialog();
+                }
+            }
+            catch (OperationCanceledException) when (token.IsCancellationRequested)
+            {
+                // Component was disposed while the mutation was in flight.
+            }
+            catch (Exception ex) when (IsServiceException(ex))
+            {
+                if (!token.IsCancellationRequested)
+                {
+                    SetStatus("Unable to restore default favorites. Please try again.", isError: true);
+                }
+            }
+        });
 
     private void OpenEditDialog(FavoriteProduct product)
     {
         EditingProduct = product;
         EditName = product.Name;
-        EditPrice = product.Price;
+        EditPriceInput = product.Price.ToString("0.00", CultureInfo.InvariantCulture);
         EditError = null;
+        _pendingFocusRestore = false;
+        _pendingFocusTrap = true;
     }
 
     private void CloseEditDialog()
     {
+        var wasOpen = EditingProduct is not null;
         EditingProduct = null;
         EditName = string.Empty;
-        EditPrice = 0m;
+        EditPriceInput = string.Empty;
         EditError = null;
+        _pendingFocusTrap = false;
+        if (wasOpen)
+        {
+            _pendingFocusRestore = true;
+        }
+    }
+
+    private void HandleDialogKeyDown(KeyboardEventArgs args)
+    {
+        if (string.Equals(args.Key, "Escape", StringComparison.Ordinal))
+        {
+            CloseEditDialog();
+        }
     }
 
     private async Task SaveEditAsync()
     {
-        if (EditingProduct is null)
+        if (IsSaving || EditingProduct is null)
         {
             return;
         }
@@ -137,51 +215,159 @@ public partial class FavoritesPage : IDisposable
             return;
         }
 
-        if (EditPrice < 0m)
+        if (!decimal.TryParse(EditPriceInput, NumberStyles.Number, CultureInfo.InvariantCulture, out var price))
+        {
+            EditError = "Price must be a valid number.";
+            return;
+        }
+
+        if (price < 0m)
         {
             EditError = "Price must be zero or greater.";
             return;
         }
 
-        var token = await BeginOperationAsync();
-        if (token.IsCancellationRequested)
+        var productId = EditingProduct.Id;
+        var name = EditName;
+
+        EditError = null;
+        IsSaving = true;
+        try
         {
-            return;
+            await RunMutationAsync(async token =>
+            {
+                try
+                {
+                    var updated = await FavoritesService.UpdateProductAsync(
+                        productId,
+                        name,
+                        price,
+                        token);
+
+                    if (!token.IsCancellationRequested)
+                    {
+                        Interlocked.Increment(ref _stateVersion);
+                        SetProducts(ReplaceProduct(AllProducts, updated));
+                        SetStatus($"Updated {updated.Name}.", isError: false);
+                        if (EditingProduct is not null &&
+                            string.Equals(EditingProduct.Id, productId, StringComparison.Ordinal))
+                        {
+                            CloseEditDialog();
+                        }
+                    }
+                }
+                catch (OperationCanceledException) when (token.IsCancellationRequested)
+                {
+                    // Component was disposed while the mutation was in flight.
+                }
+                catch (Exception ex) when (IsServiceException(ex))
+                {
+                    if (!token.IsCancellationRequested)
+                    {
+                        EditError = ex switch
+                        {
+                            KeyNotFoundException => "This product is no longer available.",
+                            ArgumentException => ex.Message,
+                            _ => "Unable to save product changes. Please try again.",
+                        };
+                    }
+                }
+            });
+        }
+        finally
+        {
+            IsSaving = false;
+        }
+    }
+
+    private async Task<CancellationToken?> BeginReadAsync()
+    {
+        CancellationTokenSource cts;
+        CancellationTokenSource? previousCts;
+        lock (_lifecycleLock)
+        {
+            if (_disposed)
+            {
+                return null;
+            }
+
+            cts = new CancellationTokenSource();
+            previousCts = _loadCts;
+            _loadCts = cts;
+        }
+
+        if (previousCts is not null)
+        {
+            try
+            {
+                await previousCts.CancelAsync();
+            }
+            finally
+            {
+                previousCts.Dispose();
+            }
+        }
+
+        lock (_lifecycleLock)
+        {
+            return _disposed ? null : cts.Token;
+        }
+    }
+
+    private async Task RunMutationAsync(Func<CancellationToken, Task> mutation)
+    {
+        Task previous;
+        TaskCompletionSource completion;
+        CancellationToken token;
+        lock (_lifecycleLock)
+        {
+            if (_disposed || _disposeCts is null)
+            {
+                return;
+            }
+
+            token = _disposeCts.Token;
+            previous = _mutationQueue;
+            completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            _mutationQueue = completion.Task;
         }
 
         try
         {
-            var updated = await FavoritesService.UpdateProductAsync(
-                EditingProduct.Id,
-                EditName,
-                EditPrice,
-                token);
-
-            if (!token.IsCancellationRequested)
+            await previous;
+            if (token.IsCancellationRequested)
             {
-                SetProducts(ReplaceProduct(AllProducts, updated));
-                StatusMessage = $"Updated {updated.Name}.";
-                CloseEditDialog();
+                return;
             }
+
+            await mutation(token);
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
-            // Superseded by a newer request or component disposal.
+            // Component was disposed while the mutation was queued or in flight.
+        }
+        finally
+        {
+            completion.TrySetResult();
         }
     }
 
-    private async Task<CancellationToken> BeginOperationAsync()
+    private async Task InvokeModalInteropAsync(string identifier, params object?[] args)
     {
-        var cts = new CancellationTokenSource();
-        var token = cts.Token;
-        var previousCts = Interlocked.Exchange(ref _loadCts, cts);
-        if (previousCts is not null)
+        try
         {
-            await previousCts.CancelAsync();
-            previousCts.Dispose();
+            await JsRuntime.InvokeVoidAsync(identifier, args);
         }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)
+        {
+            // Ignore interop failures during circuit teardown or restricted browser environments.
+        }
+    }
 
-        return token;
+    private void SetStatus(string? message, bool isError)
+    {
+        StatusMessage = message;
+        IsStatusError = isError;
     }
 
     private void SetProducts(IReadOnlyList<FavoriteProduct> products)
@@ -189,6 +375,13 @@ public partial class FavoritesPage : IDisposable
         AllProducts = products;
         VisibleFavorites = [.. products.Where(product => product.IsFavorite)];
     }
+
+    private static bool IsServiceException(Exception ex) =>
+        ex is KeyNotFoundException
+            or ArgumentException
+            or HttpRequestException
+            or InvalidOperationException
+            or TimeoutException;
 
     private static FavoriteProduct[] ReplaceProduct(
         IReadOnlyList<FavoriteProduct> products,
@@ -205,6 +398,23 @@ public partial class FavoritesPage : IDisposable
         return next;
     }
 
+    private static void CancelAndDispose(CancellationTokenSource? cts)
+    {
+        if (cts is null)
+        {
+            return;
+        }
+
+        try
+        {
+            cts.Cancel();
+        }
+        finally
+        {
+            cts.Dispose();
+        }
+    }
+
     public void Dispose()
     {
         Dispose(disposing: true);
@@ -218,13 +428,23 @@ public partial class FavoritesPage : IDisposable
             return;
         }
 
-        var cts = Interlocked.Exchange(ref _loadCts, null);
-        if (cts is null)
+        CancellationTokenSource? loadCts;
+        CancellationTokenSource? disposeCts;
+        lock (_lifecycleLock)
         {
-            return;
+            if (_disposed)
+            {
+                return;
+            }
+
+            _disposed = true;
+            loadCts = _loadCts;
+            _loadCts = null;
+            disposeCts = _disposeCts;
+            _disposeCts = null;
         }
 
-        cts.Cancel();
-        cts.Dispose();
+        CancelAndDispose(loadCts);
+        CancelAndDispose(disposeCts);
     }
 }

@@ -26,8 +26,10 @@
 
 @if (!string.IsNullOrEmpty(StatusMessage))
 {
-    <div class="ds-fav-status" role="status" aria-live="polite">
-        <i class="bi bi-info-circle me-2" aria-hidden="true"></i>
+    <div class="ds-fav-status @(IsStatusError ? "ds-fav-status-error" : string.Empty)"
+         role="@(IsStatusError ? "alert" : "status")"
+         aria-live="@(IsStatusError ? "assertive" : "polite")">
+        <i class="bi @(IsStatusError ? "bi-exclamation-triangle" : "bi-info-circle") me-2" aria-hidden="true"></i>
         <span>@StatusMessage</span>
     </div>
 }
@@ -38,6 +40,24 @@
         <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
         Loading favorites...
     </div>
+}
+else if (LoadFailed && AllProducts.Count == 0)
+{
+    <section class="ds-card ds-fav-empty" aria-label="Failed to load favorites">
+        <div class="ds-fav-empty-icon" aria-hidden="true">
+            <i class="bi bi-exclamation-triangle"></i>
+        </div>
+        <h2 class="ds-fav-empty-title">Unable to load favorites</h2>
+        <p class="ds-fav-empty-text">
+            Something went wrong while fetching your favorite products. Please try again.
+        </p>
+        <button type="button"
+                class="btn btn-primary ds-fav-empty-btn"
+                @onclick="LoadFavoritesAsync">
+            <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>
+            Retry
+        </button>
+    </section>
 }
 else if (VisibleFavorites.Count == 0)
 {
@@ -78,16 +98,19 @@ else
              role="dialog"
              aria-modal="true"
              aria-labelledby="edit-favorite-title"
+             tabindex="-1"
+             @ref="_editDialogRef"
+             @onkeydown="HandleDialogKeyDown"
              @onclick:stopPropagation="true">
             <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
                 <h2 id="edit-favorite-title" class="ds-fav-modal-title mb-0">Edit Product</h2>
                 <button type="button"
-                        class="btn-close ds-fav-close-btn"
+                        class="btn-close"
                         aria-label="Close edit product dialog"
                         @onclick="CloseEditDialog"></button>
             </div>
 
-            <form @onsubmit="SaveEditAsync" @onsubmit:preventDefault="true">
+            <form novalidate @onsubmit="SaveEditAsync" @onsubmit:preventDefault="true">
                 <div class="mb-3">
                     <label for="edit-product-name" class="form-label ds-fav-label">Product Name</label>
                     <input id="edit-product-name"
@@ -104,7 +127,7 @@ else
                            step="0.01"
                            min="0"
                            class="form-control ds-fav-input"
-                           @bind="EditPrice"
+                           @bind="EditPriceInput"
                            required />
                 </div>
 
@@ -115,7 +138,9 @@ else
 
                 <div class="d-flex justify-content-end gap-2">
                     <button type="button" class="btn ds-fav-cancel-btn" @onclick="CloseEditDialog">Cancel</button>
-                    <button type="submit" class="btn btn-primary ds-fav-save-btn">Save Changes</button>
+                    <button type="submit" class="btn btn-primary ds-fav-save-btn" disabled="@IsSaving">
+                        @(IsSaving ? "Saving..." : "Save Changes")
+                    </button>
                 </div>
             </form>
         </div>

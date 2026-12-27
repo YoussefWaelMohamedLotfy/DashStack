@@ -78,4 +78,62 @@ public sealed class FavoriteProductCardTests
         await Assert.That(toggledId).IsEqualTo("sample-watch");
         await Assert.That(editedProduct).IsEqualTo(product);
     }
+
+    [Test]
+    public async Task RatingContainerHasImgRoleAndAccessibleLabel()
+    {
+        await using BunitContext context = new();
+        var product = CreateSampleProduct(rating: 4);
+
+        var cut = context.Render<FavoriteProductCard>(parameters => parameters.Add(p => p.Product, product));
+
+        var rating = cut.Find(".ds-fav-rating");
+        await Assert.That(rating.GetAttribute("role")).IsEqualTo("img");
+        await Assert.That(rating.GetAttribute("aria-label")).IsEqualTo("Rated 4 out of 5 stars from 131 reviews");
+    }
+
+    [Test]
+    public async Task EmptySlidesRendersFallbackAndHidesCarouselControls()
+    {
+        await using BunitContext context = new();
+        var product = CreateSampleProduct() with { Slides = [] };
+
+        var cut = context.Render<FavoriteProductCard>(parameters => parameters.Add(p => p.Product, product));
+
+        await Assert.That(cut.Find(".ds-fav-slide-label").TextContent).IsEqualTo("Preview");
+        await Assert.That(cut.FindAll(".ds-fav-carousel-btn").Count).IsEqualTo(0);
+        await Assert.That(cut.FindAll(".ds-fav-slide-dots").Count).IsEqualTo(0);
+    }
+
+    [Test]
+    public async Task SingleSlideHidesCarouselArrowsAndDots()
+    {
+        await using BunitContext context = new();
+        var product = CreateSampleProduct() with
+        {
+            Slides = [new("Only View", "bi-smartwatch", "ds-slide-blue")],
+        };
+
+        var cut = context.Render<FavoriteProductCard>(parameters => parameters.Add(p => p.Product, product));
+
+        await Assert.That(cut.Find(".ds-fav-slide-label").TextContent).IsEqualTo("Only View");
+        await Assert.That(cut.FindAll(".ds-fav-carousel-btn").Count).IsEqualTo(0);
+        await Assert.That(cut.FindAll(".ds-fav-slide-dots").Count).IsEqualTo(0);
+    }
+
+    [Test]
+    [Arguments(-3, 0, 5)]
+    [Arguments(8, 5, 0)]
+    public async Task OutOfRangeRatingsAreClamped(int rawRating, int expectedFilled, int expectedEmpty)
+    {
+        await using BunitContext context = new();
+        var product = CreateSampleProduct(rating: rawRating);
+
+        var cut = context.Render<FavoriteProductCard>(parameters => parameters.Add(p => p.Product, product));
+
+        await Assert.That(cut.FindAll(".ds-fav-star-filled").Count).IsEqualTo(expectedFilled);
+        await Assert.That(cut.FindAll(".ds-fav-star-empty").Count).IsEqualTo(expectedEmpty);
+        await Assert.That(cut.Find(".ds-fav-rating").GetAttribute("aria-label"))
+            .IsEqualTo($"Rated {expectedFilled} out of 5 stars from 131 reviews");
+    }
 }

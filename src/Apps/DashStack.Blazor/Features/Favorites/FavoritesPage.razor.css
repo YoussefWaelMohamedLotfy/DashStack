@@ -25,6 +25,11 @@
     font-weight: 600;
 }
 
+.ds-fav-status-error {
+    background-color: var(--ds-danger-soft);
+    color: var(--ds-text);
+}
+
 .ds-fav-restore-btn {
     background-color: var(--ds-primary-soft);
     border: 1px solid var(--ds-border-subtle);
@@ -373,8 +378,4 @@
     color: var(--ds-danger);
     font-size: 0.875rem;
     font-weight: 600;
-}
-
-:global([data-bs-theme="dark"]) .ds-fav-close-btn {
-    filter: invert(1) grayscale(100%) brightness(200%);
 }
