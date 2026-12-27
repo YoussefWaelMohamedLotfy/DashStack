@@ -1,0 +1,171 @@
+@page "/inbox"
+@using DashStack.Blazor.Features.Inbox.Models
+
+<PageTitle>Inbox - DashStack</PageTitle>
+
+<h1 class="ds-page-title">Inbox</h1>
+
+<div class="ds-inbox-layout">
+    <InboxSidebar Folders="@Folders"
+                  Labels="@Labels"
+                  SelectedFolder="@SelectedFolder"
+                  SelectedLabel="@SelectedLabel"
+                  OnFolderSelected="SelectFolderAsync"
+                  OnLabelSelected="SelectLabelAsync"
+                  OnComposeClicked="OpenCompose" />
+
+    <div class="ds-inbox-content-column">
+        @if (!string.IsNullOrEmpty(StatusNotice))
+        {
+            <div class="ds-inbox-notice" role="status" aria-live="polite">
+                <span>@StatusNotice</span>
+                <button type="button"
+                        class="btn ds-inbox-notice-close"
+                        aria-label="Dismiss notification"
+                        @onclick="DismissNotice">
+                    <i class="bi bi-x" aria-hidden="true"></i>
+                </button>
+            </div>
+        }
+
+        <section class="ds-card ds-inbox-main" aria-label="Messages">
+            @if (SelectedMessage is not null)
+            {
+                <InboxMessageDetail Message="@SelectedMessage"
+                                    OnBack="CloseDetail"
+                                    OnToggleStar="ToggleStarAsync"
+                                    OnArchive="ArchiveSingleAsync"
+                                    OnDelete="DeleteSingleAsync"
+                                    OnSendReply="SendReplyAsync" />
+            }
+            else
+            {
+                <div class="ds-inbox-toolbar">
+                    <div class="ds-inbox-search">
+                        <i class="bi bi-search ds-inbox-search-icon" aria-hidden="true"></i>
+                        <input type="search"
+                               class="form-control ds-inbox-search-input"
+                               placeholder="Search mail"
+                               aria-label="Search mail"
+                               value="@SearchQuery"
+                               @oninput="OnSearchInputAsync" />
+                    </div>
+
+                    <div class="ds-inbox-toolbar-actions" role="group" aria-label="Message actions">
+                        <div class="form-check mb-0 me-1" title="Select all visible messages">
+                            <input type="checkbox"
+                                   class="form-check-input ds-inbox-checkbox"
+                                   aria-label="Select all visible messages"
+                                   checked="@AreAllVisibleSelected"
+                                   @onchange="ToggleSelectAll" />
+                        </div>
+                        <button type="button"
+                                class="btn ds-inbox-action-btn"
+                                title="Archive selected"
+                                aria-label="Archive selected messages"
+                                disabled="@(SelectedIds.Count == 0)"
+                                @onclick="ArchiveSelectedAsync">
+                            <i class="bi bi-archive" aria-hidden="true"></i>
+                        </button>
+                        <button type="button"
+                                class="btn ds-inbox-action-btn"
+                                title="Mark selected as read"
+                                aria-label="Mark selected messages as read"
+                                disabled="@(SelectedIds.Count == 0)"
+                                @onclick="MarkSelectedReadAsync">
+                            <i class="bi bi-info-circle" aria-hidden="true"></i>
+                        </button>
+                        <button type="button"
+                                class="btn ds-inbox-action-btn ds-inbox-icon-danger"
+                                title="Delete selected"
+                                aria-label="Delete selected messages"
+                                disabled="@(SelectedIds.Count == 0)"
+                                @onclick="DeleteSelectedAsync">
+                            <i class="bi bi-trash3" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+
+                @if (IsLoading)
+                {
+                    <div class="ds-inbox-empty">
+                        <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+                        Loading messages...
+                    </div>
+                }
+                else if (Messages.Count == 0)
+                {
+                    <div class="ds-inbox-empty">
+                        <i class="bi bi-envelope-open ds-inbox-empty-icon" aria-hidden="true"></i>
+                        <p class="mb-0">No messages match your current view.</p>
+                    </div>
+                }
+                else
+                {
+                    <ul class="ds-inbox-list" aria-label="Message list">
+                        @foreach (var message in Messages)
+                        {
+                            var isChecked = SelectedIds.Contains(message.Id);
+                            <li class="ds-inbox-row @(!message.IsRead ? "is-unread" : string.Empty) @(isChecked ? "is-selected" : string.Empty)">
+                                <div class="ds-inbox-row-controls">
+                                    <input type="checkbox"
+                                           class="form-check-input ds-inbox-checkbox"
+                                           aria-label="Select message from @message.SenderName"
+                                           checked="@isChecked"
+                                           @onchange="e => ToggleMessageSelection(message.Id, e.Value is true)" />
+
+                                    <button type="button"
+                                            class="btn ds-inbox-star-btn @(message.IsStarred ? "is-starred" : string.Empty)"
+                                            aria-label="@(message.IsStarred ? $"Unstar message from {message.SenderName}" : $"Star message from {message.SenderName}")"
+                                            aria-pressed="@message.IsStarred"
+                                            @onclick="() => ToggleStarAsync(message.Id)">
+                                        <i class="bi @(message.IsStarred ? "bi-star-fill" : "bi-star")" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+
+                                <button type="button"
+                                        class="ds-inbox-row-open"
+                                        @onclick="() => OpenMessageAsync(message.Id)">
+                                    <span class="ds-inbox-row-sender">@message.SenderName</span>
+                                    <span class="ds-inbox-badge @GetLabelCssClass(message.Label)">@message.Label</span>
+                                    <span class="ds-inbox-row-subject">
+                                        <span class="ds-inbox-row-subject-title">@message.Subject</span>
+                                        <span class="ds-inbox-row-preview"> — @message.Preview</span>
+                                    </span>
+                                    <time class="ds-inbox-row-time">@message.Timestamp</time>
+                                </button>
+                            </li>
+                        }
+                    </ul>
+                }
+            }
+        </section>
+
+        @if (SelectedMessage is null)
+        {
+            <footer class="ds-inbox-pagination" aria-label="Pagination">
+                <span class="ds-inbox-pagination-text">@PaginationSummary</span>
+                <div class="ds-inbox-pager-group" role="group" aria-label="Page navigation">
+                    <button type="button"
+                            class="btn ds-inbox-pager-btn"
+                            aria-label="Previous page"
+                            disabled="@(CurrentPage <= 1)"
+                            @onclick="PreviousPageAsync">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button type="button"
+                            class="btn ds-inbox-pager-btn"
+                            aria-label="Next page"
+                            disabled="@(CurrentPage >= TotalPages)"
+                            @onclick="NextPageAsync">
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </footer>
+        }
+    </div>
+</div>
+
+<ComposeMailModal IsOpen="@IsComposeOpen"
+                  OnClose="CloseCompose"
+                  OnSend="SendComposedMessageAsync" />

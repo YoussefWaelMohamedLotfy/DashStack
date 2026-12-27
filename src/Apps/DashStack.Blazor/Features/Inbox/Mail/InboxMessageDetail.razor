@@ -1,0 +1,109 @@
+@using DashStack.Blazor.Features.Inbox.Models
+
+<article class="ds-inbox-detail" aria-label="Message conversation">
+    <header class="ds-inbox-detail-toolbar">
+        <button type="button"
+                class="btn ds-inbox-icon-btn ds-inbox-back-btn"
+                aria-label="Back to message list"
+                @onclick="OnBack">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            <span class="ms-1">Back</span>
+        </button>
+
+        <div class="ds-inbox-detail-actions">
+            <button type="button"
+                    class="btn ds-inbox-icon-btn @(Message.IsStarred ? "is-starred" : string.Empty)"
+                    aria-label="@(Message.IsStarred ? "Unstar message" : "Star message")"
+                    aria-pressed="@Message.IsStarred"
+                    @onclick="() => OnToggleStar.InvokeAsync(Message.Id)">
+                <i class="bi @(Message.IsStarred ? "bi-star-fill" : "bi-star")" aria-hidden="true"></i>
+            </button>
+            <button type="button"
+                    class="btn ds-inbox-icon-btn"
+                    aria-label="Archive message"
+                    @onclick="() => OnArchive.InvokeAsync(Message.Id)">
+                <i class="bi bi-archive" aria-hidden="true"></i>
+            </button>
+            <button type="button"
+                    class="btn ds-inbox-icon-btn ds-inbox-icon-danger"
+                    aria-label="Delete message"
+                    @onclick="() => OnDelete.InvokeAsync(Message.Id)">
+                <i class="bi bi-trash3" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="ds-inbox-detail-content">
+        <div class="ds-inbox-detail-subject-row">
+            <h2 class="ds-inbox-detail-subject">@Message.Subject</h2>
+            <span class="ds-inbox-badge @GetLabelCssClass(Message.Label)">@Message.Label</span>
+        </div>
+
+        <div class="ds-inbox-sender-card">
+            <div class="ds-inbox-avatar" aria-hidden="true">@GetInitials(Message.SenderName)</div>
+            <div class="ds-inbox-sender-meta">
+                <div class="ds-inbox-sender-line">
+                    <span class="ds-inbox-sender-name">@Message.SenderName</span>
+                    <span class="ds-inbox-sender-email">&lt;@Message.SenderEmail&gt;</span>
+                </div>
+                <div class="ds-inbox-recipient-line">to @Message.RecipientEmail</div>
+            </div>
+            <time class="ds-inbox-detail-time">@Message.Timestamp</time>
+        </div>
+
+        <div class="ds-inbox-message-body">
+            @foreach (var paragraph in GetParagraphs(Message.Body))
+            {
+                <p>@paragraph</p>
+            }
+        </div>
+
+        @if (Message.Replies.Count > 0)
+        {
+            <section class="ds-inbox-thread" aria-label="Replies">
+                @foreach (var reply in Message.Replies)
+                {
+                    <div class="ds-inbox-reply-item">
+                        <div class="ds-inbox-sender-card">
+                            <div class="ds-inbox-avatar ds-inbox-avatar-sm" aria-hidden="true">@GetInitials(reply.AuthorName)</div>
+                            <div class="ds-inbox-sender-meta">
+                                <div class="ds-inbox-sender-line">
+                                    <span class="ds-inbox-sender-name">@reply.AuthorName</span>
+                                    <span class="ds-inbox-sender-email">&lt;@reply.AuthorEmail&gt;</span>
+                                </div>
+                            </div>
+                            <time class="ds-inbox-detail-time">@reply.Timestamp</time>
+                        </div>
+                        <div class="ds-inbox-reply-body">
+                            @foreach (var paragraph in GetParagraphs(reply.Body))
+                            {
+                                <p>@paragraph</p>
+                            }
+                        </div>
+                    </div>
+                }
+            </section>
+        }
+
+        <form class="ds-inbox-reply-box" @onsubmit="SubmitReplyAsync">
+            <label for="inbox-quick-reply" class="form-label ds-inbox-reply-label">
+                Quick Reply to @Message.SenderName
+            </label>
+            <textarea id="inbox-quick-reply"
+                      class="form-control ds-inbox-textarea"
+                      rows="3"
+                      placeholder="Write your reply..."
+                      aria-label="Reply message"
+                      @bind="_replyText"
+                      @bind:event="oninput"></textarea>
+            <div class="ds-inbox-reply-footer">
+                <button type="submit"
+                        class="btn ds-inbox-send-btn"
+                        disabled="@string.IsNullOrWhiteSpace(_replyText)">
+                    <span>Send Reply</span>
+                    <i class="bi bi-send ms-2" aria-hidden="true"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</article>
