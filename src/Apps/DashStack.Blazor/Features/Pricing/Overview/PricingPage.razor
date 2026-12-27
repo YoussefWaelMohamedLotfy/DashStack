@@ -1,0 +1,62 @@
+@page "/pricing"
+@using DashStack.Blazor.Features.Pricing.Models
+
+<PageTitle>Pricing - DashStack</PageTitle>
+
+<div class="ds-pricing-topbar">
+    <h1 class="ds-page-title mb-0">Pricing</h1>
+
+    <div class="ds-billing-toggle" role="group" aria-label="Billing cycle">
+        <button type="button"
+                class="@GetToggleButtonClass(BillingCycle.Monthly)"
+                aria-pressed="@IsBillingCycle(BillingCycle.Monthly)"
+                @onclick="() => ChangeBillingCycleAsync(BillingCycle.Monthly)">
+            Monthly
+        </button>
+        <button type="button"
+                class="@GetToggleButtonClass(BillingCycle.Annual)"
+                aria-pressed="@IsBillingCycle(BillingCycle.Annual)"
+                @onclick="() => ChangeBillingCycleAsync(BillingCycle.Annual)">
+            Annual
+            <span class="ds-billing-badge">Save 20%</span>
+        </button>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(FeedbackMessage))
+{
+    <div class="ds-pricing-banner mb-4" role="status" aria-live="polite">
+        <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-check-circle-fill ds-pricing-banner-icon" aria-hidden="true"></i>
+            <span>@FeedbackMessage</span>
+        </div>
+        <button type="button"
+                class="ds-pricing-banner-dismiss"
+                aria-label="Dismiss plan notification"
+                @onclick="DismissFeedback">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+}
+
+@if (Plans.Count == 0)
+{
+    <div class="ds-card p-4 text-center text-secondary">
+        <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+        Loading pricing plans...
+    </div>
+}
+else
+{
+    <div class="row g-4 justify-content-center align-items-stretch">
+        @foreach (var plan in Plans)
+        {
+            <div class="col-12 col-md-6 col-xl-4 d-flex">
+                <PricingPlanCard Plan="@plan"
+                                 IsSelected="@IsPlanSelected(plan)"
+                                 OnSelectPlan="HandleSelectPlan"
+                                 OnStartTrial="HandleStartTrial" />
+            </div>
+        }
+    </div>
+}

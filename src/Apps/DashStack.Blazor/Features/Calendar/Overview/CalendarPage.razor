@@ -1,0 +1,481 @@
+@page "/calendar"
+@using System.Globalization
+@using DashStack.Blazor.Features.Calendar.Models
+
+<PageTitle>Calendar - DashStack</PageTitle>
+
+<h1 class="ds-page-title">Calendar</h1>
+
+@if (IsLoading)
+{
+    <div class="ds-card p-4 text-center text-secondary">
+        <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+        Loading calendar events...
+    </div>
+}
+else
+{
+    <div class="ds-calendar-layout">
+        <aside class="ds-card ds-calendar-sidebar" aria-label="Upcoming events">
+            <button type="button"
+                    class="btn btn-primary w-100 ds-add-event-btn"
+                    @onclick="OpenAddModal">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                <span>Add New Event</span>
+            </button>
+
+            <h2 class="ds-sidebar-heading">You are going to</h2>
+
+            @if (Events.Count == 0)
+            {
+                <p class="ds-empty-note">No events scheduled yet. Add your first event above.</p>
+            }
+            else
+            {
+                <ul class="ds-upcoming-list" aria-label="Scheduled upcoming events">
+                    @foreach (var ev in GetVisibleUpcomingEvents())
+                    {
+                        <li class="ds-upcoming-item">
+                            <button type="button"
+                                    class="ds-upcoming-card"
+                                    @onclick="() => SelectEvent(ev)">
+                                <span class="ds-event-avatar @GetColorClass(ev.Color)" aria-hidden="true">
+                                    @ev.Initials
+                                </span>
+                                <span class="ds-upcoming-body">
+                                    <span class="ds-upcoming-title">@ev.Title</span>
+                                    <span class="ds-upcoming-meta">@FormatEventShortDate(ev)</span>
+                                    @if (!string.IsNullOrWhiteSpace(ev.Location))
+                                    {
+                                        <span class="ds-upcoming-location">
+                                            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                                            <span>@ev.Location</span>
+                                        </span>
+                                    }
+                                    <span class="ds-attendee-row" aria-label="@GetAttendeeSummary(ev)">
+                                        @for (var i = 0; i < Math.Min(ev.Attendees.Count, 3); i++)
+                                        {
+                                            <span class="ds-attendee-avatar ds-attendee-tone-@(i % 3)" aria-hidden="true">
+                                                @ev.Attendees[i]
+                                            </span>
+                                        }
+                                        @{
+                                            var extra = GetOverflowAttendeeCount(ev, 3);
+                                        }
+                                        @if (extra > 0)
+                                        {
+                                            <span class="ds-attendee-more" aria-hidden="true">+@extra</span>
+                                        }
+                                    </span>
+                                </span>
+                            </button>
+                        </li>
+                    }
+                </ul>
+
+                @if (Events.Count > InitialUpcomingCount)
+                {
+                    <button type="button"
+                            class="btn ds-see-more-btn w-100"
+                            @onclick="ToggleShowAllUpcoming">
+                        @(ShowAllUpcoming ? "Show Less" : "See More")
+                    </button>
+                }
+            }
+        </aside>
+
+        <section class="ds-card ds-calendar-panel" aria-label="Calendar schedule">
+            <div class="ds-calendar-toolbar">
+                <button type="button"
+                        class="btn ds-toolbar-btn"
+                        @onclick="GoToToday">
+                    Today
+                </button>
+
+                <div class="ds-period-nav">
+                    <button type="button"
+                            class="btn ds-nav-arrow-btn"
+                            aria-label="@GetPreviousAriaLabel()"
+                            @onclick="NavigatePrevious">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <h2 class="ds-period-title">@PeriodHeading</h2>
+                    <button type="button"
+                            class="btn ds-nav-arrow-btn"
+                            aria-label="@GetNextAriaLabel()"
+                            @onclick="NavigateNext">
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="ds-view-toggle" role="group" aria-label="Calendar view">
+                    <button type="button"
+                            class="btn ds-view-btn @(ActiveView == ScheduleViewMode.Day ? "active" : null)"
+                            aria-pressed="@(ActiveView == ScheduleViewMode.Day)"
+                            @onclick="() => SetView(ScheduleViewMode.Day)">
+                        Day
+                    </button>
+                    <button type="button"
+                            class="btn ds-view-btn @(ActiveView == ScheduleViewMode.Week ? "active" : null)"
+                            aria-pressed="@(ActiveView == ScheduleViewMode.Week)"
+                            @onclick="() => SetView(ScheduleViewMode.Week)">
+                        Week
+                    </button>
+                    <button type="button"
+                            class="btn ds-view-btn @(ActiveView == ScheduleViewMode.Month ? "active" : null)"
+                            aria-pressed="@(ActiveView == ScheduleViewMode.Month)"
+                            @onclick="() => SetView(ScheduleViewMode.Month)">
+                        Month
+                    </button>
+                </div>
+            </div>
+
+            @if (ActiveView == ScheduleViewMode.Month)
+            {
+                <div class="ds-month-grid-wrapper">
+                    <div class="ds-weekday-header" role="row">
+                        @foreach (var dayName in WeekdayLabels)
+                        {
+                            <div class="ds-weekday-cell" role="columnheader">@dayName</div>
+                        }
+                    </div>
+
+                    <div class="ds-month-grid" role="grid" aria-label="@PeriodHeading">
+                        @foreach (var week in MonthWeeks)
+                        {
+                            <div class="ds-month-row" role="row">
+                                @foreach (var cell in week)
+                                {
+                                    var isOutside = !cell.IsCurrentMonth;
+                                    <div class="ds-day-cell @(isOutside ? "ds-day-outside" : null) @(cell.IsToday ? "ds-day-today" : null)"
+                                         role="gridcell"
+                                         aria-label="@FormatCellAriaLabel(cell.Date)">
+                                        <button type="button"
+                                                class="ds-day-number-btn"
+                                                aria-label="Add event on @cell.Date.ToString("MMMM d, yyyy", CultureInfo.CurrentCulture)"
+                                                @onclick="() => OpenAddModalForDate(cell.Date)">
+                                            <span class="ds-day-number">@cell.Date.Day</span>
+                                        </button>
+
+                                        <div class="ds-day-events">
+                                            @foreach (var item in cell.Events)
+                                            {
+                                                <button type="button"
+                                                        class="ds-event-pill @GetColorClass(item.Event.Color) @GetSpanClass(item.Span)"
+                                                        title="@($"{item.Event.Title} ({FormatTimeRange(item.Event)})")"
+                                                        @onclick="() => SelectEvent(item.Event)">
+                                                    <span class="ds-event-pill-text">
+                                                        @(item.ShowTitle ? item.Event.Title : "\u00A0")
+                                                    </span>
+                                                </button>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            else if (ActiveView == ScheduleViewMode.Week)
+            {
+                <div class="ds-week-grid" aria-label="Weekly schedule">
+                    @foreach (var day in WeekDays)
+                    {
+                        var dayEvents = GetEventsForDate(day);
+                        var isToday = day.Date == DateTime.Today;
+                        <div class="ds-week-column @(isToday ? "ds-week-today" : null)">
+                            <div class="ds-week-col-header">
+                                <span class="ds-week-col-name">@day.ToString("ddd", CultureInfo.CurrentCulture).ToUpperInvariant()</span>
+                                <span class="ds-week-col-num">@day.Day</span>
+                            </div>
+                            <div class="ds-week-col-body">
+                                @if (dayEvents.Count == 0)
+                                {
+                                    <span class="ds-week-empty">No events</span>
+                                }
+                                else
+                                {
+                                    @foreach (var ev in dayEvents)
+                                    {
+                                        <button type="button"
+                                                class="ds-week-event-card @GetColorClass(ev.Color)"
+                                                @onclick="() => SelectEvent(ev)">
+                                            <span class="ds-week-event-title">@ev.Title</span>
+                                            <span class="ds-week-event-time">@FormatTimeRange(ev)</span>
+                                        </button>
+                                    }
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                var dayEvents = GetEventsForDate(CurrentDate);
+                <div class="ds-day-view" aria-label="Daily schedule">
+                    <div class="ds-day-view-header">
+                        <span class="ds-day-view-weekday">@CurrentDate.ToString("dddd", CultureInfo.CurrentCulture)</span>
+                        <span class="ds-day-view-date">@CurrentDate.ToString("MMMM d, yyyy", CultureInfo.CurrentCulture)</span>
+                    </div>
+
+                    @if (dayEvents.Count == 0)
+                    {
+                        <div class="ds-day-empty-state">
+                            <i class="bi bi-calendar2-week" aria-hidden="true"></i>
+                            <p>No events scheduled for this day.</p>
+                            <button type="button"
+                                    class="btn btn-primary btn-sm"
+                                    @onclick="() => OpenAddModalForDate(CurrentDate)">
+                                + Add Event
+                            </button>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="ds-day-agenda">
+                            @foreach (var ev in dayEvents)
+                            {
+                                <button type="button"
+                                        class="ds-agenda-card @GetColorClass(ev.Color)"
+                                        @onclick="() => SelectEvent(ev)">
+                                    <span class="ds-agenda-time">@FormatTimeRange(ev)</span>
+                                    <span class="ds-agenda-content">
+                                        <span class="ds-agenda-title">@ev.Title</span>
+                                        @if (!string.IsNullOrWhiteSpace(ev.Location))
+                                        {
+                                            <span class="ds-agenda-meta">
+                                                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                                                <span>@ev.Location</span>
+                                            </span>
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(ev.Description))
+                                        {
+                                            <span class="ds-agenda-desc">@ev.Description</span>
+                                        }
+                                    </span>
+                                </button>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </section>
+    </div>
+}
+
+@if (SelectedEvent is not null)
+{
+    <div class="ds-modal-backdrop"
+         role="presentation"
+         @onclick="CloseDetailsModal"
+         @onkeydown="HandleModalKeyDown">
+        <div class="ds-card ds-details-modal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="ds-event-details-title"
+             tabindex="-1"
+             @onclick:stopPropagation="true">
+            <div class="ds-details-accent @GetColorClass(SelectedEvent.Color)" aria-hidden="true"></div>
+            <div class="ds-details-body">
+                <div class="ds-details-header">
+                    <span class="ds-event-avatar ds-event-avatar-lg @GetColorClass(SelectedEvent.Color)" aria-hidden="true">
+                        @SelectedEvent.Initials
+                    </span>
+                    <button type="button"
+                            class="btn-close ds-modal-close"
+                            aria-label="Close event details"
+                            @onclick="CloseDetailsModal">
+                    </button>
+                </div>
+
+                <h2 id="ds-event-details-title" class="ds-details-title">@SelectedEvent.Title</h2>
+                <span class="ds-details-badge @GetColorClass(SelectedEvent.Color)">@SelectedEvent.Color</span>
+
+                <div class="ds-details-info">
+                    <div class="ds-details-row">
+                        <i class="bi bi-calendar3" aria-hidden="true"></i>
+                        <span>@FormatEventFullDate(SelectedEvent)</span>
+                    </div>
+                    <div class="ds-details-row">
+                        <i class="bi bi-clock" aria-hidden="true"></i>
+                        <span>@FormatTimeRange(SelectedEvent)</span>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(SelectedEvent.Location))
+                    {
+                        <div class="ds-details-row">
+                            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                            <span>@SelectedEvent.Location</span>
+                        </div>
+                    }
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(SelectedEvent.Description))
+                {
+                    <p class="ds-details-description">@SelectedEvent.Description</p>
+                }
+
+                <div class="ds-details-attendees">
+                    <span class="ds-details-label">Attendees</span>
+                    <div class="ds-attendee-row">
+                        @for (var i = 0; i < Math.Min(SelectedEvent.Attendees.Count, 4); i++)
+                        {
+                            <span class="ds-attendee-avatar ds-attendee-tone-@(i % 3)" aria-hidden="true">
+                                @SelectedEvent.Attendees[i]
+                            </span>
+                        }
+                        @{
+                            var overflow = GetOverflowAttendeeCount(SelectedEvent, 4);
+                        }
+                        @if (overflow > 0)
+                        {
+                            <span class="ds-attendee-more">+@overflow</span>
+                        }
+                        <span class="ds-attendee-total">@GetAttendeeSummary(SelectedEvent)</span>
+                    </div>
+                </div>
+
+                <div class="ds-details-actions">
+                    <button type="button"
+                            class="btn btn-outline-danger btn-sm"
+                            @onclick="() => DeleteSelectedEventAsync(SelectedEvent.Id)">
+                        <i class="bi bi-trash" aria-hidden="true"></i>
+                        <span>Delete</span>
+                    </button>
+                    <button type="button"
+                            class="btn btn-primary btn-sm"
+                            @onclick="CloseDetailsModal">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@if (IsAddModalOpen)
+{
+    <div class="ds-modal-backdrop"
+         role="presentation"
+         @onclick="CloseAddModal"
+         @onkeydown="HandleModalKeyDown">
+        <div class="ds-card ds-add-modal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="ds-add-event-title"
+             tabindex="-1"
+             @onclick:stopPropagation="true">
+            <div class="ds-add-modal-header">
+                <h2 id="ds-add-event-title" class="ds-add-modal-title">Add New Event</h2>
+                <button type="button"
+                        class="btn-close ds-modal-close"
+                        aria-label="Close add event dialog"
+                        @onclick="CloseAddModal">
+                </button>
+            </div>
+
+            <EditForm Model="NewEventForm" OnValidSubmit="CreateEventAsync">
+                <DataAnnotationsValidator />
+
+                @if (!string.IsNullOrWhiteSpace(FormErrorMessage))
+                {
+                    <div class="alert alert-danger py-2 px-3 small" role="alert">@FormErrorMessage</div>
+                }
+
+                <div class="mb-3">
+                    <label for="ds-event-title-input" class="form-label ds-form-label">Event Name</label>
+                    <InputText id="ds-event-title-input"
+                               class="form-control ds-form-control"
+                               placeholder="Enter event title"
+                               @bind-Value="NewEventForm.Title" />
+                    <ValidationMessage For="() => NewEventForm.Title" />
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-7">
+                        <label for="ds-start-date-input" class="form-label ds-form-label">Start Date</label>
+                        <InputDate id="ds-start-date-input"
+                                   class="form-control ds-form-control"
+                                   @bind-Value="NewEventForm.StartDate" />
+                    </div>
+                    <div class="col-5">
+                        <label for="ds-start-time-input" class="form-label ds-form-label">Start Time</label>
+                        <input id="ds-start-time-input"
+                               type="time"
+                               class="form-control ds-form-control"
+                               value="@NewEventForm.StartTime.ToString("HH:mm", CultureInfo.InvariantCulture)"
+                               @onchange="OnStartTimeChanged" />
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-7">
+                        <label for="ds-end-date-input" class="form-label ds-form-label">End Date</label>
+                        <InputDate id="ds-end-date-input"
+                                   class="form-control ds-form-control"
+                                   @bind-Value="NewEventForm.EndDate" />
+                    </div>
+                    <div class="col-5">
+                        <label for="ds-end-time-input" class="form-label ds-form-label">End Time</label>
+                        <input id="ds-end-time-input"
+                               type="time"
+                               class="form-control ds-form-control"
+                               value="@NewEventForm.EndTime.ToString("HH:mm", CultureInfo.InvariantCulture)"
+                               @onchange="OnEndTimeChanged" />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="ds-location-input" class="form-label ds-form-label">Location</label>
+                    <InputText id="ds-location-input"
+                               class="form-control ds-form-control"
+                               placeholder="Address or meeting room"
+                               @bind-Value="NewEventForm.Location" />
+                </div>
+
+                <div class="mb-3">
+                    <span class="form-label ds-form-label d-block">Color Tag</span>
+                    <div class="ds-color-picker" role="radiogroup" aria-label="Event color tag">
+                        @foreach (var color in AvailableColors)
+                        {
+                            <button type="button"
+                                    class="ds-color-swatch @GetColorClass(color) @(NewEventForm.Color == color ? "selected" : null)"
+                                    role="radio"
+                                    aria-checked="@(NewEventForm.Color == color)"
+                                    aria-label="@color.ToString()"
+                                    @onclick="() => NewEventForm.Color = color">
+                                @if (NewEventForm.Color == color)
+                                {
+                                    <i class="bi bi-check-lg" aria-hidden="true"></i>
+                                }
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="ds-attendees-input" class="form-label ds-form-label">Attendees (comma-separated)</label>
+                    <InputText id="ds-attendees-input"
+                               class="form-control ds-form-control"
+                               placeholder="e.g. Alice, Bob, Charlie"
+                               @bind-Value="NewEventForm.AttendeesText" />
+                </div>
+
+                <div class="mb-4">
+                    <label for="ds-description-input" class="form-label ds-form-label">Description</label>
+                    <InputTextArea id="ds-description-input"
+                                   class="form-control ds-form-control"
+                                   rows="3"
+                                   placeholder="Add event notes or agenda"
+                                   @bind-Value="NewEventForm.Description" />
+                </div>
+
+                <div class="ds-add-modal-actions">
+                    <button type="button" class="btn ds-toolbar-btn" @onclick="CloseAddModal">Cancel</button>
+                    <button type="submit" class="btn btn-primary ds-submit-btn">Add Event</button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+}

@@ -1,0 +1,53 @@
+<section class="ds-card ds-ui-section-card" aria-labelledby="ds-bar-chart-heading">
+    <div class="ds-ui-section-header">
+        <h2 id="ds-bar-chart-heading" class="ds-ui-section-title">Bar Chart</h2>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var chart in Charts)
+        {
+            var bars = ComputeBars(chart);
+            <div class="col-12 col-md-6 col-xl-3">
+                <article class="ds-ui-chart-tile">
+                    <div class="ds-ui-tile-header">
+                        <h3 class="ds-ui-tile-title">@chart.Title</h3>
+                        <span class="ds-ui-tile-subtitle">@chart.Subtitle</span>
+                    </div>
+
+                    <div class="ds-ui-bar-wrap" role="img" aria-label="@chart.Title bar chart">
+                        <svg viewBox="0 0 @ViewWidth @ViewHeight" class="ds-ui-bar-svg" preserveAspectRatio="xMidYMid meet">
+                            @foreach (var gridY in GridLines)
+                            {
+                                <line x1="8"
+                                      y1="@gridY"
+                                      x2="@(ViewWidth - 8)"
+                                      y2="@gridY"
+                                      class="ds-ui-gridline" />
+                            }
+
+                            @foreach (var bar in bars)
+                            {
+                                <g>
+                                    <rect x="@bar.X"
+                                          y="@bar.Y"
+                                          width="@bar.Width"
+                                          height="@bar.Height"
+                                          rx="4"
+                                          ry="4"
+                                          fill="@bar.ColorToken"
+                                          class="ds-ui-bar-rect">
+                                        <title>@bar.Label: @bar.DisplayValue</title>
+                                    </rect>
+                                    <text x="@bar.LabelX"
+                                          y="@(ViewHeight - 4)"
+                                          text-anchor="middle"
+                                          class="ds-ui-axis-text">@bar.Label</text>
+                                </g>
+                            }
+                        </svg>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+</section>

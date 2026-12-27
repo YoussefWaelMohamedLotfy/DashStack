@@ -1,0 +1,272 @@
+@page "/stock"
+
+<PageTitle>Product Stock - DashStack</PageTitle>
+
+<div class="ds-stock-header">
+    <h1 class="ds-page-title mb-0">Product Stock</h1>
+
+    <div class="ds-stock-search">
+        <i class="bi bi-search ds-stock-search-icon" aria-hidden="true"></i>
+        <input @ref="_searchInputRef"
+               type="search"
+               class="form-control ds-stock-search-input"
+               placeholder="Search product or category"
+               aria-label="Search product or category"
+               value="@SearchQuery"
+               @oninput="HandleSearchInputAsync" />
+    </div>
+</div>
+
+@if (CurrentPageResult is null)
+{
+    <div class="ds-card p-4 text-center text-secondary">
+        <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+        Loading product stock...
+    </div>
+}
+else
+{
+    <section class="ds-card ds-stock-card" aria-label="Product stock inventory">
+        <div class="table-responsive">
+            <table class="table ds-stock-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">Image</th>
+                        <th scope="col">Product Name</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Piece</th>
+                        <th scope="col">Available Color</th>
+                        <th scope="col" class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (CurrentPageResult.Items.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="7" class="ds-stock-empty">
+                                <i class="bi bi-box-seam ds-stock-empty-icon" aria-hidden="true"></i>
+                                <span>No products match your search.</span>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in CurrentPageResult.Items)
+                        {
+                            <tr @key="item.Id">
+                                <td>
+                                    <span class="ds-stock-thumb" aria-hidden="true">
+                                        <i class="bi @item.IconClass"></i>
+                                    </span>
+                                </td>
+                                <td class="ds-stock-name">@item.ProductName</td>
+                                <td>@item.Category</td>
+                                <td>@FormatPrice(item.Price)</td>
+                                <td>@item.Piece</td>
+                                <td>
+                                    <div class="ds-stock-swatches" role="list" aria-label="Available colors for @item.ProductName">
+                                        @foreach (var color in item.AvailableColors)
+                                        {
+                                            <span class="ds-stock-swatch"
+                                                  role="listitem"
+                                                  style="background-color: @color.HexColor;"
+                                                  title="@color.Name"
+                                                  aria-label="@color.Name"></span>
+                                        }
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <div class="ds-stock-actions" role="group" aria-label="Actions for @item.ProductName">
+                                        <button @ref="_editButtonRefs[item.Id]"
+                                                type="button"
+                                                class="ds-stock-action-btn"
+                                                aria-label="Edit @item.ProductName"
+                                                title="Edit"
+                                                @onclick="() => OpenEditModal(item)">
+                                            <i class="bi bi-pencil-square" aria-hidden="true"></i>
+                                        </button>
+                                        <span class="ds-stock-action-divider" aria-hidden="true"></span>
+                                        <button @ref="_deleteButtonRefs[item.Id]"
+                                                type="button"
+                                                class="ds-stock-action-btn ds-stock-action-delete"
+                                                aria-label="Delete @item.ProductName"
+                                                title="Delete"
+                                                @onclick="() => OpenDeleteModal(item)">
+                                            <i class="bi bi-trash" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="ds-stock-footer">
+        <p class="ds-stock-summary mb-0" aria-live="polite">@PaginationSummary</p>
+
+        <nav class="ds-stock-pagination" aria-label="Product stock pagination">
+            <button type="button"
+                    class="ds-stock-page-btn"
+                    aria-label="Previous page"
+                    disabled="@(!CanGoPrevious)"
+                    @onclick="GoToPreviousPageAsync">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button type="button"
+                    class="ds-stock-page-btn"
+                    aria-label="Next page"
+                    disabled="@(!CanGoNext)"
+                    @onclick="GoToNextPageAsync">
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+        </nav>
+    </div>
+}
+
+@if (EditingItem is not null)
+{
+    <div class="ds-stock-modal-backdrop">
+        <div @ref="_editModalRef"
+             class="ds-card ds-stock-modal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="edit-stock-title"
+             tabindex="-1"
+             @onkeydown="HandleModalKeyDown">
+            <div class="ds-stock-modal-header">
+                <h2 id="edit-stock-title" class="ds-stock-modal-title">Edit Product Stock</h2>
+                <button type="button"
+                        class="ds-stock-modal-close"
+                        aria-label="Close edit modal"
+                        disabled="@IsSaving"
+                        @onclick="CloseEditModal">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <form @onsubmit="SaveEditAsync" @onsubmit:preventDefault="true" novalidate>
+                <div class="ds-stock-modal-body">
+                    @if (!string.IsNullOrEmpty(EditErrorMessage))
+                    {
+                        <div class="alert alert-danger py-2 px-3 mb-3" role="alert">
+                            @EditErrorMessage
+                        </div>
+                    }
+
+                    <div class="mb-3">
+                        <label for="stock-edit-name" class="form-label ds-stock-label">Product Name</label>
+                        <input @ref="_editNameInputRef"
+                               id="stock-edit-name"
+                               type="text"
+                               class="form-control ds-stock-input"
+                               disabled="@IsSaving"
+                               @bind="EditProductName" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="stock-edit-category" class="form-label ds-stock-label">Category</label>
+                        <input id="stock-edit-category"
+                               type="text"
+                               class="form-control ds-stock-input"
+                               disabled="@IsSaving"
+                               @bind="EditCategory" />
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <label for="stock-edit-price" class="form-label ds-stock-label">Price</label>
+                            <input id="stock-edit-price"
+                                   type="number"
+                                   step="0.01"
+                                   min="0"
+                                   class="form-control ds-stock-input"
+                                   disabled="@IsSaving"
+                                   @bind="EditPrice" />
+                        </div>
+                        <div class="col-6">
+                            <label for="stock-edit-piece" class="form-label ds-stock-label">Piece</label>
+                            <input id="stock-edit-piece"
+                                   type="number"
+                                   min="0"
+                                   class="form-control ds-stock-input"
+                                   disabled="@IsSaving"
+                                   @bind="EditPiece" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ds-stock-modal-footer">
+                    <button type="button"
+                            class="btn ds-stock-btn-secondary"
+                            disabled="@IsSaving"
+                            @onclick="CloseEditModal">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                            class="btn ds-stock-btn-primary"
+                            disabled="@IsSaving">
+                        @(IsSaving ? "Saving..." : "Save Changes")
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+}
+
+@if (DeletingItem is not null)
+{
+    <div class="ds-stock-modal-backdrop">
+        <div @ref="_deleteModalRef"
+             class="ds-card ds-stock-modal ds-stock-modal-sm"
+             role="alertdialog"
+             aria-modal="true"
+             aria-labelledby="delete-stock-title"
+             aria-describedby="delete-stock-description"
+             tabindex="-1"
+             @onkeydown="HandleModalKeyDown">
+            <div class="ds-stock-modal-header">
+                <h2 id="delete-stock-title" class="ds-stock-modal-title">Delete Product</h2>
+                <button type="button"
+                        class="ds-stock-modal-close"
+                        aria-label="Close delete confirmation"
+                        disabled="@IsDeleting"
+                        @onclick="CloseDeleteModal">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="ds-stock-modal-body">
+                @if (!string.IsNullOrEmpty(DeleteErrorMessage))
+                {
+                    <div class="alert alert-danger py-2 px-3 mb-3" role="alert">
+                        @DeleteErrorMessage
+                    </div>
+                }
+
+                <p id="delete-stock-description" class="mb-0 ds-stock-confirm-text">
+                    Are you sure you want to remove <strong>@DeletingItem.ProductName</strong> from stock?
+                </p>
+            </div>
+
+            <div class="ds-stock-modal-footer">
+                <button @ref="_deleteCancelButtonRef"
+                        type="button"
+                        class="btn ds-stock-btn-secondary"
+                        disabled="@IsDeleting"
+                        @onclick="CloseDeleteModal">
+                    Cancel
+                </button>
+                <button type="button"
+                        class="btn ds-stock-btn-danger"
+                        disabled="@IsDeleting"
+                        @onclick="ConfirmDeleteAsync">
+                    @(IsDeleting ? "Deleting..." : "Delete")
+                </button>
+            </div>
+        </div>
+    </div>
+}
