@@ -11,6 +11,7 @@
     --ds-warning: #FCBE2D;
     --ds-warning-fg: #D97706;
     --ds-warning-soft: rgba(252, 190, 45, 0.2);
+    --ds-warning-text: #8A5A00;
     --ds-danger: #FD5454;
     --ds-danger-hover: #E04343;
     --ds-danger-accent: #F93C65;
@@ -88,6 +89,7 @@
     --ds-success-soft: rgba(0, 182, 155, 0.22);
     --ds-warning-fg: var(--ds-warning);
     --ds-warning-soft: rgba(252, 190, 45, 0.22);
+    --ds-warning-text: var(--ds-warning);
     --ds-danger-soft: rgba(253, 84, 84, 0.22);
 
     /* Chart */
