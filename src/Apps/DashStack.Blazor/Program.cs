@@ -7,6 +7,7 @@ using DashStack.Blazor.Features.OrderLists.Services;
 using DashStack.Blazor.Features.Pricing.Services;
 using DashStack.Blazor.Features.Products.Services;
 using DashStack.Blazor.Features.ProductStock.Services;
+using DashStack.Blazor.Features.ToDo.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,6 +28,7 @@ builder.Services.AddScoped<IOrdersService, MockOrdersService>();
 builder.Services.AddScoped<IPricingService, MockPricingService>();
 builder.Services.AddScoped<IProductsService, MockProductsService>();
 builder.Services.AddScoped<IStockService, MockStockService>();
+builder.Services.AddScoped<ITodoService, MockTodoService>();
 
 var app = builder.Build();
 
