@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
 
 <head>
@@ -41,76 +41,91 @@
             }
         };
         window.dashStackModal = (function () {
-            let activeDialog = null;
-            let keydownHandler = null;
+            let activeModal = null;
+            let previousFocus = null;
+            let trapHandler = null;
 
-            function getFocusableElements(container) {
-                const selector = [
-                    'a[href]',
-                    'button:not([disabled])',
-                    'input:not([disabled])',
-                    'select:not([disabled])',
-                    'textarea:not([disabled])',
-                    '[tabindex]:not([tabindex="-1"])'
-                ].join(',');
+            function getFocusable(container) {
+                const selector = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
                 return Array.from(container.querySelectorAll(selector)).filter(function (el) {
                     return el.offsetParent !== null || el === document.activeElement;
                 });
             }
 
-            function releaseFocus() {
-                if (keydownHandler) {
-                    document.removeEventListener('keydown', keydownHandler, true);
-                    keydownHandler = null;
+            function close() {
+                if (trapHandler) {
+                    document.removeEventListener('keydown', trapHandler);
                 }
-                activeDialog = null;
+
+                const elementToRestore = previousFocus;
+                activeModal = null;
+                previousFocus = null;
+                trapHandler = null;
+
+                if (elementToRestore && elementToRestore.isConnected && typeof elementToRestore.focus === 'function') {
+                    elementToRestore.focus();
+                }
             }
 
-            function trapFocus(dialog) {
-                releaseFocus();
-                if (!dialog) {
+            function open(modalElement) {
+                if (!modalElement) {
                     return;
                 }
-                activeDialog = dialog;
 
-                keydownHandler = function (e) {
-                    if (!activeDialog || !activeDialog.isConnected) {
-                        releaseFocus();
+                if (trapHandler) {
+                    document.removeEventListener('keydown', trapHandler);
+                }
+
+                if (!activeModal || !activeModal.contains(document.activeElement)) {
+                    previousFocus = document.activeElement;
+                }
+
+                activeModal = modalElement;
+                trapHandler = function (event) {
+                    if (event.key !== 'Tab') {
                         return;
                     }
-                    if (e.key !== 'Tab') {
+
+                    if (!modalElement.isConnected) {
+                        close();
                         return;
                     }
-                    const focusable = getFocusableElements(activeDialog);
+
+                    const focusable = getFocusable(modalElement);
                     if (focusable.length === 0) {
-                        e.preventDefault();
-                        activeDialog.focus();
+                        event.preventDefault();
+                        modalElement.focus();
                         return;
                     }
+
                     const first = focusable[0];
                     const last = focusable[focusable.length - 1];
-                    const current = document.activeElement;
-
-                    if (!activeDialog.contains(current)) {
-                        e.preventDefault();
-                        (e.shiftKey ? last : first).focus();
-                        return;
-                    }
-                    if (e.shiftKey && current === first) {
-                        e.preventDefault();
-                        last.focus();
-                    } else if (!e.shiftKey && current === last) {
-                        e.preventDefault();
+                    if (event.shiftKey) {
+                        if (document.activeElement === first || !modalElement.contains(document.activeElement)) {
+                            event.preventDefault();
+                            last.focus();
+                        }
+                    } else if (document.activeElement === last || !modalElement.contains(document.activeElement)) {
+                        event.preventDefault();
                         first.focus();
                     }
                 };
 
-                document.addEventListener('keydown', keydownHandler, true);
+                document.addEventListener('keydown', trapHandler);
+
+                const focusable = getFocusable(modalElement);
+                if (focusable.length > 0) {
+                    focusable[0].focus();
+                } else {
+                    modalElement.focus();
+                }
             }
 
             return {
-                trapFocus: trapFocus,
-                releaseFocus: releaseFocus
+                open: open,
+                close: close,
+                trapFocus: open,
+                releaseFocus: close
             };
         })();
     </script>
