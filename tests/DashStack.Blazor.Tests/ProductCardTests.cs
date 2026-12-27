@@ -35,7 +35,7 @@ public sealed class ProductCardTests
         await Assert.That(cut.Find(".ds-product-rating").GetAttribute("role")).IsEqualTo("img");
         await Assert.That(cut.Find(".ds-review-count").GetAttribute("aria-hidden")).IsEqualTo("true");
         await Assert.That(cut.Find(".ds-product-view-badge").TextContent).IsEqualTo("Front view");
-        await Assert.That(cut.Find(".ds-edit-product-btn").GetAttribute("aria-label")).IsEqualTo("Edit Test Watch");
+        await Assert.That(cut.Find(".ds-edit-product-btn").GetAttribute("aria-label")).IsEqualTo("Edit Product: Test Watch");
 
         await cut.Find(".ds-product-arrow-next").ClickAsync(new());
         await Assert.That(cut.Find(".ds-product-view-badge").TextContent).IsEqualTo("Side profile");

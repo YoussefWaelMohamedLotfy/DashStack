@@ -90,7 +90,7 @@ public partial class EditProductModal : IAsyncDisposable
         else if (_pendingRestore && Model is null)
         {
             _pendingRestore = false;
-            await DeactivateFocusTrapAsync(restoreFocus: true);
+            await DeactivateFocusTrapAsync(restoreFocus: true, _modalGeneration);
         }
         else if (_pendingSavingFocus && Model is not null)
         {
@@ -132,7 +132,7 @@ public partial class EditProductModal : IAsyncDisposable
         }
     }
 
-    private async Task DeactivateFocusTrapAsync(bool restoreFocus)
+    private async Task DeactivateFocusTrapAsync(bool restoreFocus, int generation)
     {
         if (_focusModuleTask is null)
         {
@@ -142,6 +142,11 @@ public partial class EditProductModal : IAsyncDisposable
         try
         {
             var module = await _focusModuleTask;
+            if (_disposed || _wasOpen || Model is not null || generation != _modalGeneration)
+            {
+                return;
+            }
+
             await module.InvokeVoidAsync("deactivateFocusTrap", _trapId, restoreFocus);
         }
         catch (Exception ex) when (ex is JSException or JSDisconnectedException or ObjectDisposedException or TaskCanceledException)

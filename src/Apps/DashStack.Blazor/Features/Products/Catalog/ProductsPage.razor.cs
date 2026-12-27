@@ -140,12 +140,22 @@ public partial class ProductsPage : IDisposable
 
     private void OpenEditModal(ProductItem product)
     {
+        if (_isSaving)
+        {
+            return;
+        }
+
         EditErrorMessage = null;
         EditingProduct = ProductEditModel.FromProduct(product);
     }
 
     private void CloseEditModal()
     {
+        if (_isSaving)
+        {
+            return;
+        }
+
         EditErrorMessage = null;
         EditingProduct = null;
     }
