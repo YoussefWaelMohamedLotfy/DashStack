@@ -40,6 +40,79 @@
                 return resolved;
             }
         };
+        window.dashStackModal = (function () {
+            let activeDialog = null;
+            let keydownHandler = null;
+
+            function getFocusableElements(container) {
+                const selector = [
+                    'a[href]',
+                    'button:not([disabled])',
+                    'input:not([disabled])',
+                    'select:not([disabled])',
+                    'textarea:not([disabled])',
+                    '[tabindex]:not([tabindex="-1"])'
+                ].join(',');
+                return Array.from(container.querySelectorAll(selector)).filter(function (el) {
+                    return el.offsetParent !== null || el === document.activeElement;
+                });
+            }
+
+            function releaseFocus() {
+                if (keydownHandler) {
+                    document.removeEventListener('keydown', keydownHandler, true);
+                    keydownHandler = null;
+                }
+                activeDialog = null;
+            }
+
+            function trapFocus(dialog) {
+                releaseFocus();
+                if (!dialog) {
+                    return;
+                }
+                activeDialog = dialog;
+
+                keydownHandler = function (e) {
+                    if (!activeDialog || !activeDialog.isConnected) {
+                        releaseFocus();
+                        return;
+                    }
+                    if (e.key !== 'Tab') {
+                        return;
+                    }
+                    const focusable = getFocusableElements(activeDialog);
+                    if (focusable.length === 0) {
+                        e.preventDefault();
+                        activeDialog.focus();
+                        return;
+                    }
+                    const first = focusable[0];
+                    const last = focusable[focusable.length - 1];
+                    const current = document.activeElement;
+
+                    if (!activeDialog.contains(current)) {
+                        e.preventDefault();
+                        (e.shiftKey ? last : first).focus();
+                        return;
+                    }
+                    if (e.shiftKey && current === first) {
+                        e.preventDefault();
+                        last.focus();
+                    } else if (!e.shiftKey && current === last) {
+                        e.preventDefault();
+                        first.focus();
+                    }
+                };
+
+                document.addEventListener('keydown', keydownHandler, true);
+            }
+
+            return {
+                trapFocus: trapFocus,
+                releaseFocus: releaseFocus
+            };
+        })();
     </script>
     <ImportMap />
     <HeadOutlet @rendermode="InteractiveServer" />

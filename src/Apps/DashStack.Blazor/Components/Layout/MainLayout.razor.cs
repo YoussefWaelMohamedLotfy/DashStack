@@ -21,7 +21,7 @@ public partial class MainLayout
         new("Favorites", "#favorites", "bi-heart", NavLinkMatch.Prefix, IsAvailable: false),
         new("Inbox", "#inbox", "bi-chat-left-text", NavLinkMatch.Prefix, IsAvailable: false),
         new("Order Lists", "#orders", "bi-card-checklist", NavLinkMatch.Prefix, IsAvailable: false),
-        new("Product Stock", "#stock", "bi-box-seam", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Product Stock", "/stock", "bi-box-seam", NavLinkMatch.Prefix, IsAvailable: true),
     ];
 
     private static readonly NavMenuItem[] PageNavItems =

@@ -230,7 +230,7 @@
     position: fixed;
     inset: 0;
     z-index: 1050;
-    background-color: rgba(18, 22, 60, 0.45);
+    background-color: var(--ds-backdrop);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -320,6 +320,17 @@
     font-weight: 600;
 }
 
+.ds-stock-btn-secondary:hover:not(:disabled),
+.ds-stock-btn-secondary:focus-visible:not(:disabled) {
+    background-color: var(--ds-surface-hover);
+    border-color: var(--ds-border-strong);
+    color: var(--ds-text);
+}
+
+.ds-stock-btn-secondary:focus-visible:not(:disabled) {
+    box-shadow: 0 0 0 0.2rem var(--ds-primary-soft);
+}
+
 .ds-stock-btn-primary {
     background-color: var(--ds-primary);
     border: 1px solid var(--ds-primary);
@@ -327,11 +338,15 @@
     font-weight: 600;
 }
 
-.ds-stock-btn-primary:hover,
-.ds-stock-btn-primary:focus-visible {
+.ds-stock-btn-primary:hover:not(:disabled),
+.ds-stock-btn-primary:focus-visible:not(:disabled) {
     background-color: var(--ds-primary-hover);
     border-color: var(--ds-primary-hover);
     color: #FFFFFF;
+}
+
+.ds-stock-btn-primary:focus-visible:not(:disabled) {
+    box-shadow: 0 0 0 0.2rem var(--ds-primary-soft);
 }
 
 .ds-stock-btn-danger {
@@ -339,6 +354,17 @@
     border: 1px solid var(--ds-danger);
     color: #FFFFFF;
     font-weight: 600;
+}
+
+.ds-stock-btn-danger:hover:not(:disabled),
+.ds-stock-btn-danger:focus-visible:not(:disabled) {
+    background-color: var(--ds-danger-hover);
+    border-color: var(--ds-danger-hover);
+    color: #FFFFFF;
+}
+
+.ds-stock-btn-danger:focus-visible:not(:disabled) {
+    box-shadow: 0 0 0 0.2rem var(--ds-danger-soft);
 }
 
 @media (max-width: 575.98px) {
