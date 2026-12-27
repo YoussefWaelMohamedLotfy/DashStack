@@ -445,6 +445,10 @@
 ::deep .ds-modal-dialog {
     width: 100%;
     max-width: 520px;
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    display: flex;
+    flex-direction: column;
     padding: 0;
     overflow: hidden;
     background-color: var(--ds-surface);
@@ -452,10 +456,19 @@
     border: 1px solid var(--ds-border);
 }
 
+::deep .ds-modal-dialog > form {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
 ::deep .ds-modal-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-shrink: 0;
     padding: 1.25rem 1.5rem;
     border-bottom: 1px solid var(--ds-border-subtle);
 }
@@ -488,6 +501,9 @@
 }
 
 ::deep .ds-modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
     padding: 1.5rem;
 }
 
@@ -513,6 +529,7 @@
 ::deep .ds-modal-footer {
     display: flex;
     justify-content: flex-end;
+    flex-shrink: 0;
     gap: 0.75rem;
     padding: 1rem 1.5rem;
     border-top: 1px solid var(--ds-border-subtle);
