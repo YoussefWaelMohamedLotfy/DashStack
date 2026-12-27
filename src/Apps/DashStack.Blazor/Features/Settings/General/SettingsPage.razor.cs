@@ -270,7 +270,7 @@ public partial class SettingsPage : IDisposable
                 await ThemeChanged.InvokeAsync(appliedDarkMode);
             }
         }
-        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or OperationCanceledException)
         {
             // Ignore interop failures during circuit teardown or restricted browser environments.
         }
