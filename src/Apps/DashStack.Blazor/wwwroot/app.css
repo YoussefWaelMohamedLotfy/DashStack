@@ -51,6 +51,18 @@
     --ds-kpi-pending-bg: rgba(255, 144, 102, 0.2);
     --ds-kpi-pending-fg: #FF9066;
 
+    /* Table soft status pills */
+    --ds-pill-completed-bg: rgba(0, 182, 155, 0.16);
+    --ds-pill-completed-fg: #00705E;
+    --ds-pill-processing-bg: rgba(98, 38, 239, 0.14);
+    --ds-pill-processing-fg: #6226EF;
+    --ds-pill-rejected-bg: rgba(239, 56, 38, 0.14);
+    --ds-pill-rejected-fg: #C82B1E;
+    --ds-pill-onhold-bg: rgba(255, 167, 86, 0.22);
+    --ds-pill-onhold-fg: #9A5B00;
+    --ds-pill-transit-bg: rgba(72, 128, 255, 0.16);
+    --ds-pill-transit-fg: #2B5FD9;
+
     /* Chart */
     --ds-chart-grid: rgba(151, 151, 151, 0.18);
     --ds-chart-area-top: rgba(67, 121, 238, 0.24);
@@ -110,6 +122,18 @@
     --ds-warning-soft: rgba(252, 190, 45, 0.22);
     --ds-warning-text: var(--ds-warning);
     --ds-danger-soft: rgba(253, 84, 84, 0.22);
+
+    /* Table soft status pills */
+    --ds-pill-completed-bg: rgba(0, 182, 155, 0.22);
+    --ds-pill-completed-fg: #34E0C4;
+    --ds-pill-processing-bg: rgba(148, 112, 255, 0.24);
+    --ds-pill-processing-fg: #C5B0FF;
+    --ds-pill-rejected-bg: rgba(253, 84, 84, 0.24);
+    --ds-pill-rejected-fg: #FF9494;
+    --ds-pill-onhold-bg: rgba(252, 190, 45, 0.22);
+    --ds-pill-onhold-fg: #FFD670;
+    --ds-pill-transit-bg: rgba(72, 128, 255, 0.24);
+    --ds-pill-transit-fg: #8FB4FF;
 
     /* Chart */
     --ds-chart-grid: rgba(255, 255, 255, 0.08);
