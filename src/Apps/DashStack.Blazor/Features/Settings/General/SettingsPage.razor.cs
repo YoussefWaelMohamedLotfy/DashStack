@@ -307,6 +307,7 @@ public partial class SettingsPage : IDisposable
                 cts.Dispose();
             }
 
+            CancelAndDispose(ref previousCts);
             token = CancellationToken.None;
             return false;
         }
