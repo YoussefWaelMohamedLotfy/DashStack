@@ -1,0 +1,41 @@
+@using DashStack.Blazor.Features.Pricing.Models
+
+<article class="@CardCssClass" aria-labelledby="@HeadingId">
+    <div class="ds-pricing-card-body">
+        <header class="ds-pricing-header">
+            <h2 id="@HeadingId" class="ds-pricing-tier">@Plan.Name</h2>
+            <p class="ds-pricing-subtitle">@Plan.BillingLabel</p>
+            <p class="ds-pricing-price" aria-label="@PriceAriaLabel">@FormattedPrice</p>
+        </header>
+
+        <hr class="ds-pricing-divider" />
+
+        <ul class="ds-pricing-features" aria-label="@($"{Plan.Name} plan features")">
+            @foreach (var feature in Plan.Features)
+            {
+                <li class="@(feature.IsIncluded ? "ds-pricing-feature" : "ds-pricing-feature ds-pricing-feature-excluded")">
+                    <span class="visually-hidden">@(feature.IsIncluded ? "Included: " : "Not included: ")</span>
+                    <span>@feature.Name</span>
+                </li>
+            }
+        </ul>
+
+        <hr class="ds-pricing-divider" />
+
+        <div class="ds-pricing-actions">
+            <button type="button"
+                    class="@ButtonCssClass"
+                    aria-label="@($"Get Started with {Plan.Name} plan")"
+                    @onclick="HandleSelectAsync">
+                @Plan.CtaText
+            </button>
+
+            <button type="button"
+                    class="ds-pricing-trial-link"
+                    aria-label="@($"{Plan.TrialText} for {Plan.Name} plan")"
+                    @onclick="HandleStartTrialAsync">
+                @Plan.TrialText
+            </button>
+        </div>
+    </div>
+</article>
