@@ -6,11 +6,15 @@
     --ds-primary: #4880FF;
     --ds-primary-hover: #356CE8;
     --ds-primary-soft: rgba(72, 128, 255, 0.12);
+    --ds-link: var(--ds-primary-hover);
     --ds-success: #00B69B;
     --ds-success-soft: rgba(0, 182, 155, 0.18);
     --ds-warning: #FCBE2D;
+    --ds-warning-fg: #D97706;
     --ds-warning-soft: rgba(252, 190, 45, 0.2);
+    --ds-warning-text: #8A5A00;
     --ds-danger: #FD5454;
+    --ds-danger-hover: #E04343;
     --ds-danger-accent: #F93C65;
     --ds-danger-soft: rgba(253, 84, 84, 0.18);
 
@@ -18,7 +22,9 @@
     --ds-bg: #F5F6FA;
     --ds-surface: #FFFFFF;
     --ds-surface-subtle: #F1F4F9;
+    --ds-surface-hover: #E6EBF2;
     --ds-surface-header: #FCFDFD;
+    --ds-backdrop: rgba(18, 22, 60, 0.45);
     --ds-border: #E0E0E0;
     --ds-border-subtle: #EBECEF;
     --ds-border-strong: #D5D5D5;
@@ -62,6 +68,23 @@
     --ds-chart-area-top: rgba(67, 121, 238, 0.24);
     --ds-chart-area-bottom: rgba(255, 255, 255, 0);
 
+    /* Contact cards */
+    --ds-contact-avatar-fg: #FFFFFF;
+    --ds-contact-avatar-bg: rgba(15, 23, 42, 0.48);
+    --ds-contact-avatar-border: rgba(255, 255, 255, 0.52);
+    --ds-contact-accent-blue-start: #2F66E8;
+    --ds-contact-accent-blue-end: #5B8DFF;
+    --ds-contact-accent-purple-start: #6862F2;
+    --ds-contact-accent-purple-end: #956EF7;
+    --ds-contact-accent-teal-start: #008A76;
+    --ds-contact-accent-teal-end: #1FB584;
+    --ds-contact-accent-amber-start: #C27803;
+    --ds-contact-accent-amber-end: #E09F1F;
+    --ds-contact-accent-rose-start: #D9264E;
+    --ds-contact-accent-rose-end: #EB664A;
+    --ds-contact-accent-indigo-start: #4353D8;
+    --ds-contact-accent-indigo-end: #1D94CE;
+
     /* Bootstrap 5 theme variable alignment */
     --bs-body-bg: var(--ds-bg);
     --bs-body-color: var(--ds-text);
@@ -75,7 +98,9 @@
     --ds-bg: #1B2431;
     --ds-surface: #273142;
     --ds-surface-subtle: #323D4E;
+    --ds-surface-hover: #3D4A5E;
     --ds-surface-header: #323D4E;
+    --ds-backdrop: rgba(0, 0, 0, 0.6);
     --ds-border: #313D4F;
     --ds-border-subtle: #313D4F;
     --ds-border-strong: #465367;
@@ -91,8 +116,11 @@
 
     /* Soft semantic tints tuned for dark backgrounds */
     --ds-primary-soft: rgba(72, 128, 255, 0.22);
+    --ds-link: #7BA4FF;
     --ds-success-soft: rgba(0, 182, 155, 0.22);
+    --ds-warning-fg: var(--ds-warning);
     --ds-warning-soft: rgba(252, 190, 45, 0.22);
+    --ds-warning-text: var(--ds-warning);
     --ds-danger-soft: rgba(253, 84, 84, 0.22);
 
     /* Table soft status pills */
@@ -111,6 +139,23 @@
     --ds-chart-grid: rgba(255, 255, 255, 0.08);
     --ds-chart-area-top: rgba(72, 128, 255, 0.34);
     --ds-chart-area-bottom: rgba(39, 49, 66, 0);
+
+    /* Contact cards */
+    --ds-contact-avatar-fg: #FFFFFF;
+    --ds-contact-avatar-bg: rgba(15, 23, 42, 0.56);
+    --ds-contact-avatar-border: rgba(255, 255, 255, 0.30);
+    --ds-contact-accent-blue-start: #1E3A8A;
+    --ds-contact-accent-blue-end: #355BB5;
+    --ds-contact-accent-purple-start: #3B2D7E;
+    --ds-contact-accent-purple-end: #5B43A8;
+    --ds-contact-accent-teal-start: #065F54;
+    --ds-contact-accent-teal-end: #0F7F6E;
+    --ds-contact-accent-amber-start: #78350F;
+    --ds-contact-accent-amber-end: #A15C07;
+    --ds-contact-accent-rose-start: #881337;
+    --ds-contact-accent-rose-end: #9F2D49;
+    --ds-contact-accent-indigo-start: #262E80;
+    --ds-contact-accent-indigo-end: #155E75;
 
     /* Bootstrap 5 alignment */
     --bs-body-bg: var(--ds-bg);
@@ -184,7 +229,7 @@ h1:focus {
 }
 
 .validation-message {
-    color: var(--ds-danger);
+    color: var(--bs-danger-text-emphasis);
 }
 
 #blazor-error-ui {

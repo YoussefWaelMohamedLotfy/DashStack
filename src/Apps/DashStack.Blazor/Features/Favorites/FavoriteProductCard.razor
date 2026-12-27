@@ -1,0 +1,70 @@
+<article class="ds-card ds-fav-card h-100">
+    <div class="ds-fav-media @ActiveSlide.AccentClass">
+        <div class="ds-fav-slide-visual" aria-live="polite">
+            <span class="ds-fav-slide-icon" aria-hidden="true">
+                <i class="bi @ActiveSlide.IconClass"></i>
+            </span>
+            <span class="ds-fav-slide-label">@ActiveSlide.Label</span>
+        </div>
+
+        @if (Product.Slides.Count > 1)
+        {
+            <button type="button"
+                    class="ds-fav-carousel-btn ds-fav-carousel-prev"
+                    aria-label="@($"Previous image for {Product.Name}")"
+                    @onclick="ShowPreviousSlide">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+
+            <button type="button"
+                    class="ds-fav-carousel-btn ds-fav-carousel-next"
+                    aria-label="@($"Next image for {Product.Name}")"
+                    @onclick="ShowNextSlide">
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+
+            <div class="ds-fav-slide-dots" aria-hidden="true">
+                @for (var i = 0; i < Product.Slides.Count; i++)
+                {
+                    <span class="ds-fav-slide-dot @(i == _activeSlideIndex ? "is-active" : string.Empty)"></span>
+                }
+            </div>
+        }
+    </div>
+
+    <div class="ds-fav-details">
+        <div class="d-flex align-items-start justify-content-between gap-2">
+            <div class="ds-fav-title-wrap">
+                <h2 class="ds-fav-title text-truncate" title="@Product.Name">@Product.Name</h2>
+                <p class="ds-fav-price">@Product.Price.ToString("C2", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</p>
+            </div>
+
+            <button type="button"
+                    class="ds-fav-heart-btn @(Product.IsFavorite ? "is-active" : string.Empty)"
+                    aria-label="@(Product.IsFavorite ? $"Remove {Product.Name} from favorites" : $"Add {Product.Name} to favorites")"
+                    aria-pressed="@(Product.IsFavorite ? "true" : "false")"
+                    @onclick="HandleToggleFavoriteAsync">
+                <i class="bi @(Product.IsFavorite ? "bi-heart-fill" : "bi-heart")" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="ds-fav-rating"
+             role="img"
+             aria-label="@($"Rated {ClampedRating} out of 5 stars from {Product.ReviewCount} reviews")">
+            @for (var star = 1; star <= MaxStars; star++)
+            {
+                <i class="bi bi-star-fill @(star <= ClampedRating ? "ds-fav-star-filled" : "ds-fav-star-empty")"
+                   aria-hidden="true"></i>
+            }
+            <span class="ds-fav-review-count">(@Product.ReviewCount)</span>
+        </div>
+
+        <div class="ds-fav-actions">
+            <button type="button"
+                    class="btn ds-fav-edit-btn"
+                    @onclick="HandleEditProductAsync">
+                Edit Product
+            </button>
+        </div>
+    </div>
+</article>
