@@ -60,13 +60,6 @@ public sealed class ProductEditModel : IValidatableObject
                 "Product name must be between 2 and 80 characters.",
                 [nameof(Name)]);
         }
-
-        if (!string.IsNullOrWhiteSpace(Category) && Category.Trim().Length > 40)
-        {
-            yield return new ValidationResult(
-                "Category must be 40 characters or fewer.",
-                [nameof(Category)]);
-        }
     }
 
     public static ProductEditModel FromProduct(ProductItem product)

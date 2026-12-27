@@ -21,6 +21,7 @@ public partial class ProductsPage : IDisposable
     private ProductEditModel? EditingProduct { get; set; }
     private string? EditErrorMessage { get; set; }
     private string? StatusMessage { get; set; }
+    private bool IsStatusError { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
@@ -79,6 +80,7 @@ public partial class ProductsPage : IDisposable
         {
             if (!token.IsCancellationRequested)
             {
+                IsStatusError = true;
                 StatusMessage = ex.Message;
             }
         }
@@ -115,6 +117,7 @@ public partial class ProductsPage : IDisposable
                     EditErrorMessage = null;
                 }
 
+                IsStatusError = false;
                 StatusMessage = $"Updated \"{updated.Name}\".";
             }
         }
@@ -149,11 +152,13 @@ public partial class ProductsPage : IDisposable
 
     private void HandlePromoAction(PromoBannerSlide slide)
     {
+        IsStatusError = false;
         StatusMessage = $"Promotion selected: {slide.Heading.ReplaceLineEndings(" ")}.";
     }
 
     private void DismissStatusMessage()
     {
+        IsStatusError = false;
         StatusMessage = null;
     }
 

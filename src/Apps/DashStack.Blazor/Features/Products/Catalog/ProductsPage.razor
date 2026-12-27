@@ -8,8 +8,10 @@
 
 @if (!string.IsNullOrEmpty(StatusMessage))
 {
-    <div class="ds-products-notice mb-4" role="status" aria-live="polite">
-        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+    <div class="ds-products-notice @(IsStatusError ? "ds-products-notice-error" : string.Empty) mb-4"
+         role="@(IsStatusError ? "alert" : "status")"
+         aria-live="@(IsStatusError ? "assertive" : "polite")">
+        <i class="bi @(IsStatusError ? "bi-exclamation-circle-fill" : "bi-check-circle-fill")" aria-hidden="true"></i>
         <span>@StatusMessage</span>
         <button type="button"
                 class="ds-notice-dismiss"

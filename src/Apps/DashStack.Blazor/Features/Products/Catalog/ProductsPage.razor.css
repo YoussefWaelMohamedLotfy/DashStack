@@ -23,6 +23,15 @@
     color: var(--ds-success);
 }
 
+.ds-products-notice-error {
+    background-color: var(--ds-danger-soft);
+    border-color: var(--ds-danger-accent);
+}
+
+.ds-products-notice-error > i {
+    color: var(--ds-danger-accent);
+}
+
 .ds-notice-dismiss {
     margin-left: auto;
     min-width: 24px;
@@ -599,6 +608,13 @@
     box-shadow: 0 0 0 0.2rem var(--ds-primary-soft);
 }
 
+::deep .ds-form-control:disabled {
+    background-color: var(--ds-surface-subtle);
+    border-color: var(--ds-border);
+    color: var(--ds-text-muted);
+    opacity: 0.85;
+}
+
 ::deep .ds-modal-footer {
     display: flex;
     justify-content: flex-end;
@@ -636,7 +652,7 @@
     padding: 0 1.35rem;
     border-radius: 10px;
     border: none;
-    background-color: var(--ds-primary);
+    background-color: var(--ds-primary-hover);
     color: #FFFFFF;
     font-size: 0.875rem;
     font-weight: 700;
@@ -645,7 +661,7 @@
 
 ::deep .ds-btn-primary:hover,
 ::deep .ds-btn-primary:focus-visible {
-    background-color: var(--ds-primary-hover);
+    background-color: #2563EB;
     outline: none;
 }
 
