@@ -52,6 +52,7 @@ else
     <div>
         <EditProductModal Model="@EditingProduct"
                           IsSaving="@_isSaving"
+                          ErrorMessage="@EditErrorMessage"
                           OnSave="HandleSaveProductAsync"
                           OnCancel="CloseEditModal" />
     </div>

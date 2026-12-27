@@ -27,6 +27,9 @@ public partial class EditProductModal : IAsyncDisposable
     public bool IsSaving { get; set; }
 
     [Parameter]
+    public string? ErrorMessage { get; set; }
+
+    [Parameter]
     public EventCallback<ProductEditModel> OnSave { get; set; }
 
     [Parameter]

@@ -19,6 +19,7 @@ public partial class ProductsPage : IDisposable
 
     private ProductsSnapshot? Snapshot { get; set; }
     private ProductEditModel? EditingProduct { get; set; }
+    private string? EditErrorMessage { get; set; }
     private string? StatusMessage { get; set; }
 
     protected override async Task OnInitializedAsync()
@@ -94,6 +95,7 @@ public partial class ProductsPage : IDisposable
         }
 
         _isSaving = true;
+        EditErrorMessage = null;
         try
         {
             var updated = await ProductsService.UpdateProductAsync(model, token);
@@ -103,6 +105,7 @@ public partial class ProductsPage : IDisposable
                 if (string.Equals(EditingProduct?.Id, updated.Id, StringComparison.Ordinal))
                 {
                     EditingProduct = null;
+                    EditErrorMessage = null;
                 }
 
                 StatusMessage = $"Updated \"{updated.Name}\".";
@@ -112,6 +115,13 @@ public partial class ProductsPage : IDisposable
         {
             // Cancelled due to component disposal.
         }
+        catch (Exception ex) when (ex is ArgumentException or KeyNotFoundException)
+        {
+            if (!token.IsCancellationRequested)
+            {
+                EditErrorMessage = ex.Message;
+            }
+        }
         finally
         {
             _isSaving = false;
@@ -120,11 +130,13 @@ public partial class ProductsPage : IDisposable
 
     private void OpenEditModal(ProductItem product)
     {
+        EditErrorMessage = null;
         EditingProduct = ProductEditModel.FromProduct(product);
     }
 
     private void CloseEditModal()
     {
+        EditErrorMessage = null;
         EditingProduct = null;
     }
 
@@ -225,27 +237,32 @@ public partial class ProductsPage : IDisposable
             _disposeCts = null;
         }
 
-        if (loadCts is not null)
+        try
         {
-            try
+            if (loadCts is not null)
             {
-                loadCts.Cancel();
-            }
-            finally
-            {
-                loadCts.Dispose();
+                try
+                {
+                    loadCts.Cancel();
+                }
+                finally
+                {
+                    loadCts.Dispose();
+                }
             }
         }
-
-        if (disposeCts is not null)
+        finally
         {
-            try
+            if (disposeCts is not null)
             {
-                disposeCts.Cancel();
-            }
-            finally
-            {
-                disposeCts.Dispose();
+                try
+                {
+                    disposeCts.Cancel();
+                }
+                finally
+                {
+                    disposeCts.Dispose();
+                }
             }
         }
     }

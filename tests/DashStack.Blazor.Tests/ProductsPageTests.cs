@@ -125,6 +125,66 @@ public sealed class ProductsPageTests
         await Assert.That(cut.Find("[role='status']").TextContent).Contains("Promotion selected");
     }
 
+    [Test]
+    public async Task EditingProductRejectsNameShorterThanTwoCharactersAfterTrimming()
+    {
+        await using BunitContext context = new();
+        context.Services.AddScoped<IProductsService, MockProductsService>();
+        var module = context.JSInterop.SetupModule(EditProductModalModulePath);
+        module.SetupVoid("activateFocusTrap", _ => true).SetVoidResult();
+        module.SetupVoid("deactivateFocusTrap", _ => true).SetVoidResult();
+
+        var cut = context.Render<ProductsPage>();
+        await cut.Find(".ds-edit-product-btn").ClickAsync(new());
+
+        await cut.Find("#edit-product-name").ChangeAsync(new() { Value = " a " });
+        await cut.Find("form").SubmitAsync();
+
+        await Assert.That(cut.FindAll("[role='dialog']").Count).IsEqualTo(1);
+        await Assert.That(cut.Markup).Contains("Product name must be between 2 and 80 characters.");
+    }
+
+    [Test]
+    public async Task UpdateFailureKeepsModalOpenAndShowsErrorAlert()
+    {
+        await using BunitContext context = new();
+        context.Services.AddSingleton<IProductsService>(new FailingUpdateProductsService());
+        var module = context.JSInterop.SetupModule(EditProductModalModulePath);
+        module.SetupVoid("activateFocusTrap", _ => true).SetVoidResult();
+        module.SetupVoid("deactivateFocusTrap", _ => true).SetVoidResult();
+
+        var cut = context.Render<ProductsPage>();
+        await cut.Find(".ds-edit-product-btn").ClickAsync(new());
+        await cut.Find("form").SubmitAsync();
+
+        await Assert.That(cut.FindAll("[role='dialog']").Count).IsEqualTo(1);
+        await Assert.That(cut.Find("[role='alert']").TextContent).Contains("Update failed");
+    }
+
+    private sealed class FailingUpdateProductsService : IProductsService
+    {
+        private readonly ProductItem _product = new(
+            Id: "p-1",
+            Name: "Product One",
+            Category: "Cat",
+            Price: 10m,
+            Rating: 4,
+            ReviewCount: 5,
+            IsFavorite: false,
+            Images: [new("Front", "bi-box", "blue")]);
+
+        public Task<ProductsSnapshot> GetProductsAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult(new ProductsSnapshot(
+                PromoSlides: [new("Sep 1-10", "Promo", "Sub", "Go", "bi-star", "primary")],
+                Products: [_product]));
+
+        public Task<ProductItem> ToggleFavoriteAsync(string productId, CancellationToken cancellationToken = default) =>
+            throw new NotSupportedException();
+
+        public Task<ProductItem> UpdateProductAsync(ProductEditModel model, CancellationToken cancellationToken = default) =>
+            throw new ArgumentException("Update failed", nameof(model));
+    }
+
     private sealed class DelayedToggleProductsService : IProductsService
     {
         private readonly ProductItem _productOne = new(

@@ -175,7 +175,7 @@ public sealed class MockProductsService : IProductsService
             Category = trimmedCategory,
             Price = Math.Clamp(model.Price, 0.01m, 999999.99m),
             Rating = Math.Clamp(model.Rating, 1, 5),
-            ReviewCount = Math.Max(0, model.ReviewCount),
+            ReviewCount = Math.Clamp(model.ReviewCount, 0, 1_000_000),
         };
         _products[index] = updated;
 

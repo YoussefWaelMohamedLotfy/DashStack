@@ -25,7 +25,7 @@ public sealed record ProductItem(
     bool IsFavorite,
     IReadOnlyList<ProductImageSlide> Images);
 
-public sealed class ProductEditModel
+public sealed class ProductEditModel : IValidatableObject
 {
     public string Id { get; set; } = string.Empty;
 
@@ -49,8 +49,25 @@ public sealed class ProductEditModel
     [Range(1, 5, ErrorMessage = "Rating must be between 1 and 5.")]
     public int Rating { get; set; } = 4;
 
-    [Range(0, 1000000, ErrorMessage = "Review count cannot be negative.")]
+    [Range(0, 1000000, ErrorMessage = "Review count must be between 0 and 1,000,000.")]
     public int ReviewCount { get; set; }
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        if (!string.IsNullOrWhiteSpace(Name) && Name.Trim().Length is < 2 or > 80)
+        {
+            yield return new ValidationResult(
+                "Product name must be between 2 and 80 characters.",
+                [nameof(Name)]);
+        }
+
+        if (!string.IsNullOrWhiteSpace(Category) && Category.Trim().Length > 40)
+        {
+            yield return new ValidationResult(
+                "Category must be 40 characters or fewer.",
+                [nameof(Category)]);
+        }
+    }
 
     public static ProductEditModel FromProduct(ProductItem product)
     {
