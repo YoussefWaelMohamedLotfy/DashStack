@@ -17,30 +17,30 @@ public partial class MainLayout
     private static readonly NavMenuItem[] PrimaryNavItems =
     [
         new("Dashboard", "/", "bi-speedometer2", NavLinkMatch.All, IsAvailable: true),
-        new("Products", "/products", "bi-grid", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Products", "/products", "bi-grid", NavLinkMatch.Prefix, IsAvailable: true),
         new("Favorites", "/favorites", "bi-heart", NavLinkMatch.Prefix, IsAvailable: true),
-        new("Inbox", "/inbox", "bi-chat-left-text", NavLinkMatch.Prefix, IsAvailable: false),
-        new("Order Lists", "/orders", "bi-card-checklist", NavLinkMatch.Prefix, IsAvailable: false),
-        new("Product Stock", "/stock", "bi-box-seam", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Inbox", "/inbox", "bi-chat-left-text", NavLinkMatch.Prefix, IsAvailable: true),
+        new("Order Lists", "/orders", "bi-card-checklist", NavLinkMatch.Prefix, IsAvailable: true),
+        new("Product Stock", "/stock", "bi-box-seam", NavLinkMatch.Prefix, IsAvailable: true),
     ];
 
     private static readonly NavMenuItem[] PageNavItems =
     [
-        new("Pricing", "/pricing", "bi-gift", NavLinkMatch.Prefix, IsAvailable: false),
-        new("Calendar", "/calendar", "bi-calendar3", NavLinkMatch.Prefix, IsAvailable: false),
-        new("To-Do", "/todo", "bi-clipboard-check", NavLinkMatch.Prefix, IsAvailable: false),
-        new("Contact", "/contact", "bi-people", NavLinkMatch.Prefix, IsAvailable: false),
-        new("Invoice", "/invoice", "bi-receipt", NavLinkMatch.Prefix, IsAvailable: false),
-        new("UI Elements", "/ui-elements", "bi-bar-chart", NavLinkMatch.Prefix, IsAvailable: false),
-        new("Team", "/team", "bi-person-badge", NavLinkMatch.Prefix, IsAvailable: false),
-        new("Table", "/table", "bi-table", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Pricing", "/pricing", "bi-gift", NavLinkMatch.Prefix, IsAvailable: true),
+        new("Calendar", "/calendar", "bi-calendar3", NavLinkMatch.Prefix, IsAvailable: true),
+        new("To-Do", "/todo", "bi-clipboard-check", NavLinkMatch.Prefix, IsAvailable: true),
+        new("Contact", "/contact", "bi-people", NavLinkMatch.Prefix, IsAvailable: true),
+        new("Invoice", "/invoice", "bi-receipt", NavLinkMatch.Prefix, IsAvailable: true),
+        new("UI Elements", "/ui-elements", "bi-bar-chart", NavLinkMatch.Prefix, IsAvailable: true),
+        new("Team", "/team", "bi-person-badge", NavLinkMatch.Prefix, IsAvailable: true),
+        new("Table", "/table", "bi-table", NavLinkMatch.Prefix, IsAvailable: true),
     ];
 
     private static readonly NavMenuItem[] FooterNavItems =
     [
-        new("Settings", "/settings", "bi-gear", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Settings", "/settings", "bi-gear", NavLinkMatch.Prefix, IsAvailable: true),
         // Links to /login while auth is mock-only; replace with a sign-out action once real authentication state is added.
-        new("Logout", "/login", "bi-box-arrow-right", NavLinkMatch.Prefix, IsAvailable: false),
+        new("Logout", "/login", "bi-box-arrow-right", NavLinkMatch.Prefix, IsAvailable: true),
     ];
 
     protected override async Task OnAfterRenderAsync(bool firstRender)

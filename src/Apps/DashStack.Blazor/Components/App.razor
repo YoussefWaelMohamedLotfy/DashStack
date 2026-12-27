@@ -67,61 +67,65 @@
                 }
             }
 
-            return {
-                open: function (modalElement) {
-                    if (!modalElement) {
+            function open(modalElement) {
+                if (!modalElement) {
+                    return;
+                }
+
+                if (trapHandler) {
+                    document.removeEventListener('keydown', trapHandler);
+                }
+
+                if (!activeModal || !activeModal.contains(document.activeElement)) {
+                    previousFocus = document.activeElement;
+                }
+
+                activeModal = modalElement;
+                trapHandler = function (event) {
+                    if (event.key !== 'Tab') {
                         return;
                     }
 
-                    if (trapHandler) {
-                        document.removeEventListener('keydown', trapHandler);
+                    if (!modalElement.isConnected) {
+                        close();
+                        return;
                     }
-
-                    if (!activeModal || !activeModal.contains(document.activeElement)) {
-                        previousFocus = document.activeElement;
-                    }
-
-                    activeModal = modalElement;
-                    trapHandler = function (event) {
-                        if (event.key !== 'Tab') {
-                            return;
-                        }
-
-                        if (!modalElement.isConnected) {
-                            close();
-                            return;
-                        }
-
-                        const focusable = getFocusable(modalElement);
-                        if (focusable.length === 0) {
-                            event.preventDefault();
-                            modalElement.focus();
-                            return;
-                        }
-
-                        const first = focusable[0];
-                        const last = focusable[focusable.length - 1];
-                        if (event.shiftKey) {
-                            if (document.activeElement === first || !modalElement.contains(document.activeElement)) {
-                                event.preventDefault();
-                                last.focus();
-                            }
-                        } else if (document.activeElement === last || !modalElement.contains(document.activeElement)) {
-                            event.preventDefault();
-                            first.focus();
-                        }
-                    };
-
-                    document.addEventListener('keydown', trapHandler);
 
                     const focusable = getFocusable(modalElement);
-                    if (focusable.length > 0) {
-                        focusable[0].focus();
-                    } else {
+                    if (focusable.length === 0) {
+                        event.preventDefault();
                         modalElement.focus();
+                        return;
                     }
-                },
-                close: close
+
+                    const first = focusable[0];
+                    const last = focusable[focusable.length - 1];
+                    if (event.shiftKey) {
+                        if (document.activeElement === first || !modalElement.contains(document.activeElement)) {
+                            event.preventDefault();
+                            last.focus();
+                        }
+                    } else if (document.activeElement === last || !modalElement.contains(document.activeElement)) {
+                        event.preventDefault();
+                        first.focus();
+                    }
+                };
+
+                document.addEventListener('keydown', trapHandler);
+
+                const focusable = getFocusable(modalElement);
+                if (focusable.length > 0) {
+                    focusable[0].focus();
+                } else {
+                    modalElement.focus();
+                }
+            }
+
+            return {
+                open: open,
+                close: close,
+                trapFocus: open,
+                releaseFocus: close
             };
         })();
     </script>
