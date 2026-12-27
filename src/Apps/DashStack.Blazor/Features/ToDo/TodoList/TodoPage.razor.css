@@ -1,0 +1,330 @@
+.ds-todo-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.ds-todo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.ds-todo-add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 147px;
+    height: 48px;
+    padding: 0 1.25rem;
+    border-radius: 6px;
+    border: none;
+    background-color: var(--ds-primary);
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ds-todo-add-btn:hover,
+.ds-todo-add-btn:focus-visible {
+    background-color: var(--ds-primary-hover);
+    color: #FFFFFF;
+}
+
+.ds-todo-add-btn:focus-visible {
+    outline: 2px solid var(--ds-primary);
+    outline-offset: 2px;
+}
+
+.ds-todo-add-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 93px;
+    padding: 1.25rem 1.75rem;
+    border-radius: var(--ds-card-radius);
+    border: 1px solid var(--ds-border-subtle);
+    box-shadow: var(--ds-card-shadow);
+    background-color: var(--ds-surface);
+}
+
+.ds-todo-add-field {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.ds-todo-input {
+    background-color: var(--ds-surface-subtle);
+    border: 1px solid var(--ds-border);
+    color: var(--ds-text);
+    border-radius: 8px;
+    min-height: 44px;
+    padding: 0.625rem 0.9rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.ds-todo-input::placeholder {
+    color: var(--ds-text-muted);
+}
+
+.ds-todo-input:focus {
+    background-color: var(--ds-surface);
+    border-color: var(--ds-primary);
+    color: var(--ds-text);
+    box-shadow: 0 0 0 0.2rem var(--ds-primary-soft);
+}
+
+.ds-todo-validation {
+    margin: 0.4rem 0 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ds-danger);
+}
+
+.ds-todo-add-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.ds-todo-save-btn {
+    min-width: 96px;
+    height: 44px;
+    border-radius: 6px;
+    border: none;
+    background-color: var(--ds-primary);
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.ds-todo-save-btn:hover,
+.ds-todo-save-btn:focus-visible {
+    background-color: var(--ds-primary-hover);
+    color: #FFFFFF;
+}
+
+.ds-todo-cancel-btn {
+    min-width: 96px;
+    height: 44px;
+    border-radius: 6px;
+    border: 1px solid var(--ds-border);
+    background-color: var(--ds-surface-subtle);
+    color: var(--ds-text-secondary);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.ds-todo-cancel-btn:hover,
+.ds-todo-cancel-btn:focus-visible {
+    background-color: var(--ds-border-subtle);
+    color: var(--ds-text);
+}
+
+.ds-todo-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.ds-todo-empty {
+    min-height: 180px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    text-align: center;
+    color: var(--ds-text-secondary);
+}
+
+.ds-todo-empty-icon {
+    font-size: 2rem;
+    color: var(--ds-text-muted);
+}
+
+::deep .ds-todo-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 93px;
+    padding: 1.25rem 1.75rem;
+    border-radius: var(--ds-card-radius);
+    border: 1px solid var(--ds-border-subtle);
+    box-shadow: var(--ds-card-shadow);
+    background-color: var(--ds-surface);
+    color: var(--ds-text);
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+::deep .ds-todo-card-important {
+    background-color: var(--ds-primary);
+    border-color: var(--ds-primary);
+    color: #FFFFFF;
+}
+
+::deep .ds-todo-main {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+::deep .ds-todo-checkbox {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    border-radius: 6px;
+    border: 1.5px solid var(--ds-border-strong);
+    background-color: var(--ds-surface);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+::deep .ds-todo-checkbox:checked {
+    background-color: var(--ds-primary);
+    border-color: var(--ds-primary);
+}
+
+::deep .ds-todo-checkbox:focus-visible {
+    border-color: var(--ds-primary);
+    box-shadow: 0 0 0 0.2rem var(--ds-primary-soft);
+}
+
+::deep .ds-todo-card-important .ds-todo-checkbox {
+    border-color: rgba(255, 255, 255, 0.75);
+    background-color: transparent;
+}
+
+::deep .ds-todo-card-important .ds-todo-checkbox:checked {
+    background-color: #FFFFFF;
+    border-color: #FFFFFF;
+    --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%234880FF' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+}
+
+::deep .ds-todo-title {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: inherit;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+::deep .ds-todo-title-completed {
+    text-decoration: line-through;
+    color: var(--ds-text-muted);
+}
+
+::deep .ds-todo-card-important .ds-todo-title-completed {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+::deep .ds-todo-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+::deep .ds-todo-icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--ds-text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+::deep .ds-todo-icon-btn:hover {
+    background-color: var(--ds-surface-subtle);
+    color: var(--ds-text);
+}
+
+::deep .ds-todo-icon-btn:focus-visible {
+    outline: 2px solid var(--ds-primary);
+    outline-offset: 2px;
+}
+
+::deep .ds-todo-star-active {
+    color: var(--ds-warning);
+}
+
+::deep .ds-todo-delete-btn {
+    border-color: var(--ds-border-subtle);
+}
+
+::deep .ds-todo-delete-btn:hover {
+    border-color: var(--ds-danger-soft);
+    background-color: var(--ds-danger-soft);
+    color: var(--ds-danger);
+}
+
+::deep .ds-todo-card-important .ds-todo-icon-btn {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+::deep .ds-todo-card-important .ds-todo-icon-btn:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+}
+
+::deep .ds-todo-card-important .ds-todo-icon-btn:focus-visible {
+    outline-color: #FFFFFF;
+}
+
+::deep .ds-todo-card-important .ds-todo-star-active {
+    color: var(--ds-warning);
+}
+
+::deep .ds-todo-card-important .ds-todo-delete-btn {
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+[data-bs-theme="dark"] .ds-todo-cancel-btn:hover,
+[data-bs-theme="dark"] .ds-todo-cancel-btn:focus-visible {
+    background-color: var(--ds-border-strong);
+}
+
+@media (max-width: 575.98px) {
+    .ds-todo-add-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.1rem;
+    }
+
+    .ds-todo-add-actions {
+        justify-content: flex-end;
+    }
+
+    ::deep .ds-todo-card {
+        padding: 1rem 1.1rem;
+    }
+
+    ::deep .ds-todo-main {
+        gap: 0.85rem;
+    }
+
+    ::deep .ds-todo-actions {
+        gap: 0.4rem;
+    }
+}

@@ -1,0 +1,87 @@
+@page "/todo"
+
+<PageTitle>To-Do List - DashStack</PageTitle>
+
+<div class="ds-todo-page">
+    <header class="ds-todo-header">
+        <h1 class="ds-page-title mb-0">To-Do List</h1>
+        <button type="button"
+                class="btn ds-todo-add-btn"
+                aria-expanded="@(IsAdding ? "true" : "false")"
+                aria-controls="ds-todo-add-form"
+                @onclick="ToggleAddForm">
+            @if (IsAdding)
+            {
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+                <span>Cancel</span>
+            }
+            else
+            {
+                <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                <span>Add New Task</span>
+            }
+        </button>
+    </header>
+
+    @if (IsAdding)
+    {
+        <form id="ds-todo-add-form"
+              class="ds-card ds-todo-add-card"
+              aria-label="Add new task"
+              @onsubmit="AddTaskAsync"
+              @onsubmit:preventDefault="true">
+            <div class="ds-todo-add-field">
+                <label for="ds-new-task-input" class="visually-hidden">New task title</label>
+                <input id="ds-new-task-input"
+                       type="text"
+                       class="form-control ds-todo-input"
+                       placeholder="Write your task name here"
+                       maxlength="200"
+                       aria-invalid="@(HasValidationError ? "true" : "false")"
+                       aria-describedby="@(HasValidationError ? "ds-new-task-error" : null)"
+                       @bind="NewTaskTitle"
+                       @bind:event="oninput" />
+                @if (HasValidationError)
+                {
+                    <p id="ds-new-task-error" class="ds-todo-validation" role="alert">
+                        @ValidationMessage
+                    </p>
+                }
+            </div>
+
+            <div class="ds-todo-add-actions">
+                <button type="submit" class="btn ds-todo-save-btn">Save</button>
+                <button type="button" class="btn ds-todo-cancel-btn" @onclick="CancelAdd">Cancel</button>
+            </div>
+        </form>
+    }
+
+    @if (Items is null)
+    {
+        <div class="ds-card p-4 text-center text-secondary">
+            <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+            Loading tasks...
+        </div>
+    }
+    else if (Items.Count == 0)
+    {
+        <div class="ds-card ds-todo-empty" role="status">
+            <i class="bi bi-check2-square ds-todo-empty-icon" aria-hidden="true"></i>
+            <p class="mb-0">No tasks yet. Click "+ Add New Task" to create one.</p>
+        </div>
+    }
+    else
+    {
+        <ul class="ds-todo-list" aria-label="To-do tasks">
+            @foreach (var item in Items)
+            {
+                <li @key="item.Id">
+                    <TodoItemCard Item="@item"
+                                  OnToggleComplete="ToggleCompleteAsync"
+                                  OnToggleImportant="ToggleImportantAsync"
+                                  OnDelete="DeleteAsync" />
+                </li>
+            }
+        </ul>
+    }
+</div>
