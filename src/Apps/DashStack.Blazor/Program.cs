@@ -1,4 +1,5 @@
 using DashStack.Blazor.Components;
+using DashStack.Blazor.Features.Calendar.Services;
 using DashStack.Blazor.Features.Dashboard.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,8 +12,9 @@ builder.Services.AddRazorComponents()
 
 builder.Services.AddBootstrapBlazor();
 
-// Feature services (replace MockDashboardService with HTTP client implementation when backend is ready).
+// Feature services (replace mock services with HTTP client implementations when backend is ready).
 builder.Services.AddScoped<IDashboardService, MockDashboardService>();
+builder.Services.AddScoped<ICalendarService, MockCalendarService>();
 
 var app = builder.Build();
 
