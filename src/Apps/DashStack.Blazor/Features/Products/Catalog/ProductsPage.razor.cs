@@ -7,7 +7,10 @@ namespace DashStack.Blazor.Features.Products.Catalog;
 
 public partial class ProductsPage : IDisposable
 {
+    private readonly Lock _ctsLock = new();
+    private CancellationTokenSource? _disposeCts = new();
     private CancellationTokenSource? _loadCts;
+    private bool _disposed;
 
     [Inject]
     private IProductsService ProductsService { get; set; } = default!;
@@ -23,7 +26,11 @@ public partial class ProductsPage : IDisposable
 
     private async Task LoadProductsAsync()
     {
-        var token = await BeginOperationAsync();
+        var token = await BeginLoadAsync();
+        if (token.IsCancellationRequested)
+        {
+            return;
+        }
 
         try
         {
@@ -35,13 +42,17 @@ public partial class ProductsPage : IDisposable
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
-            // Superseded by a newer request or component disposal.
+            // Superseded by a newer load request or component disposal.
         }
     }
 
     private async Task HandleToggleFavoriteAsync(string productId)
     {
-        var token = await BeginOperationAsync();
+        var token = GetMutationToken();
+        if (token.IsCancellationRequested)
+        {
+            return;
+        }
 
         try
         {
@@ -53,13 +64,17 @@ public partial class ProductsPage : IDisposable
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
-            // Superseded by a newer request or component disposal.
+            // Cancelled due to component disposal.
         }
     }
 
     private async Task HandleSaveProductAsync(ProductEditModel model)
     {
-        var token = await BeginOperationAsync();
+        var token = GetMutationToken();
+        if (token.IsCancellationRequested)
+        {
+            return;
+        }
 
         try
         {
@@ -73,7 +88,7 @@ public partial class ProductsPage : IDisposable
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
-            // Superseded by a newer request or component disposal.
+            // Cancelled due to component disposal.
         }
     }
 
@@ -111,11 +126,24 @@ public partial class ProductsPage : IDisposable
         Snapshot = Snapshot with { Products = updatedList };
     }
 
-    private async Task<CancellationToken> BeginOperationAsync()
+    private async Task<CancellationToken> BeginLoadAsync()
     {
-        var cts = new CancellationTokenSource();
-        var token = cts.Token;
-        var previousCts = Interlocked.Exchange(ref _loadCts, cts);
+        CancellationTokenSource? previousCts;
+        CancellationToken token;
+
+        lock (_ctsLock)
+        {
+            if (_disposed || _disposeCts is null)
+            {
+                return new CancellationToken(canceled: true);
+            }
+
+            var cts = CancellationTokenSource.CreateLinkedTokenSource(_disposeCts.Token);
+            token = cts.Token;
+            previousCts = _loadCts;
+            _loadCts = cts;
+        }
+
         if (previousCts is not null)
         {
             await previousCts.CancelAsync();
@@ -123,6 +151,16 @@ public partial class ProductsPage : IDisposable
         }
 
         return token;
+    }
+
+    private CancellationToken GetMutationToken()
+    {
+        lock (_ctsLock)
+        {
+            return _disposed || _disposeCts is null
+                ? new CancellationToken(canceled: true)
+                : _disposeCts.Token;
+        }
     }
 
     public void Dispose()
@@ -138,13 +176,33 @@ public partial class ProductsPage : IDisposable
             return;
         }
 
-        var cts = Interlocked.Exchange(ref _loadCts, null);
-        if (cts is null)
+        CancellationTokenSource? loadCts;
+        CancellationTokenSource? disposeCts;
+
+        lock (_ctsLock)
         {
-            return;
+            if (_disposed)
+            {
+                return;
+            }
+
+            _disposed = true;
+            loadCts = _loadCts;
+            _loadCts = null;
+            disposeCts = _disposeCts;
+            _disposeCts = null;
         }
 
-        cts.Cancel();
-        cts.Dispose();
+        if (loadCts is not null)
+        {
+            loadCts.Cancel();
+            loadCts.Dispose();
+        }
+
+        if (disposeCts is not null)
+        {
+            disposeCts.Cancel();
+            disposeCts.Dispose();
+        }
     }
 }

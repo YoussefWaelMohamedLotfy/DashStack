@@ -146,12 +146,34 @@ public sealed class MockProductsService : IProductsService
         ArgumentNullException.ThrowIfNull(model);
         ArgumentException.ThrowIfNullOrWhiteSpace(model.Id);
 
+        if (string.IsNullOrWhiteSpace(model.Name))
+        {
+            throw new ArgumentException("Product name is required.", nameof(model));
+        }
+
+        var trimmedName = model.Name.Trim();
+        if (trimmedName.Length is < 2 or > 80)
+        {
+            throw new ArgumentException("Product name must be between 2 and 80 characters after trimming.", nameof(model));
+        }
+
+        if (string.IsNullOrWhiteSpace(model.Category))
+        {
+            throw new ArgumentException("Category is required.", nameof(model));
+        }
+
+        var trimmedCategory = model.Category.Trim();
+        if (trimmedCategory.Length > 40)
+        {
+            throw new ArgumentException("Category must be 40 characters or fewer after trimming.", nameof(model));
+        }
+
         var index = FindProductIndex(model.Id);
         var updated = _products[index] with
         {
-            Name = model.Name.Trim(),
-            Category = model.Category.Trim(),
-            Price = model.Price,
+            Name = trimmedName,
+            Category = trimmedCategory,
+            Price = Math.Clamp(model.Price, 0.01m, 999999.99m),
             Rating = Math.Clamp(model.Rating, 1, 5),
             ReviewCount = Math.Max(0, model.ReviewCount),
         };

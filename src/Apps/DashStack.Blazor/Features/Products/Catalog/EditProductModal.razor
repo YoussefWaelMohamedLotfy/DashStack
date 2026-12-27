@@ -4,7 +4,8 @@
 @if (Model is not null)
 {
     <div class="ds-modal-backdrop" @onclick="HandleBackdropClickAsync">
-        <div class="ds-card ds-modal-dialog"
+        <div @ref="_dialogRef"
+             class="ds-card ds-modal-dialog"
              role="dialog"
              aria-modal="true"
              aria-labelledby="ds-edit-product-title"

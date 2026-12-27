@@ -33,6 +33,7 @@ public sealed class ProductCardTests
         await Assert.That(cut.FindAll(".ds-star-empty").Count).IsEqualTo(1);
         await Assert.That(cut.Find(".ds-review-count").TextContent).IsEqualTo("(131)");
         await Assert.That(cut.Find(".ds-product-view-badge").TextContent).IsEqualTo("Front view");
+        await Assert.That(cut.Find(".ds-edit-product-btn").GetAttribute("aria-label")).IsEqualTo("Edit Test Watch");
 
         await cut.Find(".ds-product-arrow-next").ClickAsync(new());
         await Assert.That(cut.Find(".ds-product-view-badge").TextContent).IsEqualTo("Side profile");

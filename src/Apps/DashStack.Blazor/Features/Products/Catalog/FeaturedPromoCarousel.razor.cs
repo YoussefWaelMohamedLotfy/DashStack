@@ -14,8 +14,15 @@ public partial class FeaturedPromoCarousel
     [Parameter]
     public EventCallback<PromoBannerSlide> OnActionClicked { get; set; }
 
+    private int ActiveIndex => Slides.Count == 0 ? 0 : Math.Clamp(_activeIndex, 0, Slides.Count - 1);
+
     private PromoBannerSlide? CurrentSlide =>
-        Slides.Count == 0 ? null : Slides[Math.Clamp(_activeIndex, 0, Slides.Count - 1)];
+        Slides.Count == 0 ? null : Slides[ActiveIndex];
+
+    protected override void OnParametersSet()
+    {
+        _activeIndex = ActiveIndex;
+    }
 
     private string ThemeVariantCssClass => CurrentSlide?.ThemeVariant switch
     {
@@ -31,7 +38,7 @@ public partial class FeaturedPromoCarousel
             return;
         }
 
-        _activeIndex = (_activeIndex - 1 + Slides.Count) % Slides.Count;
+        _activeIndex = (ActiveIndex - 1 + Slides.Count) % Slides.Count;
     }
 
     private void ShowNextSlide()
@@ -41,7 +48,7 @@ public partial class FeaturedPromoCarousel
             return;
         }
 
-        _activeIndex = (_activeIndex + 1) % Slides.Count;
+        _activeIndex = (ActiveIndex + 1) % Slides.Count;
     }
 
     private void GoToSlide(int index)

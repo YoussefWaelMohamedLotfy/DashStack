@@ -1,6 +1,7 @@
 using Bunit;
 
 using DashStack.Blazor.Features.Products.Catalog;
+using DashStack.Blazor.Features.Products.Models;
 using DashStack.Blazor.Features.Products.Services;
 
 using Microsoft.Extensions.DependencyInjection;
@@ -9,6 +10,8 @@ namespace DashStack.Blazor.Tests;
 
 public sealed class ProductsPageTests
 {
+    private const string EditProductModalModulePath = "./Features/Products/Catalog/EditProductModal.razor.js";
+
     [Test]
     public async Task RendersPromoBannerAndProductGridOnInitialization()
     {
@@ -46,11 +49,15 @@ public sealed class ProductsPageTests
     {
         await using BunitContext context = new();
         context.Services.AddScoped<IProductsService, MockProductsService>();
+        var module = context.JSInterop.SetupModule(EditProductModalModulePath);
+        module.SetupVoid("activateFocusTrap", _ => true).SetVoidResult();
+        module.SetupVoid("deactivateFocusTrap", _ => true).SetVoidResult();
 
         var cut = context.Render<ProductsPage>();
         await cut.Find(".ds-edit-product-btn").ClickAsync(new());
 
         await Assert.That(cut.Find("[role='dialog']")).IsNotNull();
+        module.VerifyInvoke("activateFocusTrap");
 
         await cut.Find("#edit-product-name").ChangeAsync(new() { Value = "Apple Watch SE" });
         await cut.Find("#edit-product-price").ChangeAsync(new() { Value = "249.99" });
@@ -60,6 +67,48 @@ public sealed class ProductsPageTests
         await Assert.That(cut.Markup).Contains("Apple Watch SE");
         await Assert.That(cut.Markup).Contains("$249.99");
         await Assert.That(cut.Find("[role='status']").TextContent).Contains("Apple Watch SE");
+        var deactivateInvocation = module.VerifyInvoke("deactivateFocusTrap");
+        await Assert.That(deactivateInvocation.Arguments[1] is true).IsTrue();
+    }
+
+    [Test]
+    public async Task PressingEscapeClosesEditModalAndRestoresFocus()
+    {
+        await using BunitContext context = new();
+        context.Services.AddScoped<IProductsService, MockProductsService>();
+        var module = context.JSInterop.SetupModule(EditProductModalModulePath);
+        module.SetupVoid("activateFocusTrap", _ => true).SetVoidResult();
+        module.SetupVoid("deactivateFocusTrap", _ => true).SetVoidResult();
+
+        var cut = context.Render<ProductsPage>();
+        await cut.Find(".ds-edit-product-btn").ClickAsync(new());
+
+        await cut.Find("[role='dialog']").KeyDownAsync(Key.Escape);
+
+        await Assert.That(cut.FindAll("[role='dialog']").Count).IsEqualTo(0);
+        var deactivateInvocation = module.VerifyInvoke("deactivateFocusTrap");
+        await Assert.That(deactivateInvocation.Arguments[1] is true).IsTrue();
+    }
+
+    [Test]
+    public async Task ConcurrentFavoriteTogglesDoNotCancelEachOther()
+    {
+        await using BunitContext context = new();
+        DelayedToggleProductsService service = new();
+        context.Services.AddSingleton<IProductsService>(service);
+
+        var cut = context.Render<ProductsPage>();
+        var firstTask = cut.Find("button[aria-label='Add Product One to favorites']").ClickAsync(new());
+        var secondTask = cut.Find("button[aria-label='Add Product Two to favorites']").ClickAsync(new());
+
+        await Assert.That(service.FirstCancelled).IsFalse();
+        await Assert.That(service.SecondCancelled).IsFalse();
+
+        service.CompleteAll();
+        await Task.WhenAll(firstTask, secondTask);
+
+        await Assert.That(cut.Find("button[aria-label='Remove Product One from favorites']").GetAttribute("aria-pressed")).IsEqualTo("true");
+        await Assert.That(cut.Find("button[aria-label='Remove Product Two from favorites']").GetAttribute("aria-pressed")).IsEqualTo("true");
     }
 
     [Test]
@@ -72,5 +121,59 @@ public sealed class ProductsPageTests
         await cut.Find(".ds-promo-cta").ClickAsync(new());
 
         await Assert.That(cut.Find("[role='status']").TextContent).Contains("Promotion selected");
+    }
+
+    private sealed class DelayedToggleProductsService : IProductsService
+    {
+        private readonly ProductItem _productOne = new(
+            Id: "p-1",
+            Name: "Product One",
+            Category: "Cat",
+            Price: 10m,
+            Rating: 4,
+            ReviewCount: 5,
+            IsFavorite: false,
+            Images: [new("Front", "bi-box", "blue")]);
+
+        private readonly ProductItem _productTwo = new(
+            Id: "p-2",
+            Name: "Product Two",
+            Category: "Cat",
+            Price: 20m,
+            Rating: 5,
+            ReviewCount: 8,
+            IsFavorite: false,
+            Images: [new("Front", "bi-box", "teal")]);
+
+        private readonly TaskCompletionSource _gate = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        private CancellationToken _firstToken;
+        private CancellationToken _secondToken;
+
+        public bool FirstCancelled => _firstToken.IsCancellationRequested;
+        public bool SecondCancelled => _secondToken.IsCancellationRequested;
+
+        public Task<ProductsSnapshot> GetProductsAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult(new ProductsSnapshot(
+                PromoSlides: [new("Sep 1-10", "Promo", "Sub", "Go", "bi-star", "primary")],
+                Products: [_productOne, _productTwo]));
+
+        public async Task<ProductItem> ToggleFavoriteAsync(string productId, CancellationToken cancellationToken = default)
+        {
+            if (string.Equals(productId, _productOne.Id, StringComparison.Ordinal))
+            {
+                _firstToken = cancellationToken;
+                await _gate.Task.WaitAsync(cancellationToken);
+                return _productOne with { IsFavorite = true };
+            }
+
+            _secondToken = cancellationToken;
+            await _gate.Task.WaitAsync(cancellationToken);
+            return _productTwo with { IsFavorite = true };
+        }
+
+        public Task<ProductItem> UpdateProductAsync(ProductEditModel model, CancellationToken cancellationToken = default) =>
+            throw new NotSupportedException();
+
+        public void CompleteAll() => _gate.TrySetResult();
     }
 }

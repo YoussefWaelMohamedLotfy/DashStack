@@ -37,7 +37,13 @@ public sealed class ProductEditModel
     [StringLength(40, ErrorMessage = "Category must be 40 characters or fewer.")]
     public string Category { get; set; } = string.Empty;
 
-    [Range(typeof(decimal), "0.01", "999999.99", ErrorMessage = "Price must be between $0.01 and $999,999.99.")]
+    [Range(
+        typeof(decimal),
+        "0.01",
+        "999999.99",
+        ParseLimitsInInvariantCulture = true,
+        ConvertValueInInvariantCulture = true,
+        ErrorMessage = "Price must be between $0.01 and $999,999.99.")]
     public decimal Price { get; set; }
 
     [Range(1, 5, ErrorMessage = "Rating must be between 1 and 5.")]
