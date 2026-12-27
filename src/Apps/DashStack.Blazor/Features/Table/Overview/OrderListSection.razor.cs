@@ -35,6 +35,7 @@ public partial class OrderListSection
         return order.Id.Contains(query, StringComparison.OrdinalIgnoreCase)
             || order.CustomerName.Contains(query, StringComparison.OrdinalIgnoreCase)
             || order.Address.Contains(query, StringComparison.OrdinalIgnoreCase)
+            || order.DateText.Contains(query, StringComparison.OrdinalIgnoreCase)
             || order.Type.Contains(query, StringComparison.OrdinalIgnoreCase)
             || GetStatusLabel(order.Status).Contains(query, StringComparison.OrdinalIgnoreCase);
     }
