@@ -1,9 +1,9 @@
 const FOCUSABLE_SELECTOR = [
     'a[href]',
-    'button:not([disabled])',
-    'input:not([disabled]):not([type="hidden"])',
-    'select:not([disabled])',
-    'textarea:not([disabled])',
+    'button:not(:disabled)',
+    'input:not(:disabled):not([type="hidden"])',
+    'select:not(:disabled)',
+    'textarea:not(:disabled)',
     '[tabindex]:not([tabindex="-1"])'
 ].join(', ');
 
@@ -34,7 +34,7 @@ export function activateFocusTrap(trapId, dialogElement) {
         : null;
 
     const handleKeyDown = (event) => {
-        if (event.key !== 'Tab') {
+        if (event.key !== 'Tab' || !activeTraps.has(trapId) || !dialogElement.isConnected) {
             return;
         }
 
@@ -60,8 +60,22 @@ export function activateFocusTrap(trapId, dialogElement) {
         }
     };
 
-    dialogElement.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('keydown', handleKeyDown);
     activeTraps.set(trapId, { dialogElement, handleKeyDown, previousFocus });
+
+    focusFirstInputOrDialog(dialogElement);
+}
+
+export function focusDialog(dialogElement) {
+    if (dialogElement && dialogElement.isConnected) {
+        dialogElement.focus();
+    }
+}
+
+export function focusFirstInputOrDialog(dialogElement) {
+    if (!dialogElement || !dialogElement.isConnected) {
+        return;
+    }
 
     const focusables = getFocusableElements(dialogElement);
     const initialTarget = focusables.find((element) =>
@@ -75,7 +89,7 @@ export function deactivateFocusTrap(trapId, restoreFocus) {
         return;
     }
 
-    trap.dialogElement.removeEventListener('keydown', trap.handleKeyDown);
+    document.removeEventListener('keydown', trap.handleKeyDown);
     activeTraps.delete(trapId);
 
     if (restoreFocus && trap.previousFocus && document.contains(trap.previousFocus)) {

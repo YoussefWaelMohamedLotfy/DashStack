@@ -3,7 +3,9 @@
 
 @if (Model is not null)
 {
-    <div class="ds-modal-backdrop" @onclick="HandleBackdropClickAsync">
+    <div class="ds-modal-backdrop"
+         @onmousedown="HandleBackdropPointerDown"
+         @onclick="HandleBackdropClickAsync">
         <div @ref="_dialogRef"
              class="ds-card ds-modal-dialog"
              role="dialog"
@@ -11,6 +13,7 @@
              aria-labelledby="ds-edit-product-title"
              tabindex="-1"
              @onkeydown="HandleKeyDownAsync"
+             @onmousedown:stopPropagation="true"
              @onclick:stopPropagation="true">
             <div class="ds-modal-header">
                 <h2 id="ds-edit-product-title" class="ds-modal-title">Edit Product</h2>

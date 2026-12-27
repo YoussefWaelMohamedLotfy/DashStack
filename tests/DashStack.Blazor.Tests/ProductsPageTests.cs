@@ -152,6 +152,8 @@ public sealed class ProductsPageTests
         var module = context.JSInterop.SetupModule(EditProductModalModulePath);
         module.SetupVoid("activateFocusTrap", _ => true).SetVoidResult();
         module.SetupVoid("deactivateFocusTrap", _ => true).SetVoidResult();
+        module.SetupVoid("focusDialog", _ => true).SetVoidResult();
+        module.SetupVoid("focusFirstInputOrDialog", _ => true).SetVoidResult();
 
         var cut = context.Render<ProductsPage>();
         await cut.Find(".ds-edit-product-btn").ClickAsync(new());

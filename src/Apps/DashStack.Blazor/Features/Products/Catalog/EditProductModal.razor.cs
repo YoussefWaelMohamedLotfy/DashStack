@@ -13,8 +13,12 @@ public partial class EditProductModal : IAsyncDisposable
     private Task<IJSObjectReference>? _focusModuleTask;
     private int _modalGeneration;
     private bool _wasOpen;
+    private bool _wasSaving;
+    private bool _backdropPointerDown;
     private bool _pendingFocus;
     private bool _pendingRestore;
+    private bool _pendingSavingFocus;
+    private bool _pendingResumeFocus;
     private bool _disposed;
 
     [Inject]
@@ -41,17 +45,34 @@ public partial class EditProductModal : IAsyncDisposable
         if (isOpen && !_wasOpen)
         {
             _modalGeneration++;
+            _backdropPointerDown = false;
             _pendingFocus = true;
             _pendingRestore = false;
+            _pendingSavingFocus = false;
+            _pendingResumeFocus = false;
         }
         else if (!isOpen && _wasOpen)
         {
             _modalGeneration++;
+            _backdropPointerDown = false;
             _pendingRestore = true;
             _pendingFocus = false;
+            _pendingSavingFocus = false;
+            _pendingResumeFocus = false;
+        }
+        else if (isOpen && IsSaving && !_wasSaving)
+        {
+            _pendingSavingFocus = true;
+            _pendingResumeFocus = false;
+        }
+        else if (isOpen && !IsSaving && _wasSaving)
+        {
+            _pendingResumeFocus = true;
+            _pendingSavingFocus = false;
         }
 
         _wasOpen = isOpen;
+        _wasSaving = isOpen && IsSaving;
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -70,6 +91,16 @@ public partial class EditProductModal : IAsyncDisposable
         {
             _pendingRestore = false;
             await DeactivateFocusTrapAsync(restoreFocus: true);
+        }
+        else if (_pendingSavingFocus && Model is not null)
+        {
+            _pendingSavingFocus = false;
+            await InvokeFocusHelperAsync("focusDialog", _modalGeneration);
+        }
+        else if (_pendingResumeFocus && Model is not null)
+        {
+            _pendingResumeFocus = false;
+            await InvokeFocusHelperAsync("focusFirstInputOrDialog", _modalGeneration);
         }
     }
 
@@ -119,6 +150,29 @@ public partial class EditProductModal : IAsyncDisposable
         }
     }
 
+    private async Task InvokeFocusHelperAsync(string functionName, int generation)
+    {
+        if (_focusModuleTask is null)
+        {
+            return;
+        }
+
+        try
+        {
+            var module = await _focusModuleTask;
+            if (_disposed || !_wasOpen || Model is null || generation != _modalGeneration)
+            {
+                return;
+            }
+
+            await module.InvokeVoidAsync(functionName, _dialogRef);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or ObjectDisposedException or TaskCanceledException)
+        {
+            // Ignore interop failures during circuit teardown or restricted browser environments.
+        }
+    }
+
     private async Task HandleSubmitAsync()
     {
         if (Model is not null && !IsSaving)
@@ -129,7 +183,17 @@ public partial class EditProductModal : IAsyncDisposable
 
     private Task HandleCancelAsync() => IsSaving ? Task.CompletedTask : OnCancel.InvokeAsync();
 
-    private Task HandleBackdropClickAsync() => IsSaving ? Task.CompletedTask : OnCancel.InvokeAsync();
+    private void HandleBackdropPointerDown()
+    {
+        _backdropPointerDown = !IsSaving;
+    }
+
+    private Task HandleBackdropClickAsync()
+    {
+        var shouldClose = _backdropPointerDown && !IsSaving;
+        _backdropPointerDown = false;
+        return shouldClose ? OnCancel.InvokeAsync() : Task.CompletedTask;
+    }
 
     private async Task HandleKeyDownAsync(KeyboardEventArgs e)
     {

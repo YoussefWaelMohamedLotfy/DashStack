@@ -68,12 +68,19 @@ public partial class ProductsPage : IDisposable
             var updated = await ProductsService.ToggleFavoriteAsync(productId, token);
             if (!token.IsCancellationRequested && Snapshot is not null)
             {
-                ReplaceProduct(updated);
+                UpdateFavoriteState(updated.Id, updated.IsFavorite);
             }
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
             // Cancelled due to component disposal.
+        }
+        catch (Exception ex) when (ex is ArgumentException or KeyNotFoundException)
+        {
+            if (!token.IsCancellationRequested)
+            {
+                StatusMessage = ex.Message;
+            }
         }
         finally
         {
@@ -148,6 +155,22 @@ public partial class ProductsPage : IDisposable
     private void DismissStatusMessage()
     {
         StatusMessage = null;
+    }
+
+    private void UpdateFavoriteState(string productId, bool isFavorite)
+    {
+        if (Snapshot is null)
+        {
+            return;
+        }
+
+        var updatedList = Snapshot.Products
+            .Select(p => string.Equals(p.Id, productId, StringComparison.Ordinal)
+                ? p with { IsFavorite = isFavorite }
+                : p)
+            .ToList();
+
+        Snapshot = Snapshot with { Products = updatedList };
     }
 
     private void ReplaceProduct(ProductItem updated)
