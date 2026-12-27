@@ -1,0 +1,144 @@
+@page "/orders"
+
+<PageTitle>Order Lists - DashStack</PageTitle>
+
+<div class="ds-orders-page">
+    <h1 class="ds-page-title">Order Lists</h1>
+
+    <section class="ds-orders-filter-bar" aria-label="Order filters">
+        <div class="ds-filter-segment ds-filter-icon-cell" aria-hidden="true">
+            <i class="bi bi-funnel"></i>
+        </div>
+
+        <div class="ds-filter-segment ds-filter-label-cell">
+            <span>Filter By</span>
+        </div>
+
+        <div class="ds-filter-segment ds-filter-control-cell">
+            <select class="form-select form-select-sm ds-filter-select"
+                    aria-label="Filter by date"
+                    value="@SelectedDateValue"
+                    @onchange="HandleDateChangedAsync">
+                <option value="">Date</option>
+                @foreach (var date in AvailableDates)
+                {
+                    <option value="@FormatDateValue(date)">@FormatDateDisplay(date)</option>
+                }
+            </select>
+        </div>
+
+        <div class="ds-filter-segment ds-filter-control-cell">
+            <select class="form-select form-select-sm ds-filter-select"
+                    aria-label="Filter by order type"
+                    value="@SelectedOrderType"
+                    @onchange="HandleOrderTypeChangedAsync">
+                <option value="">Order Type</option>
+                @foreach (var orderType in AvailableOrderTypes)
+                {
+                    <option value="@orderType">@orderType</option>
+                }
+            </select>
+        </div>
+
+        <div class="ds-filter-segment ds-filter-control-cell">
+            <select class="form-select form-select-sm ds-filter-select"
+                    aria-label="Filter by order status"
+                    value="@SelectedStatusValue"
+                    @onchange="HandleStatusChangedAsync">
+                <option value="">Order Status</option>
+                @foreach (var status in AvailableStatuses)
+                {
+                    <option value="@status">@GetStatusLabel(status)</option>
+                }
+            </select>
+        </div>
+
+        <div class="ds-filter-reset-cell">
+            <button type="button"
+                    class="ds-reset-filter-btn"
+                    aria-label="Reset filters"
+                    @onclick="ResetFiltersAsync">
+                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                <span>Reset Filter</span>
+            </button>
+        </div>
+    </section>
+
+    @if (Result is null)
+    {
+        <div class="ds-card p-4 text-center text-secondary">
+            <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+            Loading orders...
+        </div>
+    }
+    else
+    {
+        <div class="ds-card ds-orders-card">
+            <div class="table-responsive">
+                <table class="table ds-orders-table align-middle mb-0" aria-label="Order list">
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">NAME</th>
+                            <th scope="col">ADDRESS</th>
+                            <th scope="col">DATE</th>
+                            <th scope="col">TYPE</th>
+                            <th scope="col">STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Result.Items.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="6" class="ds-orders-empty">
+                                    No orders match the selected filters.
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var order in Result.Items)
+                            {
+                                <tr>
+                                    <td class="ds-order-id">@order.Id</td>
+                                    <td>@order.CustomerName</td>
+                                    <td>@order.Address</td>
+                                    <td class="text-nowrap">@FormatDateDisplay(order.OrderDate)</td>
+                                    <td>@order.OrderType</td>
+                                    <td>
+                                        <span class="ds-order-status @GetStatusCssClass(order.Status)">
+                                            @GetStatusLabel(order.Status)
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <nav class="ds-orders-pagination" aria-label="Orders pagination">
+            <span class="ds-pagination-summary">
+                Showing @Result.StartIndex-@Result.EndIndex of @Result.TotalCount
+            </span>
+
+            <div class="btn-group ds-pagination-group" role="group" aria-label="Pagination controls">
+                <button type="button"
+                        class="ds-pagination-btn"
+                        aria-label="Previous page"
+                        disabled="@(!Result.HasPreviousPage)"
+                        @onclick="PreviousPageAsync">
+                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                </button>
+                <button type="button"
+                        class="ds-pagination-btn"
+                        aria-label="Next page"
+                        disabled="@(!Result.HasNextPage)"
+                        @onclick="NextPageAsync">
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </button>
+            </div>
+        </nav>
+    }
+</div>
