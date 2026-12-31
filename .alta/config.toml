@@ -23,10 +23,13 @@ script = "pr-comment-handler"
 
 [automations.01a2b466-5121-7e2f-8f7b-36038a458bc4]
 name = "Factory: ngrok Tunnel"
-enabled = true
+enabled = false
 notify = "failures"
-triggers = [{type = "command", command = "pwsh .alta/hooks/start-ngrok.ps1"}]
-prompt = '''The ngrok tunnel exited cleanly (exit code 0). Check whether it should still be running on $env:DASHSTACK_NGROK_DOMAIN.
+triggers = [
+  { type = "command", command = "pwsh .alta/hooks/start-ngrok.ps1" },
+]
+prompt = '''
+The ngrok tunnel exited cleanly (exit code 0). Check whether it should still be running on $env:DASHSTACK_NGROK_DOMAIN.
 '''
 
 [automations.01a2b466-9f2a-4c11-8d0e-7b5e3c2a1f10]
