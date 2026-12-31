@@ -1,6 +1,27 @@
 # DashStack
 
-**DashStack** is a .NET 11 Blazor Server admin dashboard built with **BootstrapBlazor 11**, **.NET Aspire**, and a full **CodeAlta Software Factory** automation pipeline (visual Elsa-backed workflows, isolated git worktrees, automated PR review/comment/CI auto-fix loops, Figma caching, and a custom **Factory Tracker** canvas plugin).
+**DashStack** is a .NET 11 Blazor Server admin dashboard built from the [DashStack — Free Admin Dashboard UI Kit (Figma Community)](https://www.figma.com/design/37nKjUHBlL51ojWiEy1ndJ/DashStack---Free-Admin-Dashboard-UI-Kit---Admin---Dashboard-Ui-Kit---Admin-Dashboard--Community-?m=auto&t=BXlE78ZVYAmDCaMR-6) design using **BootstrapBlazor 11**, **.NET Aspire**, and a full **CodeAlta Software Factory** automation pipeline (visual Elsa-backed workflows, isolated git worktrees, automated PR review/comment/CI auto-fix loops, Figma caching, and a custom **Factory Tracker** canvas plugin).
+
+---
+
+## Design Source, Tools & Services
+
+| Category | Tool / Service | Role in DashStack |
+| --- | --- | --- |
+| **Design Source** | [Figma — DashStack Free Admin Dashboard UI Kit](https://www.figma.com/design/37nKjUHBlL51ojWiEy1ndJ/DashStack---Free-Admin-Dashboard-UI-Kit---Admin---Dashboard-Ui-Kit---Admin-Dashboard--Community-?m=auto&t=BXlE78ZVYAmDCaMR-6) | Source UI kit for layout, typography, colors, and all 16 dashboard pages (cached locally under `.alta/figma-cache/`). |
+| **Design Integration** | **Figma MCP** | Extracts node trees, styles, and layout metadata from the Figma file into `.alta/figma-cache/`. |
+| **Agentic IDE** | **CodeAlta Desktop & CLI (`alta`)** | Hosts agent sessions, isolated git worktrees, automations, integrated browser QA, secrets, and custom plugins. |
+| **Workflow Engine** | **CodeAlta Factory** ([`cocoar-dev/codealta-factory`](https://github.com/cocoar-dev/codealta-factory)) | Elsa-backed visual workflow runner storing run state in `~/.alta/factory/factory.db` (SQLite). |
+| **Source Control & PRs** | **GitHub & GitHub CLI (`gh`)** | Hosts the repo, pull requests, inline reviews, labels, comments, checks, and squash-merge automation. |
+| **CI/CD** | **GitHub Actions** | Runs restore, `dotnet format`, `Release` build, MTP tests, publish, and artifact upload. |
+| **Dependency Updates** | **Dependabot** | Checks grouped NuGet and GitHub Actions minor/patch updates daily. |
+| **Webhook Tunneling** | **ngrok** | Forwards GitHub webhook deliveries to the local HMAC-verified listener on port `4567`. |
+| **Scripting Runtime** | **Node.js & PowerShell (`pwsh`)** | Runs CodeAlta workflow scripts (`.alta/scripts/*.js`), the webhook listener (`.mjs`), and the tunnel launcher (`.ps1`). |
+| **App & Telemetry** | **.NET 11 SDK & .NET Aspire** | Runs `DashStack.Blazor`, health endpoints (`/health`, `/alive`), service discovery, resilience, and OpenTelemetry. |
+| **UI Library** | **BootstrapBlazor & Bootstrap Icons** | Provides Blazor Server UI components and icon set styled with `--ds-*` light/dark tokens. |
+| **Testing** | **Microsoft Testing Platform (MTP), TUnit & bUnit** | Parallel unit and Blazor component testing (`OutputType=Exe`). |
+| **Static Analysis** | **SonarAnalyzer.CSharp** | Enforced with `AnalysisMode=all`, `AnalysisLevel=latest-all`, and `TreatWarningsAsErrors=true`. |
+| **Local State** | **SQLite (`Microsoft.Data.Sqlite`)** | Read-only run history queried by the **Factory Tracker** canvas plugin. |
 
 ---
 
@@ -128,7 +149,7 @@ A custom CodeAlta Desktop source plugin that provides a live **Factory Tracker**
 
 ### Figma Free-Plan Caching (`.alta/figma-cache/`)
 
-To protect Starter-plan Tier-1 REST API quotas (~20 calls/month), `figma-to-pr.js` and the Factory workflows read cached Figma node responses before calling Figma MCP:
+To protect Starter-plan Tier-1 REST API quotas (~20 calls/month), `figma-to-pr.js` and the Factory workflows read cached node responses from the [DashStack Figma file](https://www.figma.com/design/37nKjUHBlL51ojWiEy1ndJ/DashStack---Free-Admin-Dashboard-UI-Kit---Admin---Dashboard-Ui-Kit---Admin-Dashboard--Community-?m=auto&t=BXlE78ZVYAmDCaMR-6) before calling Figma MCP:
 
 - `0_1_depth2.txt`
 - `0_9001.txt`
