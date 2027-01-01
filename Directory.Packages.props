@@ -9,7 +9,7 @@
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
 
     <!-- Blazor UI -->
-    <PackageVersion Include="BootstrapBlazor" Version="11.2.4" />
+    <PackageVersion Include="BootstrapBlazor" Version="11.3.0" />
     <PackageVersion Include="BootstrapBlazor.BootstrapIcon" Version="11.0.0" />
 
     <!-- Aspire & Telemetry -->
